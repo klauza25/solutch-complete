@@ -44,13 +44,17 @@
     <div class="mt-3 grid gap-2">
         {% for fil in fils %}
         <a href="{% url 'core:dashboard:messagerie-detail' fil.conversation.id %}"
-           class="ua-chat-ligne" style="border:1px solid var(--ua-line);border-radius:14px;">
+           class="ua-chat-ligne{% if fil.non_lus %} est-non-lue{% endif %}"
+           {% if fil.non_lus %}aria-label="{{ fil.interlocuteur.display_label }} — {% translate 'Messages non lus' %}"{% endif %}>
             <span class="ua-avatar">{{ fil.interlocuteur.initials|default:fil.interlocuteur.email|slice:":2"|upper }}</span>
             <span class="ua-chat-ligne-texte">
                 <span class="ua-chat-ligne-nom">{{ fil.interlocuteur.display_label }}</span>
                 <span class="ua-chat-ligne-extrait">{% if fil.dernier %}{{ fil.dernier.body|truncatechars:80 }}{% else %}{% translate "Aucun message pour le moment." %}{% endif %}</span>
             </span>
-            {% if fil.non_lus %}<span class="ua-badge ua-badge-indigo">{{ fil.non_lus }}</span>{% endif %}
+            <span class="ua-chat-ligne-fin">
+                {% if fil.dernier %}<time class="ua-chat-ligne-date" datetime="{{ fil.dernier.created_at|date:'c' }}">{{ fil.dernier.created_at|date:"d/m H:i" }}</time>{% endif %}
+                {% if fil.non_lus %}<span class="ua-chat-ligne-compte" title="{% translate 'Messages non lus' %}">{{ fil.non_lus }}</span>{% endif %}
+            </span>
         </a>
         {% endfor %}
     </div>

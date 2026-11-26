@@ -49,7 +49,20 @@
         });
     }
 
+    let jourCourant = '';
+
     const formule = (message) => {
+        const elements = [];
+        // Même repère de jour que le rendu Django : le sondage ne doit pas
+        // faire disparaître les séparateurs quand il repeint le fil.
+        if (message.cle_jour && message.cle_jour !== jourCourant) {
+            jourCourant = message.cle_jour;
+            const jour = document.createElement('p');
+            jour.className = 'ua-chat-jour';
+            jour.textContent = message.jour;
+            elements.push(jour);
+        }
+
         const article = document.createElement('article');
         article.className = 'ua-chat-bulle' + (message.mien ? ' mien' : '');
 
@@ -77,7 +90,8 @@
         }
 
         article.append(corps, pied);
-        return article;
+        elements.push(article);
+        return elements;
     };
 
     const actualise = async () => {
@@ -87,8 +101,9 @@
             const donnees = await reponse.json();
             if (donnees.signature === fil.dataset.signature) return;
             fil.dataset.signature = donnees.signature;
+            jourCourant = '';
             fil.replaceChildren(...(donnees.messages.length
-                ? donnees.messages.map(formule)
+                ? donnees.messages.flatMap(formule)
                 : [Object.assign(document.createElement('p'), {
                     className: 'ua-chat-vide',
                     textContent: videLabel,

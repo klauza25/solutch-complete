@@ -27,6 +27,29 @@
     --ua-surface-scroll-hover: #93ada6;
     --ua-sidebar-bg: #ffffff;
 
+    /* Rail latéral : clair par défaut, anthracite sous data-theme="dark".
+       La géométrie reste identique entre les deux thèmes. */
+    --ua-side-bg:
+        radial-gradient(circle at 8% 0%, rgba(15, 157, 139, 0.10), transparent 38%),
+        linear-gradient(180deg, #ffffff 0%, #f4faf8 100%);
+    --ua-side-ink: #1f2b30;
+    --ua-side-muted: #6b7d80;
+    --ua-side-line: rgba(31, 43, 48, 0.08);
+    --ua-side-surface: #f5faf8;
+    --ua-side-surface-hover: #eaf6f2;
+    --ua-side-accent: #0f9d8b;
+    --ua-side-accent-soft: rgba(15, 157, 139, 0.10);
+    --ua-side-accent-line: rgba(15, 157, 139, 0.20);
+    --ua-side-count-bg: rgba(15, 157, 139, 0.12);
+    --ua-side-count-fg: #0b7f71;
+    --ua-side-shadow: 0 18px 44px rgba(15, 157, 139, 0.12);
+
+    /* Signaux discrets de la messagerie : jamais de rouge « urgence ». */
+    --ua-signal-bg: rgba(15, 157, 139, 0.10);
+    --ua-signal-fg: #0b7f71;
+    --ua-signal-row: #f3fbf8;
+    --ua-signal-line: rgba(15, 157, 139, 0.22);
+
     --ua-input-bg: #f9fcfa;
     --ua-input-border: #dceae5;
     --ua-input-text: #2f4244;
@@ -84,6 +107,26 @@ html[data-theme="dark"] {
     --ua-surface-scroll: #4a5659;
     --ua-surface-scroll-hover: #5c6e70;
     --ua-sidebar-bg: #222c33;
+
+    --ua-side-bg:
+        radial-gradient(circle at 8% 0%, rgba(72, 218, 182, 0.16), transparent 38%),
+        linear-gradient(180deg, #222c33 0%, #1b242a 100%);
+    --ua-side-ink: #eef6f3;
+    --ua-side-muted: #9aa8a6;
+    --ua-side-line: rgba(255, 255, 255, 0.09);
+    --ua-side-surface: rgba(255, 255, 255, 0.055);
+    --ua-side-surface-hover: rgba(255, 255, 255, 0.1);
+    --ua-side-accent: #48dab6;
+    --ua-side-accent-soft: rgba(72, 218, 182, 0.14);
+    --ua-side-accent-line: rgba(72, 218, 182, 0.2);
+    --ua-side-count-bg: rgba(72, 218, 182, 0.16);
+    --ua-side-count-fg: #a6f2df;
+    --ua-side-shadow: 0 24px 55px rgba(0, 0, 0, 0.3);
+
+    --ua-signal-bg: rgba(72, 218, 182, 0.16);
+    --ua-signal-fg: #a6f2df;
+    --ua-signal-row: rgba(72, 218, 182, 0.055);
+    --ua-signal-line: rgba(72, 218, 182, 0.3);
 
     --ua-input-bg: #222c33;
     --ua-input-border: #3e4a51;
@@ -163,20 +206,11 @@ html {
 }
 
 .ua-sidebar {
-    /* Rail SaaS : l'anthracite reste permanent, même en thème clair. */
-    --ua-side-ink: #eef6f3;
-    --ua-side-muted: #9aa8a6;
-    --ua-side-line: rgba(255, 255, 255, 0.09);
-    --ua-side-surface: rgba(255, 255, 255, 0.055);
-    --ua-side-surface-hover: rgba(255, 255, 255, 0.1);
-    --ua-side-accent: #48dab6;
-
+    /* Rail SaaS : seule la couleur change avec le thème, jamais la forme. */
     width: 252px;
     flex-shrink: 0;
-    background:
-        radial-gradient(circle at 8% 0%, rgba(72, 218, 182, 0.16), transparent 38%),
-        linear-gradient(180deg, #222c33 0%, #1b242a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--ua-side-bg);
+    border: 1px solid var(--ua-side-line);
     border-radius: 26px;
     padding: 22px 16px 18px;
     margin: 16px 0 16px 16px;
@@ -186,7 +220,7 @@ html {
     height: calc(100vh - 32px);
     position: sticky;
     top: 16px;
-    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--ua-side-shadow);
     color: var(--ua-side-ink);
     z-index: 30;
 }
@@ -235,7 +269,7 @@ html {
     margin-right: 6px;
     border-radius: 50%;
     background: var(--ua-side-accent);
-    box-shadow: 0 0 0 3px rgba(72, 218, 182, 0.14);
+    box-shadow: 0 0 0 3px var(--ua-side-accent-soft);
     vertical-align: middle;
 }
 
@@ -300,10 +334,10 @@ html {
 }
 
 .ua-nav-link.is-active {
-    background: rgba(72, 218, 182, 0.14);
+    background: var(--ua-side-accent-soft);
     color: var(--ua-side-ink);
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px rgba(72, 218, 182, 0.2);
+    box-shadow: inset 0 0 0 1px var(--ua-side-accent-line);
 }
 
 .ua-nav-link.is-active::before {
@@ -320,8 +354,8 @@ html {
     height: 22px;
     padding: 0 6px;
     border-radius: 999px;
-    background: rgba(72, 218, 182, 0.16);
-    color: #a6f2df;
+    background: var(--ua-side-count-bg);
+    color: var(--ua-side-count-fg);
     font-size: 0.68rem;
     font-weight: 700;
     display: inline-flex;
@@ -1710,7 +1744,7 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
 
 .ua-org-switcher:hover {
     background: var(--ua-side-surface-hover);
-    border-color: rgba(72, 218, 182, 0.28);
+    border-color: var(--ua-side-accent-line);
 }
 
 .ua-org-mark {
@@ -1720,8 +1754,8 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: rgba(72, 218, 182, 0.16);
-    color: #7de7d0;
+    background: var(--ua-side-accent-soft);
+    color: var(--ua-side-accent);
 }
 
 .ua-org-mark .ua-icon { width: 17px; height: 17px; }
@@ -1731,7 +1765,7 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #8fa19f;
+    color: var(--ua-side-muted);
 }
 
 .ua-org-name {
@@ -2168,8 +2202,8 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
     min-width: 18px;
     padding: 0 5px;
     border-radius: 999px;
-    background: var(--ua-badge-indigo-bg);
-    color: var(--ua-badge-indigo-fg);
+    background: var(--ua-signal-bg);
+    color: var(--ua-signal-fg);
     box-shadow: 0 0 0 2px var(--ua-surface);
     font-size: 0.66rem;
     font-weight: 800;
@@ -2198,19 +2232,52 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
 }
 
 .ua-chat-ligne {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 18px;
-    border-top: 1px solid var(--ua-line);
+    padding: 12px 14px;
+    border: 1px solid var(--ua-line);
+    border-radius: 14px;
     color: var(--ua-ink);
     text-decoration: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .ua-chat-ligne:hover,
 .ua-chat-ligne.is-active {
-    background: var(--ua-brand-soft);
+    background: var(--ua-surface-hover);
+    border-color: var(--ua-signal-line);
     text-decoration: none;
+}
+
+/* Signal calme : une pastille menthe et un filet latéral, jamais de rouge. */
+.ua-chat-ligne.est-non-lue {
+    background: var(--ua-signal-row);
+    border-color: var(--ua-signal-line);
+}
+
+.ua-chat-ligne.est-non-lue::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16%;
+    width: 3px;
+    height: 68%;
+    border-radius: 999px;
+    background: var(--ua-brand);
+}
+
+.ua-chat-ligne.est-non-lue .ua-chat-ligne-nom::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: var(--ua-brand);
+    box-shadow: 0 0 0 3px var(--ua-signal-bg);
+    vertical-align: middle;
 }
 
 .ua-chat-ligne-texte {
@@ -2224,6 +2291,36 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.ua-chat-ligne-fin {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ua-chat-ligne-date {
+    color: var(--ua-muted);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ua-chat-ligne-compte {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ua-signal-bg);
+    color: var(--ua-signal-fg);
+    font-size: 0.68rem;
+    font-weight: 800;
 }
 
 .ua-chat-ligne-extrait {
@@ -2296,6 +2393,20 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
     color: var(--ua-muted);
 }
 
+/* Repère de jour discret : il remplace les grosses bannières « urgentes ». */
+.ua-chat-jour {
+    align-self: center;
+    margin: 2px 0;
+    padding: 3px 11px;
+    border: 1px solid var(--ua-line);
+    border-radius: 999px;
+    background: var(--ua-surface);
+    color: var(--ua-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
 .ua-chat-bulle {
     align-self: flex-start;
     max-width: min(78%, 560px);
@@ -2325,6 +2436,7 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
     margin-top: 5px;
     font-size: 0.68rem;
     color: var(--ua-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .ua-chat-pied {

@@ -5985,3 +5985,6 @@ msgstr "Paid during the period"
 
 msgid "Validées"
 msgstr "Validated"
+
+msgid "Messages non lus"
+msgstr "Unread messages"

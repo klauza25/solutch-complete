@@ -63,31 +63,39 @@ class MultiWorkspaceDesignTest(SimpleTestCase):
         self.assertIn('{{ plateforme.nom }}', source)
 
 
-class SidebarRailDesignTest(SimpleTestCase):
+class SidebarThemeDesignTest(SimpleTestCase):
     base = Path(settings.BASE_DIR)
 
-    def test_le_rail_reste_anthracite_dans_les_deux_themes(self):
+    def test_la_sidebar_suit_le_theme_clair_et_sombre(self):
         source = (self.base / 'static' / 'css' / 'input.css').read_text(
             encoding='utf-8')
-        self.assertIn('--ua-side-accent: #48dab6;', source)
-        self.assertIn('linear-gradient(180deg, #222c33 0%, #1b242a 100%)', source)
-        self.assertNotIn('background: var(--ua-sidebar-bg);', source)
+        self.assertIn('background: var(--ua-side-bg);', source)
+        clair, sombre = source.split('html[data-theme="dark"] {', 1)
+        self.assertIn('--ua-side-bg:', clair)
+        self.assertIn('#ffffff 0%, #f4faf8 100%', clair)
+        self.assertIn('--ua-side-ink: #1f2b30;', clair)
+        self.assertIn('#222c33 0%, #1b242a 100%', sombre)
+        self.assertIn('--ua-side-ink: #eef6f3;', sombre)
 
         compile = (self.base / 'static' / 'css' / 'output.css').read_text(
             encoding='utf-8', errors='replace')
-        self.assertIn('#222c33', compile)
+        self.assertIn('.ua-sidebar{', compile)
+        self.assertIn('--ua-side-bg:', compile)
+        self.assertIn('#f4faf8', compile)
         self.assertIn('#1b242a', compile)
 
-    def test_le_lien_actif_porte_un_indicateur_menthe(self):
+    def test_le_lien_actif_garde_l_indicateur_menthe_dans_les_deux_themes(self):
         source = (self.base / 'static' / 'css' / 'input.css').read_text(
             encoding='utf-8')
         self.assertIn('.ua-nav-link.is-active::before', source)
-        self.assertIn('background: rgba(72, 218, 182, 0.14);', source)
+        self.assertIn('background: var(--ua-side-accent);', source)
+        self.assertIn('background: var(--ua-side-accent-soft);', source)
+        self.assertIn('--ua-side-accent: #0f9d8b;', source)
+        self.assertIn('--ua-side-accent: #48dab6;', source)
 
         compile = (self.base / 'static' / 'css' / 'output.css').read_text(
             encoding='utf-8', errors='replace').replace('::before', ':before')
         self.assertIn('.ua-nav-link.is-active:before', compile)
-        self.assertIn('rgba(72,218,182,.14)', compile)
 
 
 class RebrandSolutechTest(SimpleTestCase):

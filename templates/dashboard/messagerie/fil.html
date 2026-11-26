@@ -28,6 +28,9 @@
          data-envoye-label="{% translate 'Envoyé' %}"
          data-confirmation-suppression="{% translate 'Supprimer ce message ? Cette action est définitive.' %}">
         {% for message in messages %}
+        {% ifchanged message.created_at|date:"Y-m-d" %}
+        <p class="ua-chat-jour">{{ message.created_at|date:"d/m/Y" }}</p>
+        {% endifchanged %}
         <article class="ua-chat-bulle {% if message.sender_id == request.user.pk %}mien{% endif %}">
             <p class="ua-chat-corps">{{ message.body }}</p>
             <div class="ua-chat-pied">
@@ -81,5 +84,5 @@
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/messagerie.js' %}?v=20261123-confort2"></script>
+<script src="{% static 'js/messagerie.js' %}?v=20261123-confort3"></script>
 {% endblock %}

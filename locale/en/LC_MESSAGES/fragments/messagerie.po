@@ -71,6 +71,9 @@ msgstr "No active user matches this search."
 msgid "Aucun message pour le moment."
 msgstr "No messages yet."
 
+msgid "Messages non lus"
+msgstr "Unread messages"
+
 msgid "Vous n'avez pas encore de conversation. Recherchez une personne ci-dessus pour commencer."
 msgstr "You don't have any conversation yet. Search for a person above to start."
 

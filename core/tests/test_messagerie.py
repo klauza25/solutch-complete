@@ -4,6 +4,7 @@ Les tests tournent sur la base de test Django : aucune donnée de production
 n'est lue ni écrite.
 """
 import json
+from datetime import timedelta
 
 from django.urls import reverse
 from django.utils import timezone
@@ -332,6 +333,70 @@ class MessagerieTest(BusinessTestBase):
 
         self.assertEqual(response.context['unread_messages'], 1)
         self.assertContains(response, 'ua-compte-badge')
+
+    def test_liste_signale_calmement_les_messages_non_lus(self):
+        conversation, _ = Conversation.pour(self.etudiant, self.formateur)
+        Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='À lire'
+        )
+
+        html = self.client_for(self.etudiant).get(self.liste_url).content.decode()
+
+        self.assertIn('ua-chat-ligne est-non-lue', html)
+        self.assertIn('ua-chat-ligne-compte', html)
+        self.assertIn('Messages non lus', html)
+        self.assertNotIn('ua-badge-rose', html)
+
+    def test_liste_affiche_lhorodatage_du_dernier_message(self):
+        conversation, _ = Conversation.pour(self.etudiant, self.formateur)
+        message = Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='Horodaté'
+        )
+
+        html = self.client_for(self.etudiant).get(self.liste_url).content.decode()
+
+        self.assertIn('ua-chat-ligne-date', html)
+        self.assertIn(
+            timezone.localtime(message.created_at).strftime('%d/%m %H:%M'),
+            html,
+        )
+
+    def test_fil_separe_les_messages_par_jour(self):
+        conversation, _ = Conversation.pour(self.etudiant, self.formateur)
+        avant_hier = Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='Avant-hier'
+        )
+        hier = Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='Hier'
+        )
+        Message.objects.filter(pk=avant_hier.pk).update(
+            created_at=timezone.now() - timedelta(days=2)
+        )
+        Message.objects.filter(pk=hier.pk).update(
+            created_at=timezone.now() - timedelta(days=1)
+        )
+
+        html = self.client_for(self.etudiant).get(
+            self.detail_url(conversation)
+        ).content.decode()
+
+        self.assertGreaterEqual(html.count('ua-chat-jour'), 2)
+
+    def test_poll_fournit_les_separateurs_de_jour(self):
+        conversation, _ = Conversation.pour(self.etudiant, self.formateur)
+        Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='Daté'
+        )
+
+        donnees = json.loads(
+            self.client_for(self.etudiant).get(
+                self.poll_url(conversation)
+            ).content
+        )
+
+        releve = donnees['messages'][0]
+        self.assertRegex(releve['jour'], r'^\d{2}/\d{2}/\d{4}$')
+        self.assertRegex(releve['cle_jour'], r'^\d{4}-\d{2}-\d{2}$')
 
     # ------------------------------------------------------------------
     # Suppression

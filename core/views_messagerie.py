@@ -222,13 +222,14 @@ def messages_poll(request, conversation_id):
     )[:100]:
         mien = message.sender_id == request.user.pk
         lu = message.read_at is not None
+        localise = timezone.localtime(message.created_at)
         relevés.append({
             'id': str(message.id),
             'auteur': message.sender.display_label,
             'corps': message.body,
-            'heure': timezone.localtime(
-                message.created_at
-            ).strftime('%d/%m/%Y %H:%M'),
+            'heure': localise.strftime('%d/%m/%Y %H:%M'),
+            'jour': localise.strftime('%d/%m/%Y'),
+            'cle_jour': localise.strftime('%Y-%m-%d'),
             'mien': mien,
             'lu': lu,
             'delete_url': reverse(
