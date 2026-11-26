@@ -6,6 +6,7 @@ from django.core.validators import FileExtensionValidator
 from django.db.models import Max, Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from . import abonnements
 from . import caisse
 from . import parametres
 from . import groupes
@@ -14,7 +15,7 @@ from .models import (
     User, ScholarshipApplication, ScholarshipDocument,
     Destination, Course, CourseSession, Enrollment, AcademicYear,
     PlatformSetting, Structure, TypeStructure,
-    Payment, Attendance, AccessEvent, AccountStatus, RoleKey,
+    Payment, SubscriptionPayment, Attendance, AccessEvent, AccountStatus, RoleKey,
     Role, UserRole,
     REQUESTABLE_ROLE_CHOICES, MOIS, ROLES_DISSOUS, PRIVILEGED_ROLES,
     Contact, Visit, VisitReason, Prospect, ProspectFollowUp,
@@ -2613,6 +2614,87 @@ class StructureForm(forms.ModelForm):
         return nom
 
 
+class SubscriptionPaymentForm(forms.Form):
+    """Enregistrement manuel de la mensualité SaaS d'une structure.
+
+    Le mois réglé est distinct de la date d'encaissement : le super admin peut
+    solder le mois précédent. Un seul paiement est autorisé par mois et par
+    structure, comme pour les mensualités des étudiants.
+    """
+
+    mois = forms.ChoiceField(
+        choices=MOIS, label=_("Mois réglé"),
+        widget=forms.Select(attrs={'class': INPUT_CLASS}),
+    )
+    annee = forms.IntegerField(
+        label=_("Année du mois réglé"), min_value=2000,
+        widget=forms.NumberInput(attrs={'class': INPUT_CLASS}),
+    )
+    montant = forms.IntegerField(
+        label=_("Montant"), min_value=1,
+        widget=forms.NumberInput(attrs={'class': INPUT_CLASS}),
+    )
+    moyen = forms.ChoiceField(
+        choices=Payment.Method.choices, label=_("Moyen de paiement"),
+        widget=forms.Select(attrs={'class': INPUT_CLASS}),
+    )
+    reference = forms.CharField(
+        label=_("Référence / reçu"), required=False, max_length=60,
+        widget=forms.TextInput(attrs={'class': INPUT_CLASS}),
+    )
+    paye_le = forms.DateTimeField(
+        label=_("Date du paiement"), input_formats=['%Y-%m-%dT%H:%M'],
+        widget=forms.DateTimeInput(
+            attrs={'class': INPUT_CLASS, 'type': 'datetime-local'}),
+    )
+    note = forms.CharField(
+        label=_("Note"), required=False,
+        widget=forms.Textarea(attrs={'class': INPUT_CLASS, 'rows': 3}),
+    )
+
+    def __init__(self, *args, structure=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.structure = structure
+        aujourd_hui = timezone.localdate()
+        self.fields['annee'].initial = aujourd_hui.year
+        self.fields['mois'].initial = aujourd_hui.month
+        self.fields['montant'].initial = abonnements.tarif_abonnement()
+        self.fields['paye_le'].initial = timezone.now()
+        self.fields['montant'].help_text = _(
+            "Tarif mensuel en vigueur : %(montant)s %(devise)s."
+        ) % {
+            'montant': self.fields['montant'].initial,
+            'devise': parametres.devise(),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        annee = cleaned.get('annee')
+        mois = cleaned.get('mois')
+        paye_le = cleaned.get('paye_le')
+        if annee and mois and self.structure is not None:
+            mois = int(mois)
+            if not abonnements.periode_facturable(self.structure, annee, mois):
+                self.add_error(
+                    'mois',
+                    _("Ce mois n'est pas facturable pour cette structure."),
+                )
+            elif SubscriptionPayment.objects.unscoped().filter(
+                structure=self.structure,
+                period_year=annee,
+                period_month=mois,
+            ).exists():
+                self.add_error(
+                    'mois',
+                    _("Ce mois est déjà réglé pour cette structure."),
+                )
+        if paye_le and timezone.localdate(paye_le) > timezone.localdate():
+            self.add_error(
+                'paye_le', _("Le paiement ne peut pas être daté dans le futur.")
+            )
+        return cleaned
+
+
 class StructureSettingsForm(forms.ModelForm):
     """Les mêmes réglages, mais portés par une structure isolée."""
 
@@ -2649,6 +2731,7 @@ class PlatformSettingForm(forms.ModelForm):
         fields = [
             'nom', 'signature', 'adresse', 'telephone', 'email',
             'rccm', 'niu', 'cnss', 'devise', 'seuil_alerte',
+            'abonnement_mensuel',
         ]
         widgets = {
             'nom': forms.TextInput(attrs={'class': INPUT_CLASS}),
@@ -2661,4 +2744,5 @@ class PlatformSettingForm(forms.ModelForm):
             'cnss': forms.TextInput(attrs={'class': INPUT_CLASS}),
             'devise': forms.TextInput(attrs={'class': INPUT_CLASS}),
             'seuil_alerte': forms.NumberInput(attrs={'class': INPUT_CLASS}),
+            'abonnement_mensuel': forms.NumberInput(attrs={'class': INPUT_CLASS}),
         }

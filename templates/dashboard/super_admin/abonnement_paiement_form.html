@@ -1,0 +1,42 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Enregistrer un paiement" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/admin/_nav.html" %}{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% translate "Enregistrer un paiement d'abonnement" %}</h1>
+        <p class="ua-page-sub">
+            {% blocktrans with nom=structure.nom %}{{ nom }} — un seul règlement par mois.{% endblocktrans %}
+        </p>
+    </div>
+</div>
+
+<section class="ua-card p-5">
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% for field in form %}
+        <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}<p class="ua-muted text-xs mt-1">{{ field.help_text }}</p>{% endif %}
+            {% for error in field.errors %}<p class="ua-error text-xs mt-1">{{ error }}</p>{% endfor %}
+        </div>
+        {% endfor %}
+        <div class="flex flex-wrap gap-2">
+            <button type="submit" class="ua-btn ua-btn-primary">
+                {% icon "check-circle" %} {% translate "Enregistrer le paiement" %}
+            </button>
+            <a href="{% url 'core:dashboard:structures' %}" class="ua-btn ua-btn-ghost">
+                {% translate "Annuler" %}
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}

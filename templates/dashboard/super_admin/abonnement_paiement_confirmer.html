@@ -1,0 +1,37 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Supprimer un paiement" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/admin/_nav.html" %}{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% translate "Supprimer ce paiement ?" %}</h1>
+        <p class="ua-page-sub">
+            {% translate "La mensualité redeviendra due pour cette structure. L'action sera tracée dans le journal d'audit." %}
+        </p>
+    </div>
+</div>
+
+<section class="ua-card p-5">
+    <p class="ua-cell-title">{{ paiement.structure.nom }}</p>
+    <p class="ua-muted text-sm mt-1">
+        {{ paiement.period_label }} {{ paiement.period_year }} — {{ paiement.amount }} {{ paiement.currency }}
+        · {{ paiement.get_method_display }} · {{ paiement.reference }}
+    </p>
+    <form method="post" class="mt-4 flex flex-wrap gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="ua-btn ua-btn-primary">
+            {% icon "check-circle" %} {% translate "Confirmer la suppression" %}
+        </button>
+        <a href="{% url 'core:dashboard:structures' %}" class="ua-btn ua-btn-ghost">
+            {% translate "Annuler" %}
+        </a>
+    </form>
+</section>
+{% endblock %}

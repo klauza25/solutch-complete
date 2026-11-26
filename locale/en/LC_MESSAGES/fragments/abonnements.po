@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Solutech\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+# core/abonnements.py et core/models.py — suivi de l'abonnement SaaS
+msgid "Paiement d'abonnement"
+msgstr "Subscription payment"
+
+msgid "Paiements d'abonnement"
+msgstr "Subscription payments"
+
+msgid "Tarif mensuel de l'abonnement SaaS"
+msgstr "Monthly SaaS subscription fee"
+
+msgid "Montant dû chaque mois par chaque entreprise ou centre de formation."
+msgstr "Amount due each month by every company or training centre."
+
+msgid "Année du mois réglé"
+msgstr "Year of the settled month"
+
+msgid "Mois réglé"
+msgstr "Settled month"
+
+msgid "Ce mois est déjà réglé pour cette structure."
+msgstr "This month is already settled for this organization."
+
+# core/forms.py — saisie manuelle d'une mensualité
+msgid "Tarif mensuel en vigueur : %(montant)s %(devise)s."
+msgstr "Current monthly fee: %(montant)s %(devise)s."
+
+msgid "Ce mois n'est pas facturable pour cette structure."
+msgstr "This month cannot be billed for this organization."
+
+msgid "Référence / reçu"
+msgstr "Reference / receipt"
+
+# core/views_structures.py — enregistrement et correction
+msgid "Le paiement de %(mois)s %(annee)s pour « %(nom)s » a été enregistré."
+msgstr "The payment for %(mois)s %(annee)s for \"%(nom)s\" was recorded."
+
+msgid "Ce paiement n'est plus disponible."
+msgstr "This payment is no longer available."
+
+msgid "Le paiement d'abonnement a été supprimé."
+msgstr "The subscription payment was deleted."
+
+# Gabarits super admin — cartes, formulaire et tableau
+msgid "%(n)s mois en retard"
+msgstr "%(n)s month(s) late"
+
+msgid "Montant dû : %(montant)s %(devise)s"
+msgstr "Amount due: %(montant)s %(devise)s"
+
+msgid "%(payees)s/%(dues)s mensualités réglées"
+msgstr "%(payees)s/%(dues)s monthly payments settled"
+
+msgid "Prochaine échéance : %(echeance)s"
+msgstr "Next due date: %(echeance)s"
+
+msgid "Abonnement à jour"
+msgstr "Subscription up to date"
+
+msgid "Enregistrer un paiement"
+msgstr "Record a payment"
+
+msgid "Tarif mensuel de l'abonnement : %(tarif)s %(devise)s — modifiable dans Paramètres généraux."
+msgstr "Monthly subscription fee: %(tarif)s %(devise)s — editable in General settings."
+
+msgid "Paiements d'abonnement enregistrés"
+msgstr "Recorded subscription payments"
+
+msgid "Aucun paiement d'abonnement enregistré."
+msgstr "No subscription payment recorded."
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Supprimer ce paiement ?"
+msgstr "Delete this payment?"
+
+msgid "Enregistrer un paiement d'abonnement"
+msgstr "Record a subscription payment"
+
+msgid "%(nom)s — un seul règlement par mois."
+msgstr "%(nom)s — one payment per month."
+
+msgid "Enregistrer le paiement"
+msgstr "Record the payment"
+
+msgid "Supprimer un paiement"
+msgstr "Delete a payment"
+
+msgid "La mensualité redeviendra due pour cette structure. L'action sera tracée dans le journal d'audit."
+msgstr "The monthly payment will become due again for this organization. This action will be recorded in the audit log."
+
+msgid "Confirmer la suppression"
+msgstr "Confirm deletion"
+
+msgid "Abonnements en retard"
+msgstr "Overdue subscriptions"
+
+msgid "Structures en retard · %(montant)s %(devise)s dus"
+msgstr "Overdue organizations · %(montant)s %(devise)s due"

@@ -608,6 +608,12 @@ class PlatformSetting(models.Model):
         verbose_name=_("Seuil d'alerte de caisse (%)"),
         help_text=_("Une sortie qui consomme au moins cette part du solde disponible demande une confirmation."),
     )
+    abonnement_mensuel = models.PositiveIntegerField(
+        default=50000,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Tarif mensuel de l'abonnement SaaS"),
+        help_text=_("Montant dû chaque mois par chaque entreprise ou centre de formation."),
+    )
     mise_a_jour_le = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -1051,6 +1057,67 @@ class Payment(StructureScoped):
         if not self.period_month:
             return ''
         return dict(MOIS)[self.period_month]
+
+
+class SubscriptionPayment(StructureScoped):
+    """Règlement manuel de l'abonnement SaaS d'une structure, mois par mois.
+
+    Contrairement aux paiements d'étudiants, il n'entre pas en caisse : le
+    super admin suit ici ce que chaque organisation a réglé, sans passerelle
+    de paiement ni écriture comptable automatique.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    period_year = models.PositiveIntegerField(
+        verbose_name=_("Année du mois réglé"))
+    period_month = models.PositiveIntegerField(
+        choices=MOIS, verbose_name=_("Mois réglé"))
+    amount = models.PositiveIntegerField(
+        validators=[MinValueValidator(1)], verbose_name=_("Montant"))
+    currency = models.CharField(
+        max_length=5, default='FCFA', verbose_name=_("Devise"))
+    method = models.CharField(
+        max_length=20, choices=Payment.Method.choices,
+        verbose_name=_("Moyen de paiement"),
+    )
+    reference = models.CharField(
+        max_length=60, unique=True, blank=True, verbose_name=_("Référence"))
+    paid_at = models.DateTimeField(
+        default=timezone.now, verbose_name=_("Date du paiement"))
+    recorded_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True,
+        related_name='subscription_payments',
+        verbose_name=_("Enregistré par"),
+    )
+    note = models.TextField(blank=True, verbose_name=_("Note"))
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'subscription_payments'
+        ordering = ['-paid_at']
+        verbose_name = _("Paiement d'abonnement")
+        verbose_name_plural = _("Paiements d'abonnement")
+        constraints = [
+            models.UniqueConstraint(
+                fields=['structure', 'period_year', 'period_month'],
+                name='abonnement_un_paiement_par_mois',
+                violation_error_message=_(
+                    "Ce mois est déjà réglé pour cette structure."
+                ),
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        if not self.reference:
+            self.reference = (
+                f"ABO-{self.period_year}{self.period_month:02d}-"
+                f"{uuid.uuid4().hex[:6].upper()}"
+            )
+        super().save(*args, **kwargs)
+
+    @property
+    def period_label(self):
+        return dict(MOIS).get(self.period_month, '')
 
 
 class Expense(StructureScoped):

@@ -36,6 +36,7 @@ def _etat_reglages(reglages):
         'identifiants_legaux': reglages.bloc_legal(),
         'devise': reglages.devise,
         'seuil_alerte': reglages.seuil_alerte,
+        'abonnement_mensuel': getattr(reglages, 'abonnement_mensuel', None),
     }
 
 

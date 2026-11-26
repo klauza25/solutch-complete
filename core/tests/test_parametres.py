@@ -130,7 +130,8 @@ class ParametresEcranTest(ParametresGenerauxBase):
              'adresse': 'Nouvelle adresse', 'telephone': '+242-09-00-00-00',
              'email': 'nouvel@exemple.local', 'rccm': 'RCCM-NOUVEAU',
              'niu': 'NIU-NOUVEAU', 'cnss': 'CNSS-NOUVEAU',
-             'devise': 'FCFA', 'seuil_alerte': '75'})
+             'devise': 'FCFA', 'seuil_alerte': '75',
+             'abonnement_mensuel': '50000'})
         self.assertRedirects(
             page, reverse('core:dashboard:platform-settings'),
             fetch_redirect_response=False)
@@ -146,7 +147,8 @@ class ParametresEcranTest(ParametresGenerauxBase):
             reverse('core:dashboard:platform-settings'),
             {'nom': 'Solutech', 'signature': '', 'adresse': '',
              'telephone': '', 'email': '', 'rccm': '', 'niu': '', 'cnss': '',
-             'devise': 'FCFA', 'seuil_alerte': '200'})
+             'devise': 'FCFA', 'seuil_alerte': '200',
+             'abonnement_mensuel': '50000'})
         self.assertEqual(page.status_code, 200)
         self.reglages.refresh_from_db()
         self.assertEqual(self.reglages.seuil_alerte, 80)
@@ -165,7 +167,8 @@ class ParametresEcranTest(ParametresGenerauxBase):
             reverse('core:dashboard:platform-settings'),
             {'nom': 'Académie Univers', 'signature': '', 'adresse': '',
              'telephone': '', 'email': '', 'rccm': '', 'niu': '', 'cnss': '',
-             'devise': 'FCFA', 'seuil_alerte': '80'})
+             'devise': 'FCFA', 'seuil_alerte': '80',
+             'abonnement_mensuel': '50000'})
         page = self.client.get(reverse('core:dashboard:platform-settings'))
         self.assertContains(page, 'PLATFORM_SETTINGS_EDIT')
 

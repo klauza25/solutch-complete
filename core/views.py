@@ -20,7 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from .models import (
     User, Role, UserRole, AccessRequest, AccountStatus,
     ScholarshipApplication, ScholarshipDocument, Destination,
-    Course, CourseSession, Enrollment, Attendance, Payment,
+    Course, CourseSession, Enrollment, Attendance, Payment, Structure,
     AccessEvent, Notification, AuditLog,
     ROLE_DASHBOARD_ROUTES, PRIVILEGED_ROLES, RoleKey, ELEVATED_ROLES,
     REQUESTABLE_ROLES, REQUESTABLE_ROLE_CHOICES, ROLES_DISSOUS,
@@ -30,6 +30,8 @@ from .models import (
     CashAccount, CashTransaction, CashClosure, TransactionCategory,
     MOIS,
 )
+from . import abonnements
+from . import parametres
 from .annee_academique import STATUTS_SUIVIS
 from .forms import (
     LoginForm, RegisterForm, UserCreateForm, UserEditForm,
@@ -403,9 +405,24 @@ def super_admin_dashboard(request):
     ).filter(net_amount__gt=F('paid_total')).count()
 
     cash_rows = accounts_with_balance()
+    etats_abonnements = abonnements.etats(Structure.objects.all())
 
     context = {
         **finance,
+        'abonnements_en_retard': sum(
+            1 for etat in etats_abonnements.values() if etat['en_retard']
+        ),
+        'abonnements_du_total': sum(
+            etat['montant_du'] for etat in etats_abonnements.values()
+        ),
+        'abonnements_hint': _(
+            "Structures en retard · %(montant)s %(devise)s dus"
+        ) % {
+            'montant': sum(
+                etat['montant_du'] for etat in etats_abonnements.values()
+            ),
+            'devise': parametres.devise(),
+        },
         'pending_requests': AccessRequest.objects.filter(
             status=AccessRequest.Status.PENDING
         ).count(),

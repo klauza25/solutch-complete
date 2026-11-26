@@ -37,10 +37,14 @@
 {% translate "Comptes étudiants ouverts" as hint_etudiants %}
 {% translate "Bourses en attente" as lbl_bourses %}
 {% translate "Candidatures à instruire" as hint_bourses %}
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
+{% translate "Abonnements en retard" as lbl_abonnements %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
     {% include "dashboard/_stat.html" with label=lbl_demandes value=pending_requests icon="clipboard" tone="amber" hint=hint_demandes %}
     {% include "dashboard/_stat.html" with label=lbl_etudiants value=active_students icon="graduation" tone="green" hint=hint_etudiants %}
     {% include "dashboard/_stat.html" with label=lbl_bourses value=scholarship_pending icon="file-text" tone="violet" hint=hint_bourses %}
+    <a href="{% url 'core:dashboard:structures' %}" class="block">
+        {% include "dashboard/_stat.html" with label=lbl_abonnements value=abonnements_en_retard icon="credit-card" tone="amber" hint=hint_abonnements %}
+    </a>
 </div>
 
 {% include "dashboard/_finance_filter.html" %}
