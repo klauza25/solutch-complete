@@ -2243,6 +2243,24 @@ html[data-theme="dark"] .ua-login-visual-eyebrow { color: #7de7d0; }
 
 /* ---- Espace de discussion : gris ardoise, rail bleu, signaux sans alarme ---- */
 
+/* La recherche reste à largeur pleine : 3 cartes de contact par ligne sur
+   écran large, et des noms qui peuvent passer sur deux lignes. */
+.ua-chat-recherche {
+    margin-bottom: 18px;
+}
+
+.ua-chat-contact {
+    min-height: 52px;
+    text-align: left;
+}
+
+.ua-chat-contact-nom {
+    display: block;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
 .ua-chat-espace {
     position: relative;
     display: grid;

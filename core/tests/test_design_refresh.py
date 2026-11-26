@@ -151,3 +151,21 @@ class MessagerieStyleTest(SimpleTestCase):
                   / '_fils.html').read_text(encoding='utf-8')
         self.assertIn('{% translate "Non lus" %}', groupe)
         self.assertIn('{% translate "Toutes les conversations" %}', groupe)
+
+    def test_les_cartes_de_contact_gardent_trois_colonnes(self):
+        liste = (self.base / 'templates' / 'dashboard' / 'messagerie'
+                 / 'liste.html').read_text(encoding='utf-8')
+        self.assertLess(liste.index('ua-chat-recherche'),
+                        liste.index('ua-chat-espace'))
+        self.assertIn('lg:grid-cols-3', liste)
+        self.assertIn('ua-chat-contact-nom', liste)
+
+        source = (self.base / 'static' / 'css' / 'input.css').read_text(
+            encoding='utf-8')
+        self.assertIn('.ua-chat-contact-nom {', source)
+        self.assertIn('white-space: normal;', source)
+
+        compile = (self.base / 'static' / 'css' / 'output.css').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('.ua-chat-contact-nom', compile)
+        self.assertIn('.lg\\:grid-cols-3', compile)

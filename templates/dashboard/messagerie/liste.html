@@ -9,38 +9,39 @@
 {% block hero_text %}{% translate "Échangez en privé avec un autre membre de l'équipe. Les messages sont conservés dans l'application." %}{% endblock %}
 
 {% block dashboard_content %}
+{# La recherche occupe toute la largeur : les cartes de contact gardent 3 colonnes lisibles. #}
+<section class="ua-card ua-card-pad ua-form ua-chat-recherche">
+    <h2 class="ua-section-title">{% translate "Nouvelle conversation" %}</h2>
+    <form method="get" action="{% url 'core:dashboard:messagerie' %}" class="flex flex-wrap items-end gap-3 mt-3">
+        <div class="min-w-[220px] flex-1">
+            <label for="messagerie-q">{% translate "Rechercher une personne" %}</label>
+            <input type="search" id="messagerie-q" name="q" value="{{ recherche }}"
+                   placeholder="{% translate 'Nom, e-mail ou code interne…' %}">
+        </div>
+        <button type="submit" class="ua-btn ua-btn-primary">{% icon "search" %} {% translate "Rechercher" %}</button>
+    </form>
+
+    {% if destinataires %}
+    <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {% for personne in destinataires %}
+        <form method="post" action="{% url 'core:dashboard:messagerie-start' %}">
+            {% csrf_token %}
+            <input type="hidden" name="destinataire_id" value="{{ personne.pk }}">
+            <button type="submit" class="ua-btn ua-btn-light w-full justify-start ua-chat-contact">
+                {% icon "message" %}
+                <span class="ua-chat-contact-nom min-w-0">{{ personne.display_label }}</span>
+            </button>
+        </form>
+        {% endfor %}
+    </div>
+    {% elif recherche %}
+    <p class="ua-muted mt-4">{% translate "Aucune personne active ne correspond à cette recherche." %}</p>
+    {% endif %}
+</section>
+
 <div class="ua-chat-espace">
     <div class="ua-chat-colonne">
-        <section class="ua-card ua-card-pad ua-form">
-            <h2 class="ua-section-title">{% translate "Nouvelle conversation" %}</h2>
-            <form method="get" action="{% url 'core:dashboard:messagerie' %}" class="flex flex-wrap items-end gap-3 mt-3">
-                <div class="min-w-[220px] flex-1">
-                    <label for="messagerie-q">{% translate "Rechercher une personne" %}</label>
-                    <input type="search" id="messagerie-q" name="q" value="{{ recherche }}"
-                           placeholder="{% translate 'Nom, e-mail ou code interne…' %}">
-                </div>
-                <button type="submit" class="ua-btn ua-btn-primary">{% icon "search" %} {% translate "Rechercher" %}</button>
-            </form>
-
-            {% if destinataires %}
-            <div class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                {% for personne in destinataires %}
-                <form method="post" action="{% url 'core:dashboard:messagerie-start' %}">
-                    {% csrf_token %}
-                    <input type="hidden" name="destinataire_id" value="{{ personne.pk }}">
-                    <button type="submit" class="ua-btn ua-btn-light w-full justify-start">
-                        {% icon "message" %}
-                        <span class="min-w-0 truncate">{{ personne.display_label }}</span>
-                    </button>
-                </form>
-                {% endfor %}
-            </div>
-            {% elif recherche %}
-            <p class="ua-muted mt-4">{% translate "Aucune personne active ne correspond à cette recherche." %}</p>
-            {% endif %}
-        </section>
-
-        <section class="ua-card ua-chat-liste mt-5">
+        <section class="ua-card ua-chat-liste">
             <h2 class="ua-chat-liste-titre">{% translate "Conversations" %}</h2>
             {% include "dashboard/messagerie/_fils.html" %}
         </section>
