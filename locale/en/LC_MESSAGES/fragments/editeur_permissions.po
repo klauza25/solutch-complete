@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -75,8 +75,8 @@ msgid "Encaisser un paiement étudiant demande le droit « Saisir des paiements 
 msgstr "Recording a student payment requires the “Record payments” right: a super administrator can grant it to your post."
 
 # templates/dashboard/super_admin/permissions.html — l'éditeur
-msgid "Permissions — Univers Academy"
-msgstr "Permissions — Univers Academy"
+msgid "Permissions — Solutech"
+msgstr "Permissions — Solutech"
 
 msgid "Permissions"
 msgstr "Permissions"

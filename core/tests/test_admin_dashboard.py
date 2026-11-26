@@ -21,7 +21,7 @@ class AdminDashboardTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         contenu = response.content.decode('utf-8')
-        self.assertIn('Univers Academy', contenu)
+        self.assertIn('Solutech', contenu)
         self.assertIn('admin-univers.css', contenu)
         self.assertIn('Chiffres clés', contenu)
         self.assertIn('Activité récente', contenu)
@@ -33,7 +33,7 @@ class AdminDashboardTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         contenu = response.content.decode('utf-8')
-        self.assertIn('Administration Univers Academy', contenu)
+        self.assertIn('Administration Solutech', contenu)
         self.assertIn('admin-univers.css', contenu)
 
     def test_les_compteurs_sont_lus_dans_les_modeles(self):

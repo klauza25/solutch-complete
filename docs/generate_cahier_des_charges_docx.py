@@ -1,4 +1,4 @@
-"""Génère le document Word « Cahier des charges — Univers Academy ».
+"""Génère le document Word « Cahier des charges — Solutech ».
 
 Le contenu de référence reste ``docs/CAHIER_DES_CHARGES.md`` : ce script le lit,
 le met en forme et produit ``docs/CAHIER_DES_CHARGES.docx``. Une seule source,
@@ -582,10 +582,10 @@ def add_toc():
 doc = Document()
 
 core = doc.core_properties
-core.title = "Cahier des charges — Univers Academy"
+core.title = "Cahier des charges — Solutech"
 core.subject = ("Plateforme de gestion d'un centre de formation : "
                 "périmètre, exigences, règles, architecture, recette")
-core.author = 'Univers Academy'
+core.author = 'Solutech'
 core.language = 'fr-FR'
 core.keywords = ('cahier des charges; Django; centre de formation; '
                  'pédagogie; comptabilité; Google Sheets')
@@ -621,7 +621,7 @@ section.different_first_page_header_footer = True
 
 header = section.header.paragraphs[0]
 header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-run = header.add_run('Cahier des charges — Univers Academy  ·  version 1.0')
+run = header.add_run('Cahier des charges — Solutech  ·  version 1.0')
 run.font.size = Pt(8)
 run.font.color.rgb = GREY
 
@@ -658,7 +658,7 @@ set_cell_margins(band_cell, top=240, bottom=240, left=260, right=260)
 band_cell.text = ''
 p = band_cell.paragraphs[0]
 p.paragraph_format.space_after = Pt(2)
-run = p.add_run('UNIVERS ACADEMY')
+run = p.add_run('SOLUTECH')
 run.bold = True
 run.font.size = Pt(13)
 run.font.color.rgb = GOLD

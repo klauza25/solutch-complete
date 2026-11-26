@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -9,8 +9,8 @@ msgstr ""
 msgid "Accès refusé"
 msgstr "Access denied"
 
-msgid "Accès refusé — Univers Academy"
-msgstr "Access denied — Univers Academy"
+msgid "Accès refusé — Solutech"
+msgstr "Access denied — Solutech"
 
 msgid "Vous n'avez pas les permissions nécessaires pour cette action."
 msgstr "You do not have the required permissions for this action."
@@ -19,8 +19,8 @@ msgid "Votre compte est suspendu ou désactivé. Contactez l'administration pour
 msgstr "Your account is suspended or disabled. Contact the administration for more information."
 
 # templates/public/access_request.html
-msgid "Demande d'accès — Univers Academy"
-msgstr "Access request — Univers Academy"
+msgid "Demande d'accès — Solutech"
+msgstr "Access request — Solutech"
 
 msgid "Compléter ma demande d'accès"
 msgstr "Complete my access request"

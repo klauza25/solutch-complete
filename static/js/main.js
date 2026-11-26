@@ -1,1 +1,1 @@
-// Univers Academy main JS
+// Solutech main JS

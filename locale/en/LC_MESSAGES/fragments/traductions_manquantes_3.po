@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -133,8 +133,8 @@ msgstr "Submitted on"
 msgid "Suivi de candidature"
 msgstr "Application tracking"
 
-msgid "Suivi de candidature — Univers Academy"
-msgstr "Application tracking — Univers Academy"
+msgid "Suivi de candidature — Solutech"
+msgstr "Application tracking — Solutech"
 
 msgid "Suivi des encaissements récents"
 msgstr "Recent collections tracking"
@@ -145,14 +145,14 @@ msgstr "Track my application"
 msgid "Suivre une candidature"
 msgstr "Track an application"
 
-msgid "Super Admin — Univers Academy"
-msgstr "Super Admin — Univers Academy"
+msgid "Super Admin — Solutech"
+msgstr "Super Admin — Solutech"
 
 msgid "Supervision"
 msgstr "Supervision"
 
-msgid "Supervision financière — Univers Academy"
-msgstr "Financial supervision — Univers Academy"
+msgid "Supervision financière — Solutech"
+msgstr "Financial supervision — Solutech"
 
 msgid "Séances réalisées"
 msgstr "Delivered sessions"

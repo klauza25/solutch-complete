@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Report-Msgid-Bugs-To: \n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -2845,9 +2845,6 @@ msgstr "View users"
 msgid "Consultez l'état de votre dossier de bourse."
 msgstr "View the status of your scholarship record."
 
-msgid "Contrôle financier — %(m)s"
-msgstr "Financial control — %(m)s"
-
 msgid ""
 "Demande envoyée le %(d)s. Aucun accès n'est accordé avant la décision du "
 "super administrateur."
@@ -3431,9 +3428,6 @@ msgstr ""
 
 msgid "%(c)s opération(s) correspondant aux critères"
 msgstr "%(c)s transaction(s) matching these criteria"
-
-msgid "%(c)s opération(s) validée(s) ce mois · toutes origines confondues"
-msgstr "%(c)s validated transaction(s) this month · all sources combined"
 
 msgid "%(c)s événement(s) correspondant aux critères"
 msgstr "%(c)s event(s) matching these criteria"
@@ -4844,9 +4838,6 @@ msgstr "Contact e-mail"
 msgid "Encaisser les mensualités"
 msgstr "Collect the monthly payments"
 
-msgid "Encaissés ce mois"
-msgstr "Collected this month"
-
 msgid "Feuille de suivi, cahier de texte et reçu."
 msgstr "Tracking sheet, class register and receipt."
 
@@ -5006,9 +4997,6 @@ msgstr "Current value"
 
 msgid "Validés"
 msgstr "Validated"
-
-msgid "Versés ce mois"
-msgstr "Paid out this month"
 
 msgid "Vous avez demandé à utiliser cette adresse pour votre compte %(nom)s."
 msgstr "You asked to use this address for your %(nom)s account."
@@ -5710,14 +5698,14 @@ msgid "Estimation indicative : aucun montant n’est versé ni écrit en caisse.
 msgstr ""
 "Indicative estimate: no amount is paid out or recorded in the cash register."
 
-msgid "Univers Academy — administration"
-msgstr "Univers Academy — Administration"
+msgid "Solutech — administration"
+msgstr "Solutech — Administration"
 
 msgid "Centre de formation — Brazzaville"
 msgstr "Training centre — Brazzaville"
 
-msgid "Univers Academy — administration technique"
-msgstr "Univers Academy — Technical administration"
+msgid "Solutech — administration technique"
+msgstr "Solutech — Technical administration"
 
 msgid "Voir le site"
 msgstr "View site"
@@ -5734,8 +5722,8 @@ msgstr "Key figures"
 msgid "Aucune action récente."
 msgstr "No recent activity."
 
-msgid "Administration Univers Academy"
-msgstr "Univers Academy Administration"
+msgid "Administration Solutech"
+msgstr "Solutech Administration"
 
 msgid "Espace réservé à l'équipe technique."
 msgstr "Restricted to the technical team."

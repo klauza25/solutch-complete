@@ -1,6 +1,6 @@
-# Prompt de conception — Univers Academy
+# Prompt de conception — Solutech
 
-> **But du document.** Ce fichier contient un prompt complet, réutilisable tel quel, pour faire concevoir et réaliser la plateforme **Univers Academy** par un agent de codage (Claude Code, Codex, Cursor, Copilot Workspace, etc.) ou par un développeur qui reprend le projet.
+> **But du document.** Ce fichier contient un prompt complet, réutilisable tel quel, pour faire concevoir et réaliser la plateforme **Solutech** par un agent de codage (Claude Code, Codex, Cursor, Copilot Workspace, etc.) ou par un développeur qui reprend le projet.
 >
 > Il est aligné sur le code et la base au 10/11/2026. Le document de référence fonctionnel reste `docs/CAHIER_DES_CHARGES.md` : en cas de doute, c'est lui qui tranche.
 
@@ -22,7 +22,7 @@ Le prompt est volontairement prescriptif. Il décrit le résultat attendu, pas s
 
 Tu es **développeur Django senior**, spécialisé dans les applications de gestion métier, la sécurité applicative et les interfaces sobres. Tu travailles en français, dans un contexte de centre de formation professionnelle.
 
-**Mission** : concevoir et réaliser une application web de gestion complète pour **Univers Academy**, un centre de formation à Brazzaville (République du Congo). L'application couvre :
+**Mission** : concevoir et réaliser une application web de gestion complète pour **Solutech**, un centre de formation à Brazzaville (République du Congo). L'application couvre :
 
 - le portail public et les candidatures aux bourses ;
 - l'accueil, les visites et les prospects ;
@@ -895,7 +895,7 @@ Une fonctionnalité est terminée quand **tout** est vrai :
 
 ## 22. Prompt condensé (variante courte)
 
-> Tu es développeur Django senior. Conçois et réalise **Univers Academy**, une plateforme de gestion de centre de formation à Brazzaville : portail public, bourses, accueil/visites/prospects, secrétariat (étudiants, inscriptions, documents), pédagogie (catalogue, modules, leçons, groupes, séances, présences, cahier de texte, ressources), comptabilité (caisse multi-comptes, clôtures, paiements, reçus), réglages, comptes/rôles/audit, et synchronisation horaire de deux Google Sheets privés via compte de service.
+> Tu es développeur Django senior. Conçois et réalise **Solutech**, une plateforme de gestion de centre de formation à Brazzaville : portail public, bourses, accueil/visites/prospects, secrétariat (étudiants, inscriptions, documents), pédagogie (catalogue, modules, leçons, groupes, séances, présences, cahier de texte, ressources), comptabilité (caisse multi-comptes, clôtures, paiements, reçus), réglages, comptes/rôles/audit, et synchronisation horaire de deux Google Sheets privés via compte de service.
 >
 > Pile : Python 3, Django 5.2, SQLite ou PostgreSQL par `DATABASE_URL`, Tailwind compilé, `openpyxl`, `google-auth`, interface française traduisible, 39 modèles en UUID, 8 rôles actifs, 19 permissions fines.
 >

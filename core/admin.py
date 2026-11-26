@@ -353,6 +353,6 @@ admin.site.register(ResourceFeedback)
 
 # Identité de l'administration technique : le thème et les gabarits qui l'habillent
 # sont dans templates/admin/ et static/css/admin-univers.css.
-admin.site.site_header = _('Univers Academy — administration')
-admin.site.site_title = _('Univers Academy — administration')
+admin.site.site_header = _('Solutech — administration')
+admin.site.site_title = _('Solutech — administration')
 admin.site.index_title = _('Administration technique')

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -101,8 +101,8 @@ msgid "Année réglée"
 msgstr "Settled year"
 
 # templates/dashboard/comptabilite/payment_months.html
-msgid "Encaisser les mensualités — Univers Academy"
-msgstr "Collect the monthly payments — Univers Academy"
+msgid "Encaisser les mensualités — Solutech"
+msgstr "Collect the monthly payments — Solutech"
 
 msgid "Encaisser les mois d'un dossier"
 msgstr "Collect a file's months"

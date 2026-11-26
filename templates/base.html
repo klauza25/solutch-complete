@@ -7,7 +7,7 @@
     <meta name="description" content="{% block meta_description %}{{ plateforme.nom }} — {% translate "plateforme de gestion académique" %}{% endblock %}">
     <title>{% block title %}{{ plateforme.nom }}{% endblock %}</title>
     <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-    {% static 'img/logo-univers.jpg' as social_image %}
+    {% static 'img/logo-solutech.svg' as social_image %}
     <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
     <meta property="og:title" content="{% block social_title %}{{ plateforme.nom }}{% endblock %}">
     <meta property="og:description" content="{{ plateforme.nom }} — {{ plateforme.signature }}">
@@ -67,7 +67,7 @@
     </script>
 
     <!-- Tailwind CSS compilé -->
-    <link href="{% static 'css/output.css' %}?v=20261126-theme-mobile" rel="stylesheet">
+    <link href="{% static 'css/output.css' %}?v=20261126-dashboard-refresh" rel="stylesheet">
 
     <style><!--
         /* Police globale */
@@ -136,8 +136,8 @@
             place-items: center;
             padding: 24px;
             background: linear-gradient(135deg,
-                var(--ua-hero-from, #5b5bf6) 0%,
-                var(--ua-hero-to, #aab4fc) 100%);
+                var(--ua-hero-from, #5067eb) 0%,
+                var(--ua-hero-to, #b8c1fd) 100%);
             color: #fff;
             transition: opacity .25s ease, visibility .25s ease;
         }
@@ -185,7 +185,7 @@
         <div class="ua-global-loading-card">
             <div class="ua-global-loading-spinner" aria-hidden="true"></div>
             <p class="ua-global-loading-title">{% translate "Chargement…" %}</p>
-            <p class="ua-global-loading-text">{{ plateforme.nom|default:'Univers Academy' }}</p>
+            <p class="ua-global-loading-text">{{ plateforme.nom|default:'Solutech' }}</p>
         </div>
     </div>
     <noscript><style><!-- .ua-global-loading { display: none; } --></style></noscript>

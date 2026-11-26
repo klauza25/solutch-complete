@@ -469,7 +469,7 @@ class PlatformSetting(models.Model):
 
     id = models.BigAutoField(primary_key=True)
     nom = models.CharField(
-        max_length=120, default='Universe Academy',
+        max_length=120, default='Solutech',
         verbose_name=_("Nom de l'établissement"),
         help_text=_("Le mot qui signe les écrans, les reçus et les documents imprimés."),
     )

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -31,8 +31,8 @@ msgid "Programmes"
 msgstr "Programs"
 
 # templates/dashboard/pedagogie/attendance_history.html
-msgid "Présences — Univers Academy"
-msgstr "Attendance — Univers Academy"
+msgid "Présences — Solutech"
+msgstr "Attendance — Solutech"
 
 msgid "Historique des présences"
 msgstr "Attendance history"
@@ -160,8 +160,8 @@ msgid "Enregistrer"
 msgstr "Save"
 
 # templates/dashboard/pedagogie/course_session_list.html
-msgid "Groupes — Univers Academy"
-msgstr "Class groups — Univers Academy"
+msgid "Groupes — Solutech"
+msgstr "Class groups — Solutech"
 
 msgid "Groupes de formation"
 msgstr "Training class groups"
@@ -223,8 +223,8 @@ msgstr "Module %(n)s · %(t)s"
 msgid "%(h)s h prévues · %(c)s leçon(s)"
 msgstr "%(h)s planned hours · %(c)s lesson(s)"
 
-msgid "Programmes — Univers Academy"
-msgstr "Programs — Univers Academy"
+msgid "Programmes — Solutech"
+msgstr "Programs — Solutech"
 
 msgid "Programmes pédagogiques"
 msgstr "Academic programs"
@@ -251,8 +251,8 @@ msgid "Aucune formation accessible."
 msgstr "No accessible program."
 
 # templates/dashboard/pedagogie/progression.html
-msgid "Progression — Univers Academy"
-msgstr "Progress — Univers Academy"
+msgid "Progression — Solutech"
+msgstr "Progress — Solutech"
 
 msgid "Progression des programmes"
 msgstr "Program progress"
@@ -338,8 +338,8 @@ msgstr "Be the first to share your opinion."
 msgid "%(n)s avis"
 msgstr "%(n)s reviews"
 
-msgid "Ressources pédagogiques — Univers Academy"
-msgstr "Learning resources — Univers Academy"
+msgid "Ressources pédagogiques — Solutech"
+msgstr "Learning resources — Solutech"
 
 msgid "Ressources pédagogiques"
 msgstr "Learning resources"
@@ -473,8 +473,8 @@ msgid "Enregistrer la séance"
 msgstr "Save the session"
 
 # templates/dashboard/pedagogie/sessions.html
-msgid "Séances — Univers Academy"
-msgstr "Sessions — Univers Academy"
+msgid "Séances — Solutech"
+msgstr "Sessions — Solutech"
 
 msgid "Séances et comptes rendus"
 msgstr "Sessions and reports"
@@ -511,8 +511,8 @@ msgid "Modifier la séance"
 msgstr "Edit the session"
 
 # templates/dashboard/pedagogie/textbook_index.html
-msgid "Cahier de texte — Univers Academy"
-msgstr "Class register — Univers Academy"
+msgid "Cahier de texte — Solutech"
+msgstr "Class register — Solutech"
 
 msgid "Une ligne par cours : date, heures, notions enseignées, nombre d'apprenants et observations."
 msgstr "One line per class: date, hours, concepts taught, number of learners and observations."
@@ -653,8 +653,8 @@ msgstr "%(a)s of %(b)s enrolled"
 msgid "%(n)s places prises"
 msgstr "%(n)s seats taken"
 
-msgid "Formateur — Univers Academy"
-msgstr "Trainer — Univers Academy"
+msgid "Formateur — Solutech"
+msgstr "Trainer — Solutech"
 
 msgid "Vos groupes de formation"
 msgstr "Your training groups"

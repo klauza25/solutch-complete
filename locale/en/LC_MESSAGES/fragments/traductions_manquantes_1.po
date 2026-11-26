@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -107,8 +107,8 @@ msgstr "Action, entity, identifier, actor…"
 msgid "Activité récente"
 msgstr "Recent activity"
 
-msgid "Administrateur — Univers Academy"
-msgstr "Administrator — Univers Academy"
+msgid "Administrateur — Solutech"
+msgstr "Administrator — Solutech"
 
 msgid "Annulées"
 msgstr "Cancelled"
@@ -210,20 +210,20 @@ msgstr "Applicant"
 msgid "Candidater à une bourse d'études"
 msgstr "Apply for a scholarship"
 
-msgid "Candidater à une bourse — Univers Academy"
-msgstr "Apply for a scholarship — Univers Academy"
+msgid "Candidater à une bourse — Solutech"
+msgstr "Apply for a scholarship — Solutech"
 
 msgid "Candidature soumise"
 msgstr "Application submitted"
 
-msgid "Candidature soumise — Univers Academy"
-msgstr "Application submitted — Univers Academy"
+msgid "Candidature soumise — Solutech"
+msgstr "Application submitted — Solutech"
 
 msgid "Candidatures bourse"
 msgstr "Scholarship applications"
 
-msgid "Candidatures bourse — Univers Academy"
-msgstr "Scholarship applications — Univers Academy"
+msgid "Candidatures bourse — Solutech"
+msgstr "Scholarship applications — Solutech"
 
 msgid "Candidatures à examiner"
 msgstr "Applications to review"
@@ -258,8 +258,8 @@ msgstr "Total accounts"
 msgid "Comptes étudiants ouverts"
 msgstr "Student accounts opened"
 
-msgid "Connexion — Universe Academy"
-msgstr "Sign in — Universe Academy"
+msgid "Connexion — Solutech"
+msgstr "Sign in — Solutech"
 
 msgid "Conservez ces informations pour suivre l'état de votre candidature."
 msgstr "Keep this information to track the status of your application."
@@ -288,8 +288,8 @@ msgstr "View the status of your scholarship record."
 msgid "Contrôle financier — %(m)s"
 msgstr "Financial control — %(m)s"
 
-msgid "Créer un compte — Universe Academy"
-msgstr "Create an account — Universe Academy"
+msgid "Créer un compte — Solutech"
+msgstr "Create an account — Solutech"
 
 msgid ""
 "Demande envoyée le %(d)s. Aucun accès n'est accordé avant la décision du "
@@ -304,8 +304,8 @@ msgstr "Access requests"
 msgid "Demandes d'accès en attente"
 msgstr "Pending access requests"
 
-msgid "Demandes d'accès — Univers Academy"
-msgstr "Access requests — Univers Academy"
+msgid "Demandes d'accès — Solutech"
+msgstr "Access requests — Solutech"
 
 msgid "Demandes en attente"
 msgstr "Pending requests"

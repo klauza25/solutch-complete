@@ -1,63 +1,63 @@
-/* Identité Univers Academy pour l'administration Django.
+/* Identité Solutech pour l'administration Django.
    Chargé après base.css et dark_mode.css : les variables ci-dessus écrasent
    celles de Django sans toucher à ses fichiers. */
 
 html[data-theme="light"],
 :root {
-    --primary: #5b5bf6;
-    --secondary: #4646d6;
+    --primary: #5067eb;
+    --secondary: #3f52c9;
     --accent: #ffffff;
     --primary-fg: #ffffff;
 
-    --body-fg: #1e2044;
-    --body-bg: #e9eafb;
-    --body-quiet-color: #6d719b;
+    --body-fg: #23244f;
+    --body-bg: #d9d9fb;
+    --body-quiet-color: #787da6;
     --body-medium-color: #41446f;
-    --body-loud-color: #1e2044;
+    --body-loud-color: #23244f;
 
     --header-color: #ffffff;
     --header-branding-color: #ffffff;
-    --header-bg: #5b5bf6;
+    --header-bg: #5067eb;
     --header-link-color: #ffffff;
 
-    --breadcrumbs-fg: #ecebfe;
+    --breadcrumbs-fg: #e9ecff;
     --breadcrumbs-link-fg: #ffffff;
-    --breadcrumbs-bg: #4646d6;
+    --breadcrumbs-bg: #3f52c9;
 
-    --link-fg: #4646d6;
-    --link-hover-color: #5b5bf6;
-    --link-selected-fg: #4646d6;
+    --link-fg: #3f52c9;
+    --link-hover-color: #5067eb;
+    --link-selected-fg: #3f52c9;
 
     --hairline-color: #e6e7f5;
-    --border-color: #dcdff2;
-    --darkened-bg: #f8f8fe;
-    --selected-bg: #ecebfe;
-    --selected-row: #ecebfe;
+    --border-color: #dfe2f7;
+    --darkened-bg: #f7f8ff;
+    --selected-bg: #e9ecff;
+    --selected-row: #e9ecff;
 
     --button-fg: #ffffff;
-    --button-bg: #5b5bf6;
-    --button-hover-bg: #4646d6;
-    --default-button-bg: #5b5bf6;
-    --default-button-hover-bg: #4646d6;
+    --button-bg: #5067eb;
+    --button-hover-bg: #3f52c9;
+    --default-button-bg: #5067eb;
+    --default-button-hover-bg: #3f52c9;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --primary: #8b8bff;
-        --secondary: #6d6de0;
+        --primary: #8f9bff;
+        --secondary: #6f7ee6;
         --body-fg: #eef0fb;
         --body-bg: #101127;
         --body-quiet-color: #a3a8cc;
-        --header-bg: #2b2c56;
-        --link-fg: #a5b4fc;
-        --border-color: #34376a;
+        --header-bg: #2b3059;
+        --link-fg: #a9b6ff;
+        --border-color: #343a70;
         --darkened-bg: #1a1c38;
     }
 }
 
 html[data-theme="dark"] {
-    --primary: #8b8bff;
-    --secondary: #6d6de0;
+    --primary: #8f9bff;
+    --secondary: #6f7ee6;
     --accent: #eef0fb;
     --primary-fg: #101127;
 
@@ -69,34 +69,34 @@ html[data-theme="dark"] {
 
     --header-color: #eef0fb;
     --header-branding-color: #eef0fb;
-    --header-bg: #2b2c56;
+    --header-bg: #2b3059;
     --header-link-color: #eef0fb;
 
     --breadcrumbs-fg: #cfd3ec;
     --breadcrumbs-link-fg: #ffffff;
-    --breadcrumbs-bg: #35366a;
+    --breadcrumbs-bg: #363c72;
 
-    --link-fg: #a5b4fc;
-    --link-hover-color: #c7d2fe;
-    --link-selected-fg: #a5b4fc;
+    --link-fg: #a9b6ff;
+    --link-hover-color: #cdd6ff;
+    --link-selected-fg: #a9b6ff;
 
-    --hairline-color: #2c2e56;
-    --border-color: #34376a;
+    --hairline-color: #30345f;
+    --border-color: #343a70;
     --darkened-bg: #1a1c38;
-    --selected-bg: #2b2c56;
-    --selected-row: #2b2c56;
+    --selected-bg: #2b3059;
+    --selected-row: #2b3059;
 
     --button-fg: #101127;
-    --button-bg: #8b8bff;
-    --button-hover-bg: #a2a2ff;
-    --default-button-bg: #8b8bff;
-    --default-button-hover-bg: #a2a2ff;
+    --button-bg: #8f9bff;
+    --button-hover-bg: #aab4ff;
+    --default-button-bg: #8f9bff;
+    --default-button-hover-bg: #aab4ff;
 }
 
 /* Bandeau ------------------------------------------------------------------ */
 #header {
     padding: 10px 28px;
-    box-shadow: 0 6px 20px rgba(30, 32, 68, 0.14);
+    box-shadow: 0 6px 20px rgba(35, 36, 79, 0.14);
 }
 
 #ua-admin-brand {
@@ -162,8 +162,8 @@ html[data-theme="dark"] {
     padding: 28px 32px;
     border-radius: 18px;
     color: #ffffff;
-    background: linear-gradient(120deg, #5b5bf6 0%, #7c83f9 55%, #aab4fc 100%);
-    box-shadow: 0 18px 40px rgba(91, 91, 246, 0.24);
+    background: linear-gradient(120deg, #5067eb 0%, #7f8cf5 55%, #b8c1fd 100%);
+    box-shadow: 0 18px 40px rgba(80, 103, 235, 0.28);
 }
 
 .ua-admin-hero h1 {
@@ -214,13 +214,13 @@ html[data-theme="dark"] {
 
 .ua-admin-btn-primary {
     background: #ffffff;
-    color: #4646d6;
+    color: #3f52c9;
     border-color: #ffffff;
 }
 
 .ua-admin-btn-primary:hover {
-    background: #ecebfe;
-    color: #4646d6;
+    background: #e9ecff;
+    color: #3f52c9;
 }
 
 .ua-admin-stats {
@@ -238,7 +238,7 @@ html[data-theme="dark"] {
     border: 1px solid var(--hairline-color);
     border-radius: 14px;
     background: var(--body-bg);
-    box-shadow: 0 10px 25px rgba(70, 75, 170, 0.07);
+    box-shadow: 0 10px 25px rgba(72, 83, 180, 0.09);
 }
 
 .ua-admin-stat-valeur {
@@ -325,7 +325,7 @@ body.login #content-main {
     border: 1px solid var(--hairline-color);
     border-radius: 18px;
     background: var(--body-bg);
-    box-shadow: 0 22px 50px rgba(30, 32, 68, 0.16);
+    box-shadow: 0 22px 50px rgba(35, 36, 79, 0.16);
     text-align: center;
 }
 
@@ -335,7 +335,7 @@ body.login #content-main {
     object-fit: cover;
     border-radius: 16px;
     border: 2px solid var(--body-bg);
-    box-shadow: 0 8px 20px rgba(30, 32, 68, 0.14);
+    box-shadow: 0 8px 20px rgba(35, 36, 79, 0.14);
 }
 
 .ua-admin-login-carte h1 {

@@ -96,7 +96,7 @@ class Command(BaseCommand):
         # Le header porte le charset : sans lui Django décode mal les msgstr
         # accentués à la lecture du .mo.
         metadonnees = {
-            'Project-Id-Version': 'Univers Academy',
+            'Project-Id-Version': 'Solutech',
             'Report-Msgid-Bugs-To': '',
             'MIME-Version': '1.0',
             'Content-Type': 'text/plain; charset=UTF-8',

@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load i18n static %}
 
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Univers Academy — administration') }}{% endblock %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Solutech — administration') }}{% endblock %}
 
 {% block extrahead %}{{ block.super }}
 <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
@@ -13,9 +13,9 @@
 
 {% block branding %}
 <div id="ua-admin-brand">
-    <img src="{% static 'img/logo-univers.jpg' %}" alt="" class="ua-admin-logo">
+    <img src="{% static 'img/logo-solutech.svg' %}" alt="" class="ua-admin-logo">
     <span class="ua-admin-brand-texte">
-        <strong>{{ site_header|default:_('Univers Academy — administration') }}</strong>
+        <strong>{{ site_header|default:_('Solutech — administration') }}</strong>
         <small>{% translate "Centre de formation — Brazzaville" %}</small>
     </span>
 </div>
@@ -34,5 +34,5 @@
 {% endblock %}
 
 {% block footer %}
-<p>{% translate "Univers Academy — administration technique" %}</p>
+<p>{% translate "Solutech — administration technique" %}</p>
 {% endblock %}

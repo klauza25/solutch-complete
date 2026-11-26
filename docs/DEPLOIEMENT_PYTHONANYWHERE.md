@@ -1,4 +1,4 @@
-# Déploiement PythonAnywhere — Univers Academy
+# Déploiement PythonAnywhere — Solutech
 
 Marche à suivre pour mettre le projet `academy` en ligne sur
 [PythonAnywhere](https://www.pythonanywhere.com) : une application web, une

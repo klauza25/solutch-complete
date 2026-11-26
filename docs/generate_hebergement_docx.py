@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Génère la note d'hébergement d'Univers Academy (DOCX puis PDF).
+"""Génère la note d'hébergement de Solutech (DOCX puis PDF).
 
 Le document reprend les contraintes réelles du projet (Django 5.1,
 media locaux, PostgreSQL prêt via DATABASE_URL) et compare quatre scénarios
@@ -174,7 +174,7 @@ def monospace(lines):
 def add_page_number_footer(section):
     paragraph = section.footer.paragraphs[0]
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = paragraph.add_run('Univers Academy — note d’hébergement · page ')
+    run = paragraph.add_run('Solutech — note d’hébergement · page ')
     run.font.size = Pt(8)
     run.font.color.rgb = MUTED
     field = OxmlElement('w:fldSimple')
@@ -206,7 +206,7 @@ add_page_number_footer(section)
 
 cover = doc.add_paragraph()
 cover.paragraph_format.space_before = Pt(40)
-run = cover.add_run('UNIVERS ACADEMY')
+run = cover.add_run('SOLUTECH')
 run.bold = True
 run.font.size = Pt(11)
 run.font.color.rgb = MUTED
@@ -246,7 +246,7 @@ p_pr.append(p_bdr)
 
 para(
     'Cette note compare quatre familles d’hébergement pour la plateforme '
-    'de gestion d’Univers Academy, en tenant compte du code réel du projet : '
+    'de gestion d’Solutech, en tenant compte du code réel du projet : '
     'Django 5.1, PostgreSQL déjà préparé, fichiers media locaux, '
     'authentification locale et un volume d’utilisation de petite structure. '
     'Elle se termine par une recommandation, un budget et une liste de '

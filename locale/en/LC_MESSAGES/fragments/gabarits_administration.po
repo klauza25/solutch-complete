@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
 # templates/dashboard/super_admin/users.html
-msgid "Gestion des utilisateurs — Univers Academy"
-msgstr "User management — Univers Academy"
+msgid "Gestion des utilisateurs — Solutech"
+msgstr "User management — Solutech"
 
 msgid "Utilisateurs"
 msgstr "Users"
@@ -40,8 +40,8 @@ msgid "Aucun utilisateur trouvé"
 msgstr "No user found"
 
 # templates/dashboard/super_admin/user_form.html
-msgid "Créer/Modifier utilisateur — Univers Academy"
-msgstr "Create/Edit user — Univers Academy"
+msgid "Créer/Modifier utilisateur — Solutech"
+msgstr "Create/Edit user — Solutech"
 
 msgid "Créer un utilisateur"
 msgstr "Create a user"
@@ -56,8 +56,8 @@ msgid "Renseignez l'identité, le rôle et les identifiants du nouveau compte."
 msgstr "Enter the identity, role and credentials of the new account."
 
 # templates/dashboard/super_admin/user_detail.html
-msgid "Détail utilisateur — Univers Academy"
-msgstr "User details — Univers Academy"
+msgid "Détail utilisateur — Solutech"
+msgstr "User details — Solutech"
 
 msgid "Code non attribué"
 msgstr "No code assigned"
@@ -138,8 +138,8 @@ msgid "Vous consultez votre propre fiche : vos rôles et votre statut ne peuvent
 msgstr "You are viewing your own profile: your roles and your status cannot be changed here. Use another manager account."
 
 # templates/dashboard/responsable_pedagogique/index.html
-msgid "Responsable Pédagogique — Univers Academy"
-msgstr "Academic manager — Univers Academy"
+msgid "Responsable Pédagogique — Solutech"
+msgstr "Academic manager — Solutech"
 
 msgid "Suivi pédagogique"
 msgstr "Academic follow-up"

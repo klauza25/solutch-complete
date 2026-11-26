@@ -24,7 +24,7 @@ class ParametresGenerauxBase(BusinessTestBase):
 
     def payload(self, **surcharge):
         data = {
-            'nom': 'Universe Academy',
+            'nom': 'Solutech',
             'signature': self.reglages.signature,
             'adresse': self.reglages.adresse,
             'telephone': self.reglages.telephone,
@@ -42,7 +42,7 @@ class ParametresGenerauxBase(BusinessTestBase):
 class ParametresModeleTest(ParametresGenerauxBase):
     def test_la_ligne_nait_avec_la_migration(self):
         self.assertEqual(PlatformSetting.objects.count(), 1)
-        self.assertEqual(self.reglages.nom, 'Universe Academy')
+        self.assertEqual(self.reglages.nom, 'Solutech')
         self.assertEqual(self.reglages.devise, 'FCFA')
         self.assertEqual(self.reglages.seuil_alerte, 80)
 
@@ -57,7 +57,7 @@ class ParametresModeleTest(ParametresGenerauxBase):
         self.assertEqual(PlatformSetting.objects.count(), 0)
         ligne = parametres.ligne()
         self.assertIsNone(ligne.pk)
-        self.assertEqual(ligne.nom, 'Universe Academy')
+        self.assertEqual(ligne.nom, 'Solutech')
         self.assertEqual(PlatformSetting.objects.count(), 0)
 
     def test_le_bloc_legal_ne_sort_que_ce_qu_on_lui_donne(self):
@@ -120,7 +120,7 @@ class ParametresEcranTest(ParametresGenerauxBase):
     def test_la_direction_consulte_ses_reglages(self):
         page = self.client.get(reverse('core:dashboard:platform-settings'))
         self.assertEqual(page.status_code, 200)
-        self.assertContains(page, 'Universe Academy')
+        self.assertContains(page, 'Solutech')
         self.assertContains(page, self.reglages.telephone)
 
     def test_la_direction_enregistre_et_sa_trace_rest(self):
@@ -138,13 +138,13 @@ class ParametresEcranTest(ParametresGenerauxBase):
         self.assertEqual(self.reglages.nom, 'Académie Univers')
         self.assertEqual(self.reglages.seuil_alerte, 75)
         entree = self.assert_audited('PLATFORM_SETTINGS_EDIT', self.reglages.pk)
-        self.assertEqual(entree.before_summary['nom'], 'Universe Academy')
+        self.assertEqual(entree.before_summary['nom'], 'Solutech')
         self.assertEqual(entree.after_summary['nom'], 'Académie Univers')
 
     def test_un_seuil_absurde_est_refuse_sans_rien_ecrire(self):
         page = self.client.post(
             reverse('core:dashboard:platform-settings'),
-            {'nom': 'Universe Academy', 'signature': '', 'adresse': '',
+            {'nom': 'Solutech', 'signature': '', 'adresse': '',
              'telephone': '', 'email': '', 'rccm': '', 'niu': '', 'cnss': '',
              'devise': 'FCFA', 'seuil_alerte': '200'})
         self.assertEqual(page.status_code, 200)
@@ -174,11 +174,11 @@ class ParametresAffichageTest(ParametresGenerauxBase):
     """Ce que la direction écrit dans les réglages se relit sur les écrans."""
 
     def test_le_nom_de_l_etablissement_signe_le_tableau_de_bord(self):
-        self.reglages.nom = 'Centre Univers Academy'
+        self.reglages.nom = 'Centre Solutech'
         self.reglages.save()
         page = self.client_for(self.super_admin).get(
             reverse('core:dashboard:super-admin-dashboard'))
-        self.assertContains(page, 'Centre Univers Academy')
+        self.assertContains(page, 'Centre Solutech')
 
     def test_le_nom_et_la_devise_sont_passes_aux_gabarits(self):
         self.reglages.devise = 'CDF'

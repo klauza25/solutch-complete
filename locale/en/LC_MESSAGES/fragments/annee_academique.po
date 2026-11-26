@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -59,8 +59,8 @@ msgid "Changer d'année"
 msgstr "Change year"
 
 # templates/dashboard/reglages/academic_years.html
-msgid "Années académiques — Univers Academy"
-msgstr "Academic years — Univers Academy"
+msgid "Années académiques — Solutech"
+msgstr "Academic years — Solutech"
 
 msgid "La direction pose les dates de chaque année et coche celle qui est en cours. Les listes d'étudiants, d'inscrits et de groupes s'y règlent."
 msgstr "Management sets the dates of each year and ticks the one in progress. The student, enrollment and group lists are set against it."

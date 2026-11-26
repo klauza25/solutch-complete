@@ -1,4 +1,4 @@
-# Validation métier — Univers Academy
+# Validation métier — Solutech
 
 Document de suivi des fonctionnalités implémentées et des tests automatisés.
 Dernière exécution : **20/11/2026** — `python manage.py test core.tests` :
@@ -247,7 +247,7 @@ production.
 - Espace étudiant : ressources publiées et historique de ses présences.
 - Cahier de texte du formateur : après chaque séance, le formateur renseigne
   les notions enseignées, les horaires réellement assurés et le nombre
-  d'apprenants ; une feuille imprimable (en-tête Univers Academy, identité
+  d'apprenants ; une feuille imprimable (en-tête Solutech, identité
   formateur/filière/classe, tableau dates-heures-notions-effectif-observations
   et totaux) reprend exactement le formulaire papier.
 - Fiche de cours de l'apprenant : après chaque séance réalisée, l'étudiant
@@ -397,7 +397,7 @@ production.
   (`parametres_generaux_ligne_unique`) : trois orthographes du nom ne peuvent
   plus coexister sur deux documents officiels.
 - **Portée validée par la direction** (arbitrage du 05/11/2026) : nom officiel
-  « Universe Academy », coordonnées reprises des documents officiels, et **rien
+  « Solutech », coordonnées reprises des documents officiels, et **rien
   de plus** que le seuil et la devise. Aucun tarif, aucun calendrier, aucune
   conversion monétaire.
 - Le libellé de devise change **ce qui s'écrit à côté des montants** ; il ne

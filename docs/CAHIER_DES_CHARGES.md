@@ -1,6 +1,6 @@
 # Cahier des charges
 
-## Univers Academy — plateforme de gestion d'un centre de formation
+## Solutech — plateforme de gestion d'un centre de formation
 
 | Rubrique | Valeur |
 |---|---|
@@ -42,7 +42,7 @@
 
 ## 0. Résumé exécutif
 
-Univers Academy est une application web de gestion d'un centre de formation. Elle réunit dans une seule base les dossiers étudiants, les inscriptions, le catalogue pédagogique, les groupes, les séances, les présences, les ressources, la caisse, les paiements, les bourses et le journal d'audit. Elle remplace la dispersion entre classeurs Excel/Google Sheets, fichiers locaux et saisies parallèles.
+Solutech est une application web de gestion d'un centre de formation. Elle réunit dans une seule base les dossiers étudiants, les inscriptions, le catalogue pédagogique, les groupes, les séances, les présences, les ressources, la caisse, les paiements, les bourses et le journal d'audit. Elle remplace la dispersion entre classeurs Excel/Google Sheets, fichiers locaux et saisies parallèles.
 
 Le système est aujourd'hui fonctionnel sur son cœur métier : authentification locale, dix rôles, gestion des comptes et des rôles métier par l'assistant administratif, dossiers étudiants, inscriptions et encaissements, pédagogie, comptabilité de caisse, supervision, réglages d'établissement, journal d'audit, messagerie interne, administration Django à l'identité du centre et 782 tests automatisés. Les alertes flottantes sont brèves (son de 3 s, popup de 2,5 s) et ne remontent jamais une notification déjà lue. Le mode sombre garde les champs, les filtres, les listes, les options, les boutons et les couleurs en ligne lisibles. L’écran des salaires des formateurs distingue l’estimation de 30 % des paiements d’étudiants et les salaires réellement payés, lus dans le journal de caisse et filtrables par recherche, catégorie et période. La synchronisation horaire des deux classeurs Google est spécifiée, outillée et exécutée en écriture : les deux feuilles sont publiques en lecture, ce qui suffit sans compte de service ; celui-ci reste recommandé si les feuilles redeviennent privées.
 
@@ -54,7 +54,7 @@ Le présent document constitue le cahier des charges de référence : il décrit
 
 ### 1.1 L'établissement
 
-Univers Academy est un centre de formation implanté à Brazzaville (République du Congo). Il propose des formations organisées par domaine, en groupes, avec un suivi de présence, un cahier de texte, des supports pédagogiques et une facturation mensuelle ou forfaitaire.
+Solutech est un centre de formation implanté à Brazzaville (République du Congo). Il propose des formations organisées par domaine, en groupes, avec un suivi de présence, un cahier de texte, des supports pédagogiques et une facturation mensuelle ou forfaitaire.
 
 L'établissement dispose d'une identité administrative propre (nom, signature, adresse, téléphone, e-mail, RCCM, NIU, CNSS) et d'une devise d'affichage paramétrable. Ces éléments alimentent les écrans, les reçus et les documents imprimés.
 

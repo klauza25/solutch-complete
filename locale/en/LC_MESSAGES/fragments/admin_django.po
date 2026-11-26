@@ -1,19 +1,19 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
 # templates/admin/ — identité de l'administration Django.
-msgid "Univers Academy — administration"
-msgstr "Univers Academy — Administration"
+msgid "Solutech — administration"
+msgstr "Solutech — Administration"
 
 msgid "Centre de formation — Brazzaville"
 msgstr "Training centre — Brazzaville"
 
-msgid "Univers Academy — administration technique"
-msgstr "Univers Academy — Technical administration"
+msgid "Solutech — administration technique"
+msgstr "Solutech — Technical administration"
 
 msgid "Voir le site"
 msgstr "View site"
@@ -60,8 +60,8 @@ msgstr "No recent activity."
 msgid "Contenu"
 msgstr "Content"
 
-msgid "Administration Univers Academy"
-msgstr "Univers Academy Administration"
+msgid "Administration Solutech"
+msgstr "Solutech Administration"
 
 msgid "Espace réservé à l'équipe technique."
 msgstr "Restricted to the technical team."

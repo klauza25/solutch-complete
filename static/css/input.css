@@ -3,48 +3,48 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Univers Academy — dashboard design system
+   Solutech — dashboard design system
    Soft periwinkle canvas, floating cards, indigo accents.
    Toutes les couleurs passent par les tokens ci-dessous : le thème sombre ne
    redéfinit que les tokens, jamais les règles.
 --------------------------------------------------------------------------- */
 
 :root {
-    --ua-brand: #5b5bf6;
-    --ua-brand-dark: #4646d6;
-    --ua-brand-soft: #ecebfe;
-    --ua-brand-soft-hover: #e3e2fd;
-    --ua-ink: #1e2044;
-    --ua-muted: #8b8fb3;
-    --ua-line: #f0f1fa;
-    --ua-canvas: #e9eafb;
+    --ua-brand: #5067eb;
+    --ua-brand-dark: #3f52c9;
+    --ua-brand-soft: #e9ecff;
+    --ua-brand-soft-hover: #dde2ff;
+    --ua-ink: #23244f;
+    --ua-muted: #787da6;
+    --ua-line: #edeefb;
+    --ua-canvas: #d9d9fb;
 
     --ua-surface: #ffffff;
-    --ua-surface-2: #f8f8fe;
-    --ua-surface-3: #f7f7fe;
-    --ua-surface-hover: #fbfbff;
+    --ua-surface-2: #f7f8ff;
+    --ua-surface-3: #f5f6fe;
+    --ua-surface-hover: #fafaff;
     --ua-surface-scroll: #cbd5e1;
     --ua-surface-scroll-hover: #94a3b8;
 
     --ua-input-bg: #fbfbff;
     --ua-input-border: #e6e7f5;
     --ua-input-text: #3f4270;
-    --ua-input-focus: #a5b4fc;
+    --ua-input-focus: #a9b6ff;
     --ua-chip-text: #6d719b;
     --ua-nav-text: #7c80a6;
-    --ua-nav-hover-bg: #f5f6fe;
+    --ua-nav-hover-bg: #f2f4ff;
     --ua-nav-hover-text: #41446f;
     --ua-nav-label: #b3b6d4;
     --ua-table-cell: #4a4d76;
     --ua-table-head: #9a9dbe;
     --ua-hint: #a2a5c4;
 
-    --ua-shadow: rgba(70, 75, 170, 0.07);
-    --ua-shadow-brand: rgba(91, 91, 246, 0.28);
-    --ua-shadow-ink: rgba(30, 32, 68, 0.14);
+    --ua-shadow: rgba(72, 83, 180, 0.09);
+    --ua-shadow-brand: rgba(80, 103, 235, 0.3);
+    --ua-shadow-ink: rgba(35, 36, 79, 0.14);
     --ua-scheme: light;
 
-    --ua-tone-indigo-bg: #ecebfe;   --ua-tone-indigo-fg: #5b5bf6;
+    --ua-tone-indigo-bg: #e9ecff;   --ua-tone-indigo-fg: #5067eb;
     --ua-tone-green-bg: #e6f8ef;    --ua-tone-green-fg: #16a34a;
     --ua-tone-amber-bg: #fdf1df;    --ua-tone-amber-fg: #d97706;
     --ua-tone-rose-bg: #fde9ee;     --ua-tone-rose-fg: #e11d48;
@@ -52,7 +52,7 @@
     --ua-tone-violet-bg: #f2e9fe;   --ua-tone-violet-fg: #7c3aed;
 
     --ua-badge-green-bg: #e6f8ef;   --ua-badge-green-fg: #15803d;
-    --ua-badge-indigo-bg: #ecebfe;  --ua-badge-indigo-fg: #4f46e5;
+    --ua-badge-indigo-bg: #e9ecff;  --ua-badge-indigo-fg: #465bd0;
     --ua-badge-amber-bg: #fdf1df;   --ua-badge-amber-fg: #b45309;
     --ua-badge-rose-bg: #fde9ee;    --ua-badge-rose-fg: #be123c;
     --ua-badge-slate-bg: #f1f2f8;   --ua-badge-slate-fg: #5b5f85;
@@ -60,15 +60,15 @@
     --ua-count-bg: #ffedd5;         --ua-count-fg: #c2410c;
     --ua-avatar-fg: #3730a3;
     --ua-avatar-from: #e0e7ff;      --ua-avatar-to: #a5b4fc;
-    --ua-mark-from: #6366f1;        --ua-mark-to: #a5b4fc;
-    --ua-hero-from: #5b5bf6;        --ua-hero-mid: #7c83f9;  --ua-hero-to: #aab4fc;
+    --ua-mark-from: #5067eb;        --ua-mark-to: #a9b6ff;
+    --ua-hero-from: #5067eb;        --ua-hero-mid: #7f8cf5;  --ua-hero-to: #b8c1fd;
 }
 
 /* Le thème sombre n'est actif que si la donnée est résolue par le script de
    base.html : data-theme vaut toujours "light" ou "dark", jamais "auto". */
 html[data-theme="dark"] {
-    --ua-brand: #8b8bff;
-    --ua-brand-dark: #a2a2ff;
+    --ua-brand: #8f9bff;
+    --ua-brand-dark: #aab4ff;
     --ua-brand-soft: #2b2c56;
     --ua-brand-soft-hover: #35366a;
     --ua-ink: #eef0fb;
@@ -101,7 +101,7 @@ html[data-theme="dark"] {
     --ua-shadow-ink: rgba(0, 0, 0, 0.4);
     --ua-scheme: dark;
 
-    --ua-tone-indigo-bg: #2b2c56;   --ua-tone-indigo-fg: #a5b4fc;
+    --ua-tone-indigo-bg: #2b3059;   --ua-tone-indigo-fg: #a9b6ff;
     --ua-tone-green-bg: #17352a;    --ua-tone-green-fg: #6ee7a8;
     --ua-tone-amber-bg: #3a2b16;    --ua-tone-amber-fg: #fcd34d;
     --ua-tone-rose-bg: #3d1c2a;     --ua-tone-rose-fg: #fda4af;
@@ -109,7 +109,7 @@ html[data-theme="dark"] {
     --ua-tone-violet-bg: #301f45;   --ua-tone-violet-fg: #c4b5fd;
 
     --ua-badge-green-bg: #17352a;   --ua-badge-green-fg: #86efac;
-    --ua-badge-indigo-bg: #2b2c56;  --ua-badge-indigo-fg: #a5b4fc;
+    --ua-badge-indigo-bg: #2b3059;  --ua-badge-indigo-fg: #a9b6ff;
     --ua-badge-amber-bg: #3a2b16;   --ua-badge-amber-fg: #fcd34d;
     --ua-badge-rose-bg: #3d1c2a;    --ua-badge-rose-fg: #fda4af;
     --ua-badge-slate-bg: #26284f;   --ua-badge-slate-fg: #b6badb;
@@ -117,8 +117,8 @@ html[data-theme="dark"] {
     --ua-count-bg: #3a2b16;         --ua-count-fg: #fdba74;
     --ua-avatar-fg: #c7d2fe;
     --ua-avatar-from: #2b2c56;      --ua-avatar-to: #45488010;
-    --ua-mark-from: #6366f1;        --ua-mark-to: #8b8bff;
-    --ua-hero-from: #2f2f7a;        --ua-hero-mid: #4043a8;  --ua-hero-to: #55599c;
+    --ua-mark-from: #5067eb;        --ua-mark-to: #8f9bff;
+    --ua-hero-from: #303a8f;        --ua-hero-mid: #4152b5;  --ua-hero-to: #586aa8;
 }
 
 html {
@@ -161,18 +161,19 @@ html {
 }
 
 .ua-sidebar {
-    width: 264px;
+    width: 268px;
     flex-shrink: 0;
     background: var(--ua-surface);
-    border-radius: 0 30px 30px 0;
+    border-radius: 28px;
     padding: 26px 20px 22px;
+    margin: 18px 0 18px 18px;
     display: flex;
     flex-direction: column;
     gap: 22px;
-    height: 100vh;
+    height: calc(100vh - 36px);
     position: sticky;
-    top: 0;
-    box-shadow: 14px 0 44px var(--ua-shadow);
+    top: 18px;
+    box-shadow: 0 18px 44px var(--ua-shadow);
     z-index: 30;
 }
 
@@ -546,12 +547,13 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 .ua-hero {
     position: relative;
     overflow: hidden;
-    border-radius: 28px;
+    border-radius: 24px;
     padding: 30px 34px;
     color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     background: linear-gradient(115deg, var(--ua-hero-from) 0%,
         var(--ua-hero-mid) 48%, var(--ua-hero-to) 100%);
-    box-shadow: 0 24px 46px var(--ua-shadow-brand);
+    box-shadow: 0 22px 44px var(--ua-shadow-brand);
     margin-bottom: 24px;
 }
 
@@ -586,18 +588,18 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 }
 
 .ua-hero-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.1em;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.86);
     margin-bottom: 8px;
 }
 
 .ua-hero-title {
-    font-size: 1.6rem;
+    font-size: 1.85rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.2;
 }
 
@@ -739,14 +741,14 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 
 .ua-card {
     background: var(--ua-surface);
-    border-radius: 22px;
+    border-radius: 20px;
     border: 1px solid var(--ua-line);
-    box-shadow: 0 16px 36px var(--ua-shadow);
+    box-shadow: 0 14px 34px var(--ua-shadow);
     min-width: 0;
 }
 
 .ua-card-pad {
-    padding: 22px 24px;
+    padding: 20px 22px;
 }
 
 .ua-section-title {
@@ -774,7 +776,7 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 }
 
 .ua-stat {
-    padding: 20px 22px 18px;
+    padding: 18px 20px 16px;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -785,13 +787,13 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .ua-stat-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
 }
@@ -815,11 +817,11 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 }
 
 .ua-stat-value {
-    font-size: 1.7rem;
+    font-size: 1.85rem;
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     color: var(--ua-ink);
-    line-height: 1.25;
+    line-height: 1.15;
     margin-top: 2px;
 }
 
@@ -985,7 +987,7 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
     min-width: 0;
     gap: 8px;
     padding: 11px 18px;
-    border-radius: 14px;
+    border-radius: 12px;
     font-size: 0.82rem;
     font-weight: 700;
     transition: transform 0.16s ease, background-color 0.16s ease,
@@ -1034,7 +1036,7 @@ html[data-theme="light"] .ua-icone-sombre { display: none; }
 
 .ua-btn-sm {
     padding: 8px 13px;
-    border-radius: 11px;
+    border-radius: 10px;
     font-size: 0.75rem;
 }
 
@@ -1493,10 +1495,27 @@ html[data-son="off"] .ua-son-actif { display: none; }
 
 /* ---------------------------------------------------------------------------
    Utilitaires Tailwind utilisés tels quels dans les gabarits.
-   Le thème sombre les remappe sur les tokens : aucun gabarit n'a été touché
-   pour cela. La spécificité (html + attribut + classe) passe devant
-   l'utilitaire Tailwind, donc pas d'!important.
+   Les valeurs historiques en dur sont remappées sur les tokens : la palette
+   peut changer sans retoucher les fiches métier. Les mêmes sélecteurs sont
+   redéfinis plus bas pour le thème sombre, qui garde le dernier mot.
 --------------------------------------------------------------------------- */
+
+.bg-\[\#fbfbff\] { background-color: var(--ua-surface-hover); }
+.border-\[\#e6e7f5\],
+.border-\[\#eef0fb\] { border-color: var(--ua-input-border); }
+.accent-\[\#5b5bf6\] { accent-color: var(--ua-brand); }
+
+/* Couleurs posées en direct dans quelques gabarits : l'inline impose `!important`. */
+[style*="border-color:#e6e7f5"],
+[style*="border-color:#ececf8"] { border-color: var(--ua-input-border) !important; }
+[style*="color:#1e2044"] { color: var(--ua-ink) !important; }
+[style*="color:#6d719b"] { color: var(--ua-chip-text) !important; }
+[style*="color:#5b5f85"] { color: var(--ua-muted) !important; }
+[style*="color:#5b5bf6"] { color: var(--ua-brand) !important; }
+[style*="background:#f7f7fe"],
+[style*="background:#f8f8fd"] { background-color: var(--ua-surface-2) !important; }
+[style*="background:#fff"] { background-color: var(--ua-surface) !important; }
+
 
 html[data-theme="dark"] .bg-white,
 html[data-theme="dark"] .bg-gray-50,
@@ -1625,9 +1644,11 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
         left: 0;
         top: 0;
         height: 100vh;
+        margin: 0;
         transform: translateX(-108%);
         transition: transform 0.25s ease;
         border-radius: 0 26px 26px 0;
+        box-shadow: 14px 0 44px var(--ua-shadow);
     }
 
     .ua-sidebar.is-open {

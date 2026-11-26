@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
 # templates/base.html
-msgid "Univers Academy — plateforme de gestion académique"
-msgstr "Univers Academy — academic management platform"
+msgid "Solutech — plateforme de gestion académique"
+msgstr "Solutech — academic management platform"
 
 # templates/dashboard/base_dashboard.html
 msgid "Mon espace"

@@ -1,4 +1,4 @@
-"""Génère le document Word « Architecture métier — Univers Academy ».
+"""Génère le document Word « Architecture métier — Solutech ».
 
 Usage (depuis la racine du projet) :
     .\\.venv\\Scripts\\python.exe docs\\generate_architecture_docx.py
@@ -352,7 +352,7 @@ def footer_page_number(section):
     footer = section.footer
     p = footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run('Univers Academy — Architecture métier  ·  page ')
+    run = p.add_run('Solutech — Architecture métier  ·  page ')
     run.font.size = Pt(8)
     run.font.color.rgb = GREY
     add_field(p, 'PAGE')
@@ -690,7 +690,7 @@ set_cell_margins(band_cell, top=260, bottom=260, left=260, right=260)
 band_cell.text = ''
 p = band_cell.paragraphs[0]
 p.paragraph_format.space_after = Pt(2)
-run = p.add_run('UNIVERS ACADEMY')
+run = p.add_run('SOLUTECH')
 run.bold = True
 run.font.size = Pt(13)
 run.font.color.rgb = RGBColor(0xC8, 0xA4, 0x5A)
@@ -800,7 +800,7 @@ page_break()
 h1('1', 'Synthèse exécutive')
 
 add_paragraph(
-    'Univers Academy est une plateforme de gestion d’établissement de '
+    'Solutech est une plateforme de gestion d’établissement de '
     'formation qui couvre l’ensemble du cycle de vie d’un apprenant, depuis '
     'le premier contact à l’accueil jusqu’à la délivrance du certificat, en '
     'passant par l’admission, l’inscription, le suivi pédagogique, '
@@ -891,7 +891,7 @@ h1('2', 'Contexte, périmètre et principes directeurs')
 
 h2('2.1', 'Contexte')
 add_paragraph(
-    'Univers Academy est un établissement de formation situé à Brazzaville. '
+    'Solutech est un établissement de formation situé à Brazzaville. '
     'Son activité combine des formations diplômantes ou certifiantes, des '
     'groupes planifiés, des formateurs vacataires, un accueil physique, un '
     'secrétariat, une comptabilité de caisse et un dispositif de bourses.'

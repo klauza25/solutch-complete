@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -9,8 +9,8 @@ msgstr ""
 msgid "Destination"
 msgstr "Destination"
 
-msgid "Direction — Univers Academy"
-msgstr "Management — Univers Academy"
+msgid "Direction — Solutech"
+msgstr "Management — Solutech"
 
 msgid "Documents publiés pour vos formations et vos groupes."
 msgstr "Documents published for your programs and class groups."
@@ -45,8 +45,8 @@ msgstr "Headcount"
 msgid "Effectifs par session active"
 msgstr "Headcount per active class group"
 
-msgid "En attente d'approbation — Universe Academy"
-msgstr "Awaiting approval — Universe Academy"
+msgid "En attente d'approbation — Solutech"
+msgstr "Awaiting approval — Solutech"
 
 msgid "En attente de validation"
 msgstr "Awaiting validation"
@@ -102,8 +102,8 @@ msgstr "Printable sheet for the program"
 msgid "Fiche de cours"
 msgstr "Class sheet"
 
-msgid "Fiche de cours du %(d)s — Univers Academy"
-msgstr "Class sheet for %(d)s — Univers Academy"
+msgid "Fiche de cours du %(d)s — Solutech"
+msgstr "Class sheet for %(d)s — Solutech"
 
 msgid "Fiches remplies"
 msgstr "Sheets filled in"
@@ -160,8 +160,8 @@ msgstr "Day"
 msgid "Journal d'audit"
 msgstr "Audit log"
 
-msgid "Journal d'audit — Univers Academy"
-msgstr "Audit log — Univers Academy"
+msgid "Journal d'audit — Solutech"
+msgstr "Audit log — Solutech"
 
 msgid "Justif."
 msgstr "Supporting doc."
@@ -205,14 +205,14 @@ msgstr "My courses & resources"
 msgid "Mes cours et ressources"
 msgstr "My courses and resources"
 
-msgid "Mes cours et ressources — Univers Academy"
-msgstr "My courses and resources — Univers Academy"
+msgid "Mes cours et ressources — Solutech"
+msgstr "My courses and resources — Solutech"
 
 msgid "Mes fiches de cours"
 msgstr "My class sheets"
 
-msgid "Mes fiches de cours — Univers Academy"
-msgstr "My class sheets — Univers Academy"
+msgid "Mes fiches de cours — Solutech"
+msgstr "My class sheets — Solutech"
 
 msgid "Mes formations"
 msgstr "My programs"
@@ -223,14 +223,14 @@ msgstr "My payments"
 msgid "Mes présences"
 msgstr "My attendance"
 
-msgid "Mes présences — Univers Academy"
-msgstr "My attendance — Univers Academy"
+msgid "Mes présences — Solutech"
+msgstr "My attendance — Solutech"
 
 msgid "Mois en cours"
 msgstr "Current month"
 
-msgid "Mon espace — Univers Academy"
-msgstr "My workspace — Univers Academy"
+msgid "Mon espace — Solutech"
+msgstr "My workspace — Solutech"
 
 msgid "Motif (facultatif)"
 msgstr "Reason (optional)"

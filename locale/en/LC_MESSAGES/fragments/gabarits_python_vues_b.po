@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -161,14 +161,14 @@ msgstr "Photo deleted, default avatar restored."
 msgid "Photo non enregistrée : %(erreur)s"
 msgstr "Profile photo not saved: %(erreur)s"
 
-msgid "Confirmation de votre nouvelle adresse — Univers Academy"
-msgstr "Confirmation of your new address — Univers Academy"
+msgid "Confirmation de votre nouvelle adresse — Solutech"
+msgstr "Confirmation of your new address — Solutech"
 
 msgid "Bonjour,"
 msgstr "Hello,"
 
-msgid "Vous avez demandé à utiliser cette adresse pour votre compte Univers Academy."
-msgstr "You asked to use this address for your Univers Academy account."
+msgid "Vous avez demandé à utiliser cette adresse pour votre compte Solutech."
+msgstr "You asked to use this address for your Solutech account."
 
 msgid "Confirmez le changement en ouvrant ce lien :"
 msgstr "Confirm the change by opening this link:"

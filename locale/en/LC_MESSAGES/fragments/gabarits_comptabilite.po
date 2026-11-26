@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -29,8 +29,8 @@ msgstr "Students"
 
 
 # templates/dashboard/comptabilite/accounts.html
-msgid "Caisses et comptes — Univers Academy"
-msgstr "Cash accounts and bank accounts — Univers Academy"
+msgid "Caisses et comptes — Solutech"
+msgstr "Cash accounts and bank accounts — Solutech"
 
 msgid "Caisses et comptes"
 msgstr "Cash accounts and bank accounts"
@@ -73,8 +73,8 @@ msgstr "Disabled accounts"
 
 
 # templates/dashboard/comptabilite/closure_form.html
-msgid "Nouvelle clôture — Univers Academy"
-msgstr "New closing — Univers Academy"
+msgid "Nouvelle clôture — Solutech"
+msgstr "New closing — Solutech"
 
 msgid "Nouvelle clôture de caisse"
 msgstr "New cash account closing"
@@ -93,8 +93,8 @@ msgstr "Cancel"
 
 
 # templates/dashboard/comptabilite/closures.html
-msgid "Clôtures de caisse — Univers Academy"
-msgstr "Cash account closings — Univers Academy"
+msgid "Clôtures de caisse — Solutech"
+msgstr "Cash account closings — Solutech"
 
 msgid "Clôtures de caisse"
 msgstr "Cash account closings"
@@ -140,8 +140,8 @@ msgstr "No closing recorded."
 
 
 # templates/dashboard/comptabilite/index.html
-msgid "Comptabilité — Univers Academy"
-msgstr "Accounting — Univers Academy"
+msgid "Comptabilité — Solutech"
+msgstr "Accounting — Solutech"
 
 msgid "Santé financière du mois"
 msgstr "Monthly financial health"
@@ -232,8 +232,8 @@ msgstr "No payment recorded"
 
 
 # templates/dashboard/comptabilite/journal.html
-msgid "Journal comptable — Univers Academy"
-msgstr "Accounting journal — Univers Academy"
+msgid "Journal comptable — Solutech"
+msgstr "Accounting journal — Solutech"
 
 msgid "Toutes les opérations financières, validées ou en attente."
 msgstr "All financial transactions, validated or pending."
@@ -291,8 +291,8 @@ msgstr "No transaction for these criteria."
 
 
 # templates/dashboard/comptabilite/payment_form.html
-msgid "Paiement étudiant — Univers Academy"
-msgstr "Student payment — Univers Academy"
+msgid "Paiement étudiant — Solutech"
+msgstr "Student payment — Solutech"
 
 msgid "Encaisser un paiement étudiant"
 msgstr "Collect a student payment"
@@ -489,8 +489,8 @@ msgstr "No audit event for this transaction."
 
 
 # templates/dashboard/comptabilite/transaction_form.html
-msgid "Nouvelle opération — Univers Academy"
-msgstr "New transaction — Univers Academy"
+msgid "Nouvelle opération — Solutech"
+msgstr "New transaction — Solutech"
 
 msgid "Nouvelle opération comptable"
 msgstr "New accounting transaction"

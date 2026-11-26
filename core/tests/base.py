@@ -1,4 +1,4 @@
-"""Base commune aux tests métier d'Univers Academy.
+"""Base commune aux tests métier de Solutech.
 
 Les tests s'exécutent sur une base de test créée par Django : les données de
 production (``db.sqlite3``) ne sont jamais touchées. Les migrations sont

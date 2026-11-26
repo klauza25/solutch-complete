@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Génère le mode d'emploi d'Univers Academy (DOCX puis PDF).
+"""Génère le mode d'emploi de Solutech (DOCX puis PDF).
 
 Le guide décrit les écrans réellement présents dans le projet, rôle par rôle,
 de la connexion à l'encaissement. Il reprend la mise en forme de la note
@@ -220,7 +220,7 @@ def note(text, fill=WARNING_FILL, title=None):
 def add_page_number_footer(section):
     paragraph = section.footer.paragraphs[0]
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = paragraph.add_run('Univers Academy — mode d’emploi · page ')
+    run = paragraph.add_run('Solutech — mode d’emploi · page ')
     run.font.size = Pt(8)
     run.font.color.rgb = MUTED
     field = OxmlElement('w:fldSimple')
@@ -252,7 +252,7 @@ add_page_number_footer(section)
 
 cover = doc.add_paragraph()
 cover.paragraph_format.space_before = Pt(34)
-run = cover.add_run('UNIVERS ACADEMY')
+run = cover.add_run('SOLUTECH')
 run.bold = True
 run.font.size = Pt(11)
 run.font.color.rgb = MUTED
@@ -292,7 +292,7 @@ p_pr.append(p_bdr)
 
 para(
     'Ce guide explique, écran par écran, comment utiliser la plateforme de '
-    'gestion d’Univers Academy. Il s’adresse à tous les utilisateurs : '
+    'gestion d’Solutech. Il s’adresse à tous les utilisateurs : '
     'étudiants, formateurs, secrétariat, guichet, comptabilité, direction, '
     'responsable pédagogique, administrateurs. Chaque chapitre suit un '
     'parcours réel, avec les boutons à cliquer, les règles à respecter et les '
@@ -1839,7 +1839,7 @@ para(
     italic=True, color=MUTED,
 )
 para(
-    'Univers Academy — Centre de Formation en Langues · Brazzaville',
+    'Solutech — Centre de Formation en Langues · Brazzaville',
     size=9, color=MUTED,
 )
 

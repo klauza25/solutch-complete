@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Univers Academy\n"
+"Project-Id-Version: Solutech\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
@@ -32,8 +32,8 @@ msgstr "Categories"
 msgid "Catégories du journal"
 msgstr "Journal categories"
 
-msgid "Catégories du journal — Univers Academy"
-msgstr "Journal categories — Univers Academy"
+msgid "Catégories du journal — Solutech"
+msgstr "Journal categories — Solutech"
 
 msgid "Chaque écriture est rangée par sens : entrée, sortie ou transfert. Une catégorie qui ne sert plus se désactive, elle ne se supprime pas."
 msgstr "Every entry is filed by direction: income, expense or transfer. A category that is no longer used is deactivated, never deleted."
