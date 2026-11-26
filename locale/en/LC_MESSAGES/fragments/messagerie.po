@@ -74,6 +74,18 @@ msgstr "No messages yet."
 msgid "Messages non lus"
 msgstr "Unread messages"
 
+msgid "Non lus"
+msgstr "Unread"
+
+msgid "Toutes les conversations"
+msgstr "All conversations"
+
+msgid "Votre messagerie"
+msgstr "Your messaging"
+
+msgid "Choisissez une conversation pour lire et répondre."
+msgstr "Choose a conversation to read and reply."
+
 msgid "Vous n'avez pas encore de conversation. Recherchez une personne ci-dessus pour commencer."
 msgstr "You don't have any conversation yet. Search for a person above to start."
 

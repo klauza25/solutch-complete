@@ -5988,3 +5988,15 @@ msgstr "Validated"
 
 msgid "Messages non lus"
 msgstr "Unread messages"
+
+msgid "Non lus"
+msgstr "Unread"
+
+msgid "Toutes les conversations"
+msgstr "All conversations"
+
+msgid "Votre messagerie"
+msgstr "Your messaging"
+
+msgid "Choisissez une conversation pour lire et répondre."
+msgstr "Choose a conversation to read and reply."

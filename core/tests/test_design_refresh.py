@@ -119,3 +119,35 @@ class RebrandSolutechTest(SimpleTestCase):
         self.assertIn('>S</text>', logo)
         self.assertIn('>S</text>', favicon)
         self.assertNotIn('UA', favicon)
+
+
+class MessagerieStyleTest(SimpleTestCase):
+    base = Path(settings.BASE_DIR)
+
+    def test_la_palette_ardoise_et_le_rail_bleu_sont_compiles(self):
+        source = (self.base / 'static' / 'css' / 'input.css').read_text(
+            encoding='utf-8')
+        clair, sombre = source.split('html[data-theme="dark"] {', 1)
+        self.assertIn('--ua-chat-rail: #456198;', clair)
+        self.assertIn('--ua-chat-canvas: #e9edf4;', clair)
+        self.assertIn('--ua-chat-rail: #8da2ba;', sombre)
+        self.assertIn('--ua-chat-canvas: #242c36;', sombre)
+
+        compile = (self.base / 'static' / 'css' / 'output.css').read_text(
+            encoding='utf-8', errors='replace').replace('::before', ':before')
+        self.assertIn('.ua-chat-espace:before', compile)
+        self.assertIn('#e9edf4', compile)
+        self.assertIn('#456198', compile)
+
+    def test_les_deux_panneaux_et_les_groupes_sont_dans_les_gabarits(self):
+        for nom in ('liste.html', 'fil.html'):
+            source = (self.base / 'templates' / 'dashboard' / 'messagerie'
+                      / nom).read_text(encoding='utf-8')
+            self.assertIn('ua-chat-espace', source)
+            self.assertIn('ua-chat-liste', source)
+            self.assertIn('dashboard/messagerie/_fils.html', source)
+
+        groupe = (self.base / 'templates' / 'dashboard' / 'messagerie'
+                  / '_fils.html').read_text(encoding='utf-8')
+        self.assertIn('{% translate "Non lus" %}', groupe)
+        self.assertIn('{% translate "Toutes les conversations" %}', groupe)

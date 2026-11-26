@@ -9,7 +9,18 @@
 {% block hero_text %}{% translate "Les nouveaux messages apparaissent automatiquement." %} <a href="{% url 'core:dashboard:messagerie' %}">{% translate "← Toutes les conversations" %}</a>{% endblock %}
 
 {% block dashboard_content %}
-<section class="ua-card ua-card-pad">
+<div class="ua-chat-espace">
+    <div class="ua-chat-colonne">
+        <section class="ua-card ua-chat-liste">
+            <h2 class="ua-chat-liste-titre">{% translate "Conversations" %}</h2>
+            {% include "dashboard/messagerie/_fils.html" %}
+        </section>
+        <a href="{% url 'core:dashboard:messagerie' %}" class="ua-chat-nouveau">
+            {% icon "search" %} {% translate "Nouvelle conversation" %}
+        </a>
+    </div>
+
+    <section class="ua-card ua-card-pad">
     <header class="ua-chat-entete">
         {% vignette interlocuteur "ua-avatar ua-avatar-sm" %}
         <div class="ua-chat-entete-texte">
@@ -80,9 +91,10 @@
             </button>
         </form>
     </template>
-</section>
+    </section>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/messagerie.js' %}?v=20261123-confort3"></script>
+<script src="{% static 'js/messagerie.js' %}?v=20261126-style-messagerie"></script>
 {% endblock %}

@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if fils_non_lus %}
+<section class="ua-chat-groupe">
+    <h3 class="ua-chat-groupe-titre">{% translate "Non lus" %}<span class="ua-chat-groupe-compte">{{ fils_non_lus|length }}</span></h3>
+    <div class="ua-chat-groupe-lignes">
+        {% for fil in fils_non_lus %}{% include "dashboard/messagerie/_ligne.html" %}{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% if fils_lus %}
+<section class="ua-chat-groupe">
+    <h3 class="ua-chat-groupe-titre">{% translate "Toutes les conversations" %}</h3>
+    <div class="ua-chat-groupe-lignes">
+        {% for fil in fils_lus %}{% include "dashboard/messagerie/_ligne.html" %}{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% if not fils %}
+<p class="ua-chat-vide ua-chat-vide-liste">{% translate "Vous n'avez pas encore de conversation. Recherchez une personne ci-dessus pour commencer." %}</p>
+{% endif %}

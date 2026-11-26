@@ -24,6 +24,29 @@ from .utils import log_audit
 LONGUEUR_MAX = 5000
 
 
+def _fils_pour(user):
+    """Fils de l'utilisateur, regroupés par signaux de lecture réels.
+
+    Aucune priorité n'est inventée : seul `read_at` décide du groupe « Non lus ».
+    """
+    fils = []
+    for conversation in Conversation.objects.filter(
+        participants=user
+    ).prefetch_related('participants', 'messages'):
+        dernier = conversation.messages.select_related('sender').last()
+        fils.append({
+            'conversation': conversation,
+            'interlocuteur': conversation.interlocuteur(user),
+            'dernier': dernier,
+            'non_lus': conversation.non_lus_pour(user),
+        })
+    return {
+        'fils': fils,
+        'fils_non_lus': [fil for fil in fils if fil['non_lus']],
+        'fils_lus': [fil for fil in fils if not fil['non_lus']],
+    }
+
+
 def _destinataire(request):
     """Résout l'identifiant POST sans transformer une saisie libre en erreur 500."""
     valeur = request.POST.get('destinataire_id', '')
@@ -52,23 +75,12 @@ def conversation_list(request):
         )
     destinataires = destinataires.order_by('email')[:40]
 
-    fils = []
-    for conversation in Conversation.objects.filter(
-        participants=request.user
-    ).prefetch_related('participants', 'messages'):
-        dernier = conversation.messages.select_related('sender').last()
-        fils.append({
-            'conversation': conversation,
-            'interlocuteur': conversation.interlocuteur(request.user),
-            'dernier': dernier,
-            'non_lus': conversation.non_lus_pour(request.user),
-        })
-
-    return render(request, 'dashboard/messagerie/liste.html', {
-        'fils': fils,
+    contexte = _fils_pour(request.user)
+    contexte.update({
         'destinataires': destinataires,
         'recherche': recherche,
     })
+    return render(request, 'dashboard/messagerie/liste.html', contexte)
 
 
 @require_POST
@@ -114,7 +126,8 @@ def conversation_detail(request, conversation_id):
     messages = conversation.messages.select_related('sender').order_by(
         'created_at'
     )
-    return render(request, 'dashboard/messagerie/fil.html', {
+    contexte = _fils_pour(request.user)
+    contexte.update({
         'conversation': conversation,
         'interlocuteur': conversation.interlocuteur(request.user),
         'messages': messages,
@@ -123,6 +136,7 @@ def conversation_detail(request, conversation_id):
         ).count(),
         'longueur_max': LONGUEUR_MAX,
     })
+    return render(request, 'dashboard/messagerie/fil.html', contexte)
 
 
 @require_POST

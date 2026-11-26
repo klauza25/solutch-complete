@@ -361,6 +361,39 @@ class MessagerieTest(BusinessTestBase):
             html,
         )
 
+    def test_liste_groupe_les_non_lus_avant_les_autres_fils(self):
+        non_lu, _ = Conversation.pour(self.etudiant, self.formateur)
+        Message.objects.create(
+            conversation=non_lu, sender=self.formateur, body='À lire'
+        )
+        lu, _ = Conversation.pour(self.etudiant, self.secretaire)
+        Message.objects.create(
+            conversation=lu, sender=self.etudiant, body='Déjà traité'
+        )
+
+        html = self.client_for(self.etudiant).get(self.liste_url).content.decode()
+
+        self.assertIn('ua-chat-espace', html)
+        self.assertIn('ua-chat-groupe-titre', html)
+        self.assertIn('Non lus', html)
+        self.assertIn('Toutes les conversations', html)
+        self.assertLess(html.index('Non lus'), html.index('Toutes les conversations'))
+
+    def test_fil_garde_la_liste_des_conversations_a_cote_du_fil(self):
+        conversation, _ = Conversation.pour(self.etudiant, self.formateur)
+        Message.objects.create(
+            conversation=conversation, sender=self.formateur, body='Dans le fil'
+        )
+
+        html = self.client_for(self.etudiant).get(
+            self.detail_url(conversation)
+        ).content.decode()
+
+        self.assertIn('ua-chat-espace', html)
+        self.assertIn('ua-chat-liste', html)
+        self.assertIn('ua-chat-ligne', html)
+        self.assertIn('Dans le fil', html)
+
     def test_fil_separe_les_messages_par_jour(self):
         conversation, _ = Conversation.pour(self.etudiant, self.formateur)
         avant_hier = Message.objects.create(
