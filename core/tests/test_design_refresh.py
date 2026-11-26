@@ -63,6 +63,33 @@ class MultiWorkspaceDesignTest(SimpleTestCase):
         self.assertIn('{{ plateforme.nom }}', source)
 
 
+class SidebarRailDesignTest(SimpleTestCase):
+    base = Path(settings.BASE_DIR)
+
+    def test_le_rail_reste_anthracite_dans_les_deux_themes(self):
+        source = (self.base / 'static' / 'css' / 'input.css').read_text(
+            encoding='utf-8')
+        self.assertIn('--ua-side-accent: #48dab6;', source)
+        self.assertIn('linear-gradient(180deg, #222c33 0%, #1b242a 100%)', source)
+        self.assertNotIn('background: var(--ua-sidebar-bg);', source)
+
+        compile = (self.base / 'static' / 'css' / 'output.css').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('#222c33', compile)
+        self.assertIn('#1b242a', compile)
+
+    def test_le_lien_actif_porte_un_indicateur_menthe(self):
+        source = (self.base / 'static' / 'css' / 'input.css').read_text(
+            encoding='utf-8')
+        self.assertIn('.ua-nav-link.is-active::before', source)
+        self.assertIn('background: rgba(72, 218, 182, 0.14);', source)
+
+        compile = (self.base / 'static' / 'css' / 'output.css').read_text(
+            encoding='utf-8', errors='replace').replace('::before', ':before')
+        self.assertIn('.ua-nav-link.is-active:before', compile)
+        self.assertIn('rgba(72,218,182,.14)', compile)
+
+
 class RebrandSolutechTest(SimpleTestCase):
     base = Path(settings.BASE_DIR)
 
