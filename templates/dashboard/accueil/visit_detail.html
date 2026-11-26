@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% blocktrans with ref=visit.reference %}{{ ref }} — Visite{% endblocktrans %}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/accueil/_nav.html" %}{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+{% translate "Historique de la visite" as audit_titre_visite %}
+{% translate "Enregistrement, mise à jour et conversion en prospect." as audit_sous_titre_visite %}
+{% translate "Aucun événement d'audit pour cette visite." as audit_vide_visite %}
+{% translate "Toujours présent" as toujours_present %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{{ visit.reference }}</h1>
+        <p class="ua-page-sub">{{ visit.contact.full_name }} · {% include "dashboard/_whatsapp.html" with phone=visit.contact.phone %}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        {% if not is_elevated %}
+        {% if visit.is_present %}
+        <form method="post" action="{% url 'core:dashboard:visit-departure' visit.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ua-btn ua-btn-primary">{% icon "door-open" %} {% translate "Enregistrer le départ" %}</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'core:dashboard:visit-to-prospect' visit.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ua-btn ua-btn-light">{% icon "user-plus" %} {% translate "Créer un prospect" %}</button>
+        </form>
+        {% endif %}
+        <a href="{% url 'core:dashboard:visit-list' %}" class="ua-btn ua-btn-ghost">{% translate "Retour" %}</a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+    <section class="ua-card ua-card-pad">
+        <h2 class="ua-section-title mb-4">{% translate "Fiche visite" %}</h2>
+        <dl class="space-y-3 text-sm">
+            <div><dt class="text-xs ua-muted">{% translate "Statut" %}</dt><dd><span class="ua-badge ua-badge-indigo">{{ visit.get_status_display }}</span></dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Type de visiteur" %}</dt><dd>{{ visit.get_visitor_type_display }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Motif" %}</dt><dd>{{ visit.reason|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Arrivée" %}</dt><dd>{{ visit.arrival_at|date:"d/m/Y H:i" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Départ" %}</dt><dd>{{ visit.departure_at|date:"d/m/Y H:i"|default:toujours_present }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Service / personne" %}</dt><dd>{{ visit.host_service|default:"—" }}{% if visit.host_person %} · {{ visit.host_person }}{% endif %}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Agent d'accueil" %}</dt><dd>{{ visit.agent.display_label|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Email" %}</dt><dd>{{ visit.contact.email|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Demande" %}</dt><dd>{{ visit.request_description|default:"—"|linebreaksbr }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Observations" %}</dt><dd>{{ visit.notes|default:"—"|linebreaksbr }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="ua-card ua-card-pad xl:col-span-2">
+        {% if is_elevated %}
+        <h2 class="ua-section-title mb-4">{% translate "Consultation" %}</h2>
+        <p class="ua-empty">{% translate "Consultation seule : la modification d'une visite relève du rôle accueil." %}</p>
+        {% else %}
+        <h2 class="ua-section-title mb-4">{% translate "Modifier les informations autorisées" %}</h2>
+        <form method="post" class="ua-form">
+            {% csrf_token %}
+            {% include "dashboard/_form.html" with form=form %}
+            <div class="flex flex-wrap gap-3 mt-4">
+                <button type="submit" class="ua-btn ua-btn-primary">{% icon "check-circle" %} {% translate "Enregistrer" %}</button>
+                <a href="{% url 'core:dashboard:visit-detail' visit.id %}" class="ua-btn ua-btn-ghost">{% translate "Annuler" %}</a>
+            </div>
+        </form>
+        {% endif %}
+    </section>
+</div>
+
+{% if prospects %}
+<section class="ua-card ua-card-pad mt-5">
+    <h2 class="ua-section-title mb-4">{% translate "Prospects liés" %}</h2>
+    {% for prospect in prospects %}
+    <div class="ua-list-row">
+        <div>
+            <a href="{% url 'core:dashboard:prospect-detail' prospect.id %}" class="ua-cell-title">{{ prospect.reference }}</a>
+            <span class="ua-cell-sub block">{{ prospect.get_status_display }}</span>
+        </div>
+        <a href="{% url 'core:dashboard:prospect-detail' prospect.id %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Ouvrir" %}</a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% include "dashboard/_audit_trail.html" with audit_entries=audit_entries audit_title=audit_titre_visite audit_subtitle=audit_sous_titre_visite audit_empty=audit_vide_visite %}
+{% endblock %}

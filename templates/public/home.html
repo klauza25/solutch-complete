@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ plateforme.nom }} — {{ plateforme.signature }}{% endblock %}
+{% block social_title %}{{ plateforme.nom }} — {{ plateforme.signature }}{% endblock %}
+{% block twitter_title %}{{ plateforme.nom }} — {{ plateforme.signature }}{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex flex-col"
+     style="background: radial-gradient(900px 500px at 15% 0%, #2d5a8e 0%, transparent 60%), radial-gradient(800px 600px at 90% 100%, #1b3554 0%, transparent 60%), linear-gradient(135deg, #1e3a5f 0%, #152a45 100%);">
+
+    <main class="flex-1 flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md text-center">
+            <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white shadow-xl ring-4 ring-white/10">
+                <img src="{% static 'img/logo-univers.jpg' %}" alt="{{ plateforme.nom }}" class="h-20 w-20 object-cover">
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">{{ plateforme.nom }}</h1>
+            <p class="mt-2 text-sm sm:text-base text-blue-200">{{ plateforme.signature }}</p>
+
+            {% if messages %}
+            <div class="mt-6 space-y-2 text-left">
+                {% for message in messages %}
+                <div class="rounded-lg px-3 py-2 text-sm {% if message.tags == 'error' %}bg-rose-500/15 text-rose-100 ring-1 ring-rose-400/30{% else %}bg-sky-500/15 text-sky-100 ring-1 ring-sky-400/30{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="mt-8 space-y-3">
+                <a href="{% url 'core:login' %}"
+                   class="inline-flex w-full items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-900/20 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white/40">{% translate "Se connecter" %}</a>
+                <p class="text-sm text-white">
+                    <a href="{% url 'core:register' %}" class="font-semibold underline underline-offset-4 hover:text-blue-100">{% translate "Créer un compte" %}</a>
+                </p>
+            </div>
+
+            <div class="mt-6">
+                <a href="{% url 'core:bourses:scholarship-apply' %}"
+                   class="text-sm text-blue-100 underline-offset-4 transition hover:text-white hover:underline">{% translate "Candidater à une bourse d'études" %}</a>
+            </div>
+
+            <p class="mt-10 text-xs text-blue-100">{% translate "Connexion sécurisée par e-mail ou code interne." %}</p>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 px-4 py-5 text-center text-xs text-blue-100">
+        <p>{{ plateforme.adresse }}</p>
+        <p class="mt-1">{{ plateforme.telephone }} · {{ plateforme.email }}</p>
+        <nav class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2" aria-label="{% translate 'Informations légales' %}">
+            <a href="{% url 'core:privacy' %}" class="underline underline-offset-2 hover:text-white">{% translate "Confidentialité" %}</a>
+            <a href="{% url 'core:terms' %}" class="underline underline-offset-2 hover:text-white">{% translate "Conditions générales" %}</a>
+        </nav>
+        <p class="mt-3">
+            © {% now "Y" %} —
+            <a href="https://klauscv.netlify.app" target="_blank" rel="noopener noreferrer"
+               class="underline underline-offset-2 hover:text-white">
+                {% translate "Réalisé par Klaus Samba" %}
+            </a>
+        </p>
+    </footer>
+</div>
+{% endblock %}

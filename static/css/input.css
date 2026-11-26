@@ -1,0 +1,2038 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Univers Academy — dashboard design system
+   Soft periwinkle canvas, floating cards, indigo accents.
+   Toutes les couleurs passent par les tokens ci-dessous : le thème sombre ne
+   redéfinit que les tokens, jamais les règles.
+--------------------------------------------------------------------------- */
+
+:root {
+    --ua-brand: #5b5bf6;
+    --ua-brand-dark: #4646d6;
+    --ua-brand-soft: #ecebfe;
+    --ua-brand-soft-hover: #e3e2fd;
+    --ua-ink: #1e2044;
+    --ua-muted: #8b8fb3;
+    --ua-line: #f0f1fa;
+    --ua-canvas: #e9eafb;
+
+    --ua-surface: #ffffff;
+    --ua-surface-2: #f8f8fe;
+    --ua-surface-3: #f7f7fe;
+    --ua-surface-hover: #fbfbff;
+    --ua-surface-scroll: #cbd5e1;
+    --ua-surface-scroll-hover: #94a3b8;
+
+    --ua-input-bg: #fbfbff;
+    --ua-input-border: #e6e7f5;
+    --ua-input-text: #3f4270;
+    --ua-input-focus: #a5b4fc;
+    --ua-chip-text: #6d719b;
+    --ua-nav-text: #7c80a6;
+    --ua-nav-hover-bg: #f5f6fe;
+    --ua-nav-hover-text: #41446f;
+    --ua-nav-label: #b3b6d4;
+    --ua-table-cell: #4a4d76;
+    --ua-table-head: #9a9dbe;
+    --ua-hint: #a2a5c4;
+
+    --ua-shadow: rgba(70, 75, 170, 0.07);
+    --ua-shadow-brand: rgba(91, 91, 246, 0.28);
+    --ua-shadow-ink: rgba(30, 32, 68, 0.14);
+    --ua-scheme: light;
+
+    --ua-tone-indigo-bg: #ecebfe;   --ua-tone-indigo-fg: #5b5bf6;
+    --ua-tone-green-bg: #e6f8ef;    --ua-tone-green-fg: #16a34a;
+    --ua-tone-amber-bg: #fdf1df;    --ua-tone-amber-fg: #d97706;
+    --ua-tone-rose-bg: #fde9ee;     --ua-tone-rose-fg: #e11d48;
+    --ua-tone-sky-bg: #e6f3fe;      --ua-tone-sky-fg: #0284c7;
+    --ua-tone-violet-bg: #f2e9fe;   --ua-tone-violet-fg: #7c3aed;
+
+    --ua-badge-green-bg: #e6f8ef;   --ua-badge-green-fg: #15803d;
+    --ua-badge-indigo-bg: #ecebfe;  --ua-badge-indigo-fg: #4f46e5;
+    --ua-badge-amber-bg: #fdf1df;   --ua-badge-amber-fg: #b45309;
+    --ua-badge-rose-bg: #fde9ee;    --ua-badge-rose-fg: #be123c;
+    --ua-badge-slate-bg: #f1f2f8;   --ua-badge-slate-fg: #5b5f85;
+
+    --ua-count-bg: #ffedd5;         --ua-count-fg: #c2410c;
+    --ua-avatar-fg: #3730a3;
+    --ua-avatar-from: #e0e7ff;      --ua-avatar-to: #a5b4fc;
+    --ua-mark-from: #6366f1;        --ua-mark-to: #a5b4fc;
+    --ua-hero-from: #5b5bf6;        --ua-hero-mid: #7c83f9;  --ua-hero-to: #aab4fc;
+}
+
+/* Le thème sombre n'est actif que si la donnée est résolue par le script de
+   base.html : data-theme vaut toujours "light" ou "dark", jamais "auto". */
+html[data-theme="dark"] {
+    --ua-brand: #8b8bff;
+    --ua-brand-dark: #a2a2ff;
+    --ua-brand-soft: #2b2c56;
+    --ua-brand-soft-hover: #35366a;
+    --ua-ink: #eef0fb;
+    --ua-muted: #a3a8cc;
+    --ua-line: #2c2e56;
+    --ua-canvas: #101127;
+
+    --ua-surface: #1a1c38;
+    --ua-surface-2: #22244a;
+    --ua-surface-3: #23254c;
+    --ua-surface-hover: #262852;
+    --ua-surface-scroll: #3b3e6b;
+    --ua-surface-scroll-hover: #4d5188;
+
+    --ua-input-bg: #22244a;
+    --ua-input-border: #34376a;
+    --ua-input-text: #dfe2f6;
+    --ua-input-focus: #8b8bff;
+    --ua-chip-text: #b6badb;
+    --ua-nav-text: #a3a8cc;
+    --ua-nav-hover-bg: #26284f;
+    --ua-nav-hover-text: #eef0fb;
+    --ua-nav-label: #7f84ad;
+    --ua-table-cell: #cfd3ec;
+    --ua-table-head: #9aa0c7;
+    --ua-hint: #8b90b8;
+
+    --ua-shadow: rgba(0, 0, 0, 0.35);
+    --ua-shadow-brand: rgba(91, 91, 246, 0.35);
+    --ua-shadow-ink: rgba(0, 0, 0, 0.4);
+    --ua-scheme: dark;
+
+    --ua-tone-indigo-bg: #2b2c56;   --ua-tone-indigo-fg: #a5b4fc;
+    --ua-tone-green-bg: #17352a;    --ua-tone-green-fg: #6ee7a8;
+    --ua-tone-amber-bg: #3a2b16;    --ua-tone-amber-fg: #fcd34d;
+    --ua-tone-rose-bg: #3d1c2a;     --ua-tone-rose-fg: #fda4af;
+    --ua-tone-sky-bg: #14303f;      --ua-tone-sky-fg: #7dd3fc;
+    --ua-tone-violet-bg: #301f45;   --ua-tone-violet-fg: #c4b5fd;
+
+    --ua-badge-green-bg: #17352a;   --ua-badge-green-fg: #86efac;
+    --ua-badge-indigo-bg: #2b2c56;  --ua-badge-indigo-fg: #a5b4fc;
+    --ua-badge-amber-bg: #3a2b16;   --ua-badge-amber-fg: #fcd34d;
+    --ua-badge-rose-bg: #3d1c2a;    --ua-badge-rose-fg: #fda4af;
+    --ua-badge-slate-bg: #26284f;   --ua-badge-slate-fg: #b6badb;
+
+    --ua-count-bg: #3a2b16;         --ua-count-fg: #fdba74;
+    --ua-avatar-fg: #c7d2fe;
+    --ua-avatar-from: #2b2c56;      --ua-avatar-to: #45488010;
+    --ua-mark-from: #6366f1;        --ua-mark-to: #8b8bff;
+    --ua-hero-from: #2f2f7a;        --ua-hero-mid: #4043a8;  --ua-hero-to: #55599c;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: var(--ua-scheme);
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui,
+        -apple-system, "Segoe UI", sans-serif;
+    color: var(--ua-ink);
+    background: var(--ua-canvas);
+    -webkit-font-smoothing: antialiased;
+}
+
+.ua-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* ---- Layout ------------------------------------------------------------ */
+
+/* Garde-fou : aucun écran du tableau de bord ne doit défiler horizontalement.
+   `clip` évite de créer un conteneur de défilement qui casserait les colonnes
+   collantes ; `hidden` sert de repli pour les anciens navigateurs. */
+html {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+    html { overflow-x: clip; }
+}
+
+.ua-shell {
+    min-height: 100vh;
+    display: flex;
+    background: var(--ua-canvas);
+}
+
+.ua-sidebar {
+    width: 264px;
+    flex-shrink: 0;
+    background: var(--ua-surface);
+    border-radius: 0 30px 30px 0;
+    padding: 26px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    box-shadow: 14px 0 44px var(--ua-shadow);
+    z-index: 30;
+}
+
+.ua-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px 20px;
+    border-bottom: 1px solid var(--ua-line);
+}
+
+.ua-brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--ua-mark-from), var(--ua-mark-to));
+    box-shadow: 0 12px 22px var(--ua-shadow-brand);
+}
+
+.ua-brand-name {
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ua-ink);
+    line-height: 1.2;
+}
+
+.ua-brand-sub {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--ua-muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ua-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.ua-nav-label {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ua-nav-label);
+    padding: 0 12px;
+    margin-bottom: 2px;
+}
+
+.ua-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    color: var(--ua-nav-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    transition: background-color 0.18s ease, color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.ua-nav-link > span:not(.ua-badge):not(.ua-nav-count) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ua-nav-link:hover {
+    background: var(--ua-nav-hover-bg);
+    color: var(--ua-nav-hover-text);
+}
+
+.ua-nav-link.is-active {
+    background: var(--ua-brand-soft);
+    color: var(--ua-brand-dark);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--ua-input-border);
+}
+
+.ua-nav-link.is-active .ua-icon {
+    color: var(--ua-brand);
+}
+
+.ua-nav-count {
+    margin-left: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ua-count-bg);
+    color: var(--ua-count-fg);
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ua-side-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--ua-line);
+    padding-top: 16px;
+}
+
+.ua-user-mini {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--ua-surface-2);
+}
+
+.ua-user-mini-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ua-ink);
+    line-height: 1.25;
+}
+
+.ua-user-mini-role {
+    font-size: 0.68rem;
+    color: var(--ua-muted);
+}
+
+.ua-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ua-avatar-fg);
+    background: linear-gradient(135deg, var(--ua-avatar-from), var(--ua-mark-to));
+    flex-shrink: 0;
+}
+
+.ua-avatar-lg {
+    width: 46px;
+    height: 46px;
+    font-size: 0.8rem;
+}
+
+/* La vignette d'une fiche : assez grande pour reconnaître un visage. */
+.ua-avatar-xl {
+    width: 112px;
+    height: 112px;
+    font-size: 2rem;
+    box-shadow: 0 0 0 4px var(--ua-surface), 0 8px 20px var(--ua-shadow-ink);
+}
+
+.ua-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Top bar ----------------------------------------------------------- */
+
+.ua-topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 34px 0;
+}
+
+.ua-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ua-surface);
+    border-radius: 999px;
+    padding: 12px 20px;
+    color: var(--ua-hint);
+    box-shadow: 0 12px 30px var(--ua-shadow);
+    flex: 0 1 380px;
+    min-width: 0;
+}
+
+.ua-search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.86rem;
+    color: var(--ua-input-text);
+    width: 100%;
+}
+
+.ua-search input::placeholder {
+    color: var(--ua-hint);
+}
+
+.ua-topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ua-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ua-surface);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ua-chip-text);
+    box-shadow: 0 12px 30px var(--ua-shadow);
+    white-space: nowrap;
+}
+
+.ua-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--ua-surface);
+    color: var(--ua-chip-text);
+    box-shadow: 0 12px 30px var(--ua-shadow);
+    transition: color 0.18s ease, transform 0.18s ease;
+    position: relative;
+    border: 0;
+    cursor: pointer;
+}
+
+.ua-icon-btn:hover {
+    color: var(--ua-brand);
+    transform: translateY(-1px);
+}
+
+.ua-dot {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f97316;
+    border: 2px solid var(--ua-surface);
+}
+
+.ua-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ua-surface);
+    padding: 7px 16px 7px 8px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px var(--ua-shadow);
+}
+
+.ua-profile-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ua-ink);
+    line-height: 1.2;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ua-profile-role {
+    font-size: 0.68rem;
+    color: var(--ua-muted);
+}
+
+.ua-burger {
+    display: none;
+}
+
+.ua-backdrop {
+    display: none;
+}
+
+/* ---- Bascules de la barre (langue + thème) ------------------------------ */
+
+.ua-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--ua-surface);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 12px 30px var(--ua-shadow);
+}
+
+.ua-switch button,
+.ua-switch input[type="submit"] {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ua-muted);
+    cursor: pointer;
+}
+
+.ua-switch button:hover,
+.ua-switch input[type="submit"]:hover {
+    color: var(--ua-brand);
+}
+
+.ua-switch .is-on {
+    background: var(--ua-brand-soft);
+    color: var(--ua-brand-dark);
+}
+
+/* Une seule des deux icônes du bouton de thème est visible : celle qui propose
+   le thème vers lequel on va. Les libellés restent dans les gabarits, donc
+   traduits ; le JavaScript n'écrit aucun texte. */
+html[data-theme="dark"] .ua-icone-clair { display: none; }
+html[data-theme="light"] .ua-icone-sombre { display: none; }
+
+/* ---- Content ----------------------------------------------------------- */
+
+.ua-content {
+    padding: 24px 34px 40px;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+.ua-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ua-page-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ua-ink);
+}
+
+.ua-page-sub {
+    font-size: 0.83rem;
+    color: var(--ua-muted);
+    margin-top: 4px;
+}
+
+/* ---- Hero -------------------------------------------------------------- */
+
+.ua-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 30px 34px;
+    color: #ffffff;
+    background: linear-gradient(115deg, var(--ua-hero-from) 0%,
+        var(--ua-hero-mid) 48%, var(--ua-hero-to) 100%);
+    box-shadow: 0 24px 46px var(--ua-shadow-brand);
+    margin-bottom: 24px;
+}
+
+.ua-hero::before,
+.ua-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.13);
+    pointer-events: none;
+}
+
+.ua-hero::before {
+    width: 280px;
+    height: 280px;
+    right: -70px;
+    top: -120px;
+}
+
+.ua-hero::after {
+    width: 170px;
+    height: 170px;
+    right: 120px;
+    bottom: -95px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.ua-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+}
+
+.ua-hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 8px;
+}
+
+.ua-hero-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.ua-hero-text {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 8px;
+    line-height: 1.55;
+}
+
+.ua-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.ua-global-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg,
+        var(--ua-hero-from, #5b5bf6) 0%,
+        var(--ua-hero-to, #aab4fc) 100%);
+    color: #fff;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.ua-global-loading--hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ua-global-loading-card {
+    text-align: center;
+}
+
+.ua-global-loading-spinner {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border: 4px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: ua-sync-spin .8s linear infinite;
+}
+
+.ua-global-loading-title {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.ua-global-loading-text {
+    margin: 0;
+    opacity: .85;
+}
+
+.ua-sync-page {
+    display: grid;
+    place-items: center;
+    min-height: 55vh;
+    padding: 32px 16px;
+}
+
+.ua-sync-loading-card {
+    width: min(100%, 420px);
+    padding: 32px 28px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, .28);
+    text-align: center;
+}
+
+.ua-sync-loading-spinner {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 18px;
+    border: 4px solid rgba(91, 91, 246, .18);
+    border-top-color: var(--ua-hero-from, #5b5bf6);
+    border-radius: 50%;
+    animation: ua-sync-spin .8s linear infinite;
+}
+
+.ua-sync-loading-title {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.ua-sync-loading-text {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+@keyframes ua-sync-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ua-global-loading-spinner,
+    .ua-sync-loading-spinner { animation-duration: 1.8s; }
+}
+
+.ua-hero-card {
+    position: absolute;
+    right: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 16px 20px;
+    backdrop-filter: blur(6px);
+    text-align: right;
+}
+
+.ua-hero-card-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.ua-hero-card-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 4px;
+}
+
+/* ---- Cards & stats ----------------------------------------------------- */
+
+.ua-card {
+    background: var(--ua-surface);
+    border-radius: 22px;
+    border: 1px solid var(--ua-line);
+    box-shadow: 0 16px 36px var(--ua-shadow);
+    min-width: 0;
+}
+
+.ua-card-pad {
+    padding: 22px 24px;
+}
+
+.ua-section-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ua-ink);
+    letter-spacing: -0.01em;
+}
+
+.ua-muted {
+    color: var(--ua-muted);
+}
+
+/* Chart.js rend dans un conteneur mesuré : sans hauteur posée ici, le canevas
+   s'agrandit à chaque repeinture et finit par déborder de la carte. */
+.ua-chart-box {
+    position: relative;
+    height: 300px;
+}
+
+@media (max-width: 640px) {
+    .ua-chart-box {
+        height: 240px;
+    }
+}
+
+.ua-stat {
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ua-stat-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ua-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+}
+
+.ua-stat-icon .ua-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.ua-tone-indigo { background: var(--ua-tone-indigo-bg); color: var(--ua-tone-indigo-fg); }
+.ua-tone-green  { background: var(--ua-tone-green-bg);  color: var(--ua-tone-green-fg); }
+.ua-tone-amber  { background: var(--ua-tone-amber-bg);  color: var(--ua-tone-amber-fg); }
+.ua-tone-rose   { background: var(--ua-tone-rose-bg);   color: var(--ua-tone-rose-fg); }
+.ua-tone-sky    { background: var(--ua-tone-sky-bg);    color: var(--ua-tone-sky-fg); }
+.ua-tone-violet { background: var(--ua-tone-violet-bg); color: var(--ua-tone-violet-fg); }
+
+.ua-stat-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ua-muted);
+}
+
+.ua-stat-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ua-ink);
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+.ua-stat-hint {
+    font-size: 0.7rem;
+    color: var(--ua-hint);
+    margin-top: 6px;
+}
+
+.ua-stat-hint strong {
+    color: var(--ua-tone-green-fg);
+    font-weight: 700;
+}
+
+/* ---- Compteurs de la plateforme ---------------------------------------- */
+
+/* Bande compacte : trois chiffres sur une seule ligne, sans prendre la place
+   d'une carte de statistique. Elle chapeaute les tableaux de bord de rôle. */
+.ua-compteurs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px 6px;
+    margin-bottom: 20px;
+}
+
+.ua-compteur {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 18px;
+    border-left: 1px solid var(--ua-line);
+    min-width: 0;
+}
+
+.ua-compteur:first-child {
+    border-left: 0;
+}
+
+.ua-compteur-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.ua-compteur-icon .ua-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.ua-compteur-value {
+    font-size: 1.28rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ua-ink);
+}
+
+.ua-compteur-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ua-muted);
+    margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+    .ua-compteurs {
+        grid-template-columns: 1fr;
+        padding: 4px 14px;
+    }
+
+    .ua-compteur {
+        border-left: 0;
+        border-top: 1px solid var(--ua-line);
+        padding: 10px 4px;
+    }
+
+    .ua-compteur:first-child {
+        border-top: 0;
+    }
+}
+
+/* ---- Tables ------------------------------------------------------------ */
+
+.ua-table-wrap {
+    overflow-x: auto;
+    padding: 0 8px 8px;
+}
+
+.ua-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.84rem;
+}
+
+.ua-table th {
+    text-align: left;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ua-table-head);
+    background: var(--ua-surface-3);
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+.ua-table th:first-child { border-radius: 12px 0 0 12px; }
+.ua-table th:last-child  { border-radius: 0 12px 12px 0; }
+
+.ua-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--ua-line);
+    color: var(--ua-table-cell);
+    vertical-align: middle;
+}
+
+.ua-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ua-table tbody tr:hover td {
+    background: var(--ua-surface-hover);
+}
+
+.ua-table .ua-cell-title {
+    font-weight: 600;
+    color: var(--ua-ink);
+}
+
+.ua-table .ua-cell-sub {
+    font-size: 0.72rem;
+    color: var(--ua-muted);
+    margin-top: 2px;
+}
+
+/* ---- Badges & buttons -------------------------------------------------- */
+
+.ua-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ua-badge-green  { background: var(--ua-badge-green-bg);  color: var(--ua-badge-green-fg); }
+.ua-badge-indigo { background: var(--ua-badge-indigo-bg); color: var(--ua-badge-indigo-fg); }
+.ua-badge-amber  { background: var(--ua-badge-amber-bg);  color: var(--ua-badge-amber-fg); }
+.ua-badge-rose   { background: var(--ua-badge-rose-bg);   color: var(--ua-badge-rose-fg); }
+.ua-badge-slate  { background: var(--ua-badge-slate-bg);  color: var(--ua-badge-slate-fg); }
+
+.ua-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: transform 0.16s ease, background-color 0.16s ease,
+        box-shadow 0.16s ease;
+    cursor: pointer;
+    border: 0;
+}
+
+.ua-btn:hover {
+    transform: translateY(-1px);
+}
+
+.ua-btn .ua-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.ua-btn-primary {
+    background: var(--ua-brand);
+    color: #ffffff;
+    box-shadow: 0 12px 24px var(--ua-shadow-brand);
+}
+
+.ua-btn-primary:hover {
+    background: var(--ua-brand-dark);
+}
+
+.ua-btn-light {
+    background: var(--ua-surface);
+    color: var(--ua-brand-dark);
+    box-shadow: 0 12px 24px var(--ua-shadow-ink);
+}
+
+.ua-btn-light:hover {
+    background: var(--ua-surface-2);
+}
+
+.ua-btn-ghost {
+    background: var(--ua-brand-soft);
+    color: var(--ua-brand-dark);
+}
+
+.ua-btn-ghost:hover {
+    background: var(--ua-brand-soft-hover);
+}
+
+.ua-btn-sm {
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: 0.75rem;
+}
+
+/* ---- Misc -------------------------------------------------------------- */
+
+.ua-empty {
+    padding: 42px 20px;
+    text-align: center;
+    color: var(--ua-hint);
+    font-size: 0.85rem;
+}
+
+/* Formulaire replié de la page Programmes : le bouton reste un bouton. */
+.ua-inline-form {
+    margin-top: 8px;
+}
+
+.ua-inline-form > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.ua-inline-form > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ua-inline-form[open] > summary {
+    margin-bottom: 12px;
+}
+
+.ua-inline-link {
+    margin-left: 6px;
+    color: var(--ua-brand);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ua-inline-link:hover {
+    text-decoration: underline;
+}
+
+.ua-divider {
+    border-top: 1px solid var(--ua-line);
+}
+
+.ua-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--ua-line);
+    overflow: hidden;
+}
+
+.ua-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ua-mark-from), var(--ua-mark-to));
+}
+
+.ua-list-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ua-line);
+}
+
+.ua-list-row:last-child {
+    border-bottom: none;
+}
+
+.ua-list-row:first-child {
+    padding-top: 0;
+}
+
+.ua-avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--ua-avatar-fg);
+    background: var(--ua-brand-soft);
+    flex-shrink: 0;
+}
+
+/* ---- Forms ------------------------------------------------------------- */
+
+.ua-form p {
+    margin-bottom: 14px;
+}
+
+.ua-form label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ua-chip-text);
+    margin-bottom: 6px;
+}
+
+.ua-form input[type="text"],
+.ua-form input[type="email"],
+.ua-form input[type="password"],
+.ua-form input[type="number"],
+.ua-form input[type="date"],
+.ua-form input[type="datetime-local"],
+.ua-form input[type="time"],
+.ua-form input[type="search"],
+.ua-form input[type="url"],
+.ua-form input[type="tel"],
+.ua-form input[type="file"],
+.ua-form select,
+.ua-form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--ua-input-border);
+    border-radius: 12px;
+    background: var(--ua-input-bg);
+    font-size: 0.85rem;
+    color: var(--ua-input-text);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ua-form input:focus,
+.ua-form select:focus,
+.ua-form textarea:focus {
+    outline: none;
+    border-color: var(--ua-input-focus);
+    box-shadow: 0 0 0 3px var(--ua-brand-soft);
+    background: var(--ua-surface);
+}
+
+/* Les listes déroulantes natives suivent le thème résolu : sans ces deux
+   lignes, un poste Windows en mode sombre rendait le texte des options
+   illisible (fond clair imposé par l'OS, texte clair imposé par le thème). */
+.ua-form select {
+    color-scheme: var(--ua-scheme);
+}
+
+.ua-form select option,
+.ua-form select optgroup {
+    background-color: var(--ua-surface);
+    color: var(--ua-ink);
+}
+
+.ua-form select option:disabled {
+    color: var(--ua-hint);
+}
+
+.ua-form .helptext {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--ua-hint);
+    margin-top: 4px;
+}
+
+.ua-form ul.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ua-tone-rose-fg);
+}
+
+.ua-form input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ua-brand);
+}
+
+.ua-form input[type="file"] {
+    width: 100%;
+    font-size: 0.8rem;
+    color: var(--ua-chip-text);
+}
+
+.ua-form input[type="file"]::file-selector-button {
+    border: 1px solid var(--ua-input-border);
+    background: var(--ua-input-bg);
+    color: var(--ua-chip-text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ---- Notifications flottantes ------------------------------------------
+   La pile part du bas à droite : c'est la zone morte de l'écran, elle ne
+   recouvre ni un formulaire en cours ni un tableau. Les teintes viennent des
+   mêmes jetons que les badges, donc le thème sombre n'a rien à redéfinir. */
+
+.ua-toasts {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    width: min(400px, calc(100vw - 44px));
+    pointer-events: none;
+}
+
+.ua-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--ua-line);
+    background: var(--ua-surface);
+    color: var(--ua-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+/* Sans JavaScript, la carte reste afficher telle quelle : seule la pile armée par
+   notifications.js part de l'opacité 0 pour glisser jusqu'à elle. */
+.ua-toasts.is-arme .ua-toast {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+}
+
+.ua-toasts.is-arme .ua-toast.is-en-place {
+    opacity: 1;
+    transform: none;
+}
+
+.ua-toast.is-en-sortie {
+    opacity: 0;
+    transform: translateX(26px);
+}
+
+.ua-toast-icone {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ua-tone-sky-bg);
+    color: var(--ua-tone-sky-fg);
+}
+
+.ua-toast-icone .ua-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ua-toast-texte {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ua-toast-fermer {
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: var(--ua-muted);
+    padding: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.ua-toast-fermer:hover {
+    color: var(--ua-ink);
+    background: var(--ua-surface-3);
+}
+
+.ua-toast-fermer .ua-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.ua-toast--success { box-shadow: inset 4px 0 0 var(--ua-tone-green-fg), 0 18px 40px var(--ua-shadow-ink); }
+.ua-toast--warning { box-shadow: inset 4px 0 0 var(--ua-tone-amber-fg), 0 18px 40px var(--ua-shadow-ink); }
+.ua-toast--error,
+.ua-toast--danger  { box-shadow: inset 4px 0 0 var(--ua-tone-rose-fg), 0 18px 40px var(--ua-shadow-ink); }
+.ua-toast--info    { box-shadow: inset 4px 0 0 var(--ua-brand), 0 18px 40px var(--ua-shadow-ink); }
+
+.ua-toast--success .ua-toast-icone { background: var(--ua-tone-green-bg); color: var(--ua-tone-green-fg); }
+.ua-toast--warning .ua-toast-icone { background: var(--ua-tone-amber-bg); color: var(--ua-tone-amber-fg); }
+.ua-toast--error .ua-toast-icone,
+.ua-toast--danger .ua-toast-icone  { background: var(--ua-tone-rose-bg);  color: var(--ua-tone-rose-fg); }
+
+@media (max-width: 640px) {
+    /* Même sur écran étroit, la pile reste calée dans le coin : pleine largeur,
+       elle donnerait l'impression de flotter au milieu de la page. */
+    .ua-toasts { right: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ua-toast,
+    .ua-toasts.is-arme .ua-toast { transition: none; transform: none; opacity: 1; }
+    .ua-toast.is-en-sortie { display: none; }
+}
+
+/* Le choix « son » se lit sur <html> avant la peinture : le bouton ne doit pas
+   afficher la mauvaise icône une fraction de seconde, comme pour le thème. */
+html[data-son="on"] .ua-son-coupe { display: none; }
+html[data-son="off"] .ua-son-actif { display: none; }
+
+/* ---- Cloche de rappel ---------------------------------------------------
+   Contrairement au pop-up, la pastille n'a pas de minuteur : elle s'éteint
+   quand la file est vide, jamais quand le délai est écoulé. Le panneau est un
+   <details>, donc le rappel reste consultable sans JavaScript. */
+
+.ua-cloche { position: relative; }
+
+.ua-cloche-btn { list-style: none; cursor: pointer; }
+.ua-cloche-btn::-webkit-details-marker { display: none; }
+
+.ua-cloche[open] .ua-cloche-btn {
+    background: var(--ua-surface-3);
+    color: var(--ua-ink);
+}
+
+.ua-cloche-pastille {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ua-badge-rose-bg);
+    color: var(--ua-badge-rose-fg);
+    box-shadow: 0 0 0 2px var(--ua-surface);
+    font-size: 0.66rem;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+}
+
+.ua-cloche-panneau {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 65;
+    width: min(340px, calc(100vw - 32px));
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 14px;
+    border: 1px solid var(--ua-line);
+    border-radius: 18px;
+    background: var(--ua-surface);
+    box-shadow: 0 18px 40px var(--ua-shadow-ink);
+    text-align: left;
+}
+
+@media (max-width: 720px) {
+    /* Barre étroite = cloche rapprochée du centre : collé à elle, le panneau
+       déborderait hors écran. Il se reporte alors sur la fenêtre, sous la barre. */
+    .ua-cloche-panneau {
+        position: fixed;
+        top: 82px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+    }
+}
+
+.ua-cloche-label {
+    margin: 0 0 8px;
+    color: var(--ua-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ua-cloche-liste,
+.ua-cloche-fils {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-cloche-liste a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 11px;
+    border: 1px solid var(--ua-line);
+    border-radius: 12px;
+    color: var(--ua-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ua-cloche-liste a:hover {
+    border-color: var(--ua-brand);
+    background: var(--ua-surface-3);
+}
+
+.ua-cloche-nom { min-width: 0; overflow-wrap: anywhere; }
+
+.ua-cloche-fils { gap: 8px; }
+
+.ua-cloche-fils li {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--ua-surface-3);
+}
+
+.ua-cloche-note-titre {
+    margin: 0;
+    color: var(--ua-ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.ua-cloche-note-titre a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.ua-cloche-note-titre a:hover {
+    color: var(--ua-brand);
+    text-decoration: underline;
+}
+
+.ua-cloche-note-texte {
+    margin: 2px 0 0;
+    color: var(--ua-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+.ua-cloche-note-date {
+    margin: 4px 0 0;
+    color: var(--ua-muted);
+    font-size: 0.72rem;
+}
+
+.ua-cloche-vide {
+    margin: 0;
+    color: var(--ua-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ua-cloche-lire { width: 100%; justify-content: center; }
+
+/* ---------------------------------------------------------------------------
+   Utilitaires Tailwind utilisés tels quels dans les gabarits.
+   Le thème sombre les remappe sur les tokens : aucun gabarit n'a été touché
+   pour cela. La spécificité (html + attribut + classe) passe devant
+   l'utilitaire Tailwind, donc pas d'!important.
+--------------------------------------------------------------------------- */
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-50\/60 { background-color: var(--ua-surface); }
+
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-slate-200 { background-color: var(--ua-surface-2); }
+
+/* Ces fonds portent un texte blanc : les garder sombres, sinon le bouton
+   devient blanc sur blanc. Les tokens restent dans la même palette que les
+   cartes, donc le contraste tient sans toucher aux gabarits. */
+html[data-theme="dark"] .bg-slate-700 { background-color: var(--ua-surface-hover); }
+html[data-theme="dark"] .bg-slate-800,
+html[data-theme="dark"] .bg-slate-900 { background-color: var(--ua-surface-3); }
+
+html[data-theme="dark"] .bg-rose-500\/15 { background-color: var(--ua-tone-rose-bg); }
+html[data-theme="dark"] .bg-sky-500\/15 { background-color: var(--ua-tone-sky-bg); }
+
+html[data-theme="dark"] .bg-rose-50    { background-color: var(--ua-tone-rose-bg); }
+html[data-theme="dark"] .bg-sky-50     { background-color: var(--ua-tone-sky-bg); }
+html[data-theme="dark"] .bg-emerald-50 { background-color: var(--ua-tone-green-bg); }
+html[data-theme="dark"] .bg-amber-50   { background-color: var(--ua-tone-amber-bg); }
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700 { color: var(--ua-ink); }
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500 { color: var(--ua-muted); }
+
+html[data-theme="dark"] .text-slate-400 { color: var(--ua-hint); }
+
+html[data-theme="dark"] .text-rose-100,
+html[data-theme="dark"] .text-rose-500,
+html[data-theme="dark"] .text-rose-600,
+html[data-theme="dark"] .text-rose-700 { color: var(--ua-tone-rose-fg); }
+
+html[data-theme="dark"] .text-indigo-600 { color: var(--ua-brand); }
+html[data-theme="dark"] .text-emerald-600,
+html[data-theme="dark"] .text-emerald-700 { color: var(--ua-tone-green-fg); }
+html[data-theme="dark"] .text-amber-600,
+html[data-theme="dark"] .text-amber-700,
+html[data-theme="dark"] .text-amber-950 { color: var(--ua-tone-amber-fg); }
+html[data-theme="dark"] .text-blue-100,
+html[data-theme="dark"] .text-blue-200,
+html[data-theme="dark"] .text-blue-800,
+html[data-theme="dark"] .text-sky-700,
+html[data-theme="dark"] .text-sky-100 { color: var(--ua-tone-sky-fg); }
+
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300,
+html[data-theme="dark"] .border-slate-400,
+html[data-theme="dark"] .border-slate-700,
+html[data-theme="dark"] .border-indigo-300 { border-color: var(--ua-input-border); }
+
+html[data-theme="dark"] .ring-slate-200,
+html[data-theme="dark"] .ring-rose-100,
+html[data-theme="dark"] .ring-sky-100,
+html[data-theme="dark"] .ring-emerald-100,
+html[data-theme="dark"] .ring-amber-100 { --tw-ring-color: var(--ua-input-border); }
+
+html[data-theme="dark"] .divide-slate-100 > * + *,
+html[data-theme="dark"] .divide-slate-200 > * + * { border-color: var(--ua-line); }
+html[data-theme="dark"] .placeholder-slate-400::placeholder { color: var(--ua-hint); }
+html[data-theme="dark"] .shadow-slate-200 { --tw-shadow-color: var(--ua-shadow); }
+
+/* Les listes natives des champs <select> des formulaires publics ne portent
+   pas .ua-form : sans ces règles, les options restent claires sur fond clair. */
+html[data-theme="dark"] select,
+html[data-theme="dark"] select option,
+html[data-theme="dark"] select optgroup {
+    color-scheme: dark;
+    background-color: var(--ua-input-bg);
+    color: var(--ua-input-text);
+}
+
+html[data-theme="dark"] input[type="file"]::file-selector-button {
+    background-color: var(--ua-surface-2);
+    color: var(--ua-ink);
+}
+
+html[data-theme="dark"] input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+/* Valeurs Tailwind arbitraires utilisées par les filtres et les fiches :
+   `bg-[#fbfbff]` restait blanc sous un texte devenu clair. */
+html[data-theme="dark"] .bg-\[\#fbfbff\] { background-color: var(--ua-input-bg); }
+html[data-theme="dark"] .border-\[\#e6e7f5\],
+html[data-theme="dark"] .border-\[\#eef0fb\] { border-color: var(--ua-input-border); }
+
+/* Couleurs posées en direct dans quelques gabarits. La spécificité d'une
+   déclaration en ligne impose `!important` pour que le thème sombre gagne. */
+html[data-theme="dark"] [style*="border-color:#e6e7f5"],
+html[data-theme="dark"] [style*="border-color:#ececf8"] {
+    border-color: var(--ua-input-border) !important;
+}
+
+html[data-theme="dark"] [style*="color:#1e2044"] { color: var(--ua-ink) !important; }
+html[data-theme="dark"] [style*="color:#6d719b"] { color: var(--ua-muted) !important; }
+html[data-theme="dark"] [style*="color:#5b5f85"] { color: var(--ua-muted) !important; }
+html[data-theme="dark"] [style*="color:#5b5bf6"] { color: var(--ua-brand) !important; }
+html[data-theme="dark"] [style*="color:#e11d48"],
+html[data-theme="dark"] [style*="color:#be123c"] { color: var(--ua-tone-rose-fg) !important; }
+html[data-theme="dark"] [style*="color:#15803d"] { color: var(--ua-tone-green-fg) !important; }
+html[data-theme="dark"] [style*="color:#4338ca"] { color: var(--ua-tone-indigo-fg) !important; }
+html[data-theme="dark"] [style*="color:#7c3aed"] { color: var(--ua-tone-violet-fg) !important; }
+
+html[data-theme="dark"] [style*="background:#f7f7fe"] { background-color: var(--ua-surface-2) !important; }
+html[data-theme="dark"] [style*="background:#f8f8fd"] { background-color: var(--ua-surface-2) !important; }
+html[data-theme="dark"] [style*="background:#eef2ff"] { background-color: var(--ua-tone-indigo-bg) !important; }
+html[data-theme="dark"] [style*="background:#e6f8ef"] { background-color: var(--ua-tone-green-bg) !important; }
+html[data-theme="dark"] [style*="background:#fde9ee"] { background-color: var(--ua-tone-rose-bg) !important; }
+html[data-theme="dark"] [style*="background:#f2e9fe"] { background-color: var(--ua-tone-violet-bg) !important; }
+html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-surface) !important; }
+
+/* ---------------------------------------------------------------------------
+   Responsive
+--------------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+    .ua-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        transform: translateX(-108%);
+        transition: transform 0.25s ease;
+        border-radius: 0 26px 26px 0;
+    }
+
+    .ua-sidebar.is-open {
+        transform: none;
+    }
+
+    .ua-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(30, 32, 68, 0.38);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .ua-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .ua-burger {
+        display: inline-grid;
+    }
+
+    .ua-topbar {
+        padding: 16px 16px 0;
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .ua-topbar-right {
+        flex: 0 1 auto;
+        min-width: 0;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .ua-content {
+        padding: 18px 16px 32px;
+    }
+
+    .ua-profile-meta {
+        display: none;
+    }
+
+    .ua-profile {
+        padding: 5px;
+    }
+
+    .ua-hero {
+        padding: 24px;
+    }
+
+    .ua-hero-card {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .ua-search {
+        display: none;
+    }
+
+    .ua-chip {
+        display: none;
+    }
+
+    /* On garde l'essentiel : menu, langue, messages, cloche, thème et profil. */
+    .ua-topbar-secondaire {
+        display: none;
+    }
+
+    /* Le thème reste joignable sur petit écran, contrairement aux liens
+       secondaires (admin, accueil, sons) qui sont masqués. */
+    .ua-theme-toggle {
+        display: inline-grid;
+    }
+
+    .ua-topbar-right {
+        gap: 8px;
+    }
+
+    .ua-switch {
+        padding: 3px;
+    }
+
+    .ua-switch button {
+        padding: 6px 8px;
+    }
+
+    .ua-profile {
+        padding: 5px;
+    }
+
+    .ua-hero-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Impression : le papier reste clair même si l'écran est en thème sombre.
+--------------------------------------------------------------------------- */
+
+@media print {
+    html[data-theme="dark"] {
+        --ua-brand: #5b5bf6;
+        --ua-brand-dark: #4646d6;
+        --ua-brand-soft: #ecebfe;
+        --ua-ink: #1e2044;
+        --ua-muted: #8b8fb3;
+        --ua-line: #f0f1fa;
+        --ua-canvas: #ffffff;
+        --ua-surface: #ffffff;
+        --ua-surface-2: #f8f8fe;
+        --ua-surface-3: #f7f7fe;
+        --ua-surface-hover: #ffffff;
+        --ua-input-bg: #ffffff;
+        --ua-input-border: #e6e7f5;
+        --ua-input-text: #1e2044;
+        --ua-chip-text: #6d719b;
+        --ua-table-cell: #4a4d76;
+        --ua-table-head: #9a9dbe;
+        --ua-hint: #a2a5c4;
+        --ua-shadow: transparent;
+        --ua-shadow-brand: transparent;
+        --ua-shadow-ink: transparent;
+        color-scheme: light;
+    }
+
+    html[data-theme="dark"] body { background: #ffffff; color: #1e2044; }
+}
+
+/* ---- Messagerie interne -------------------------------------------------- */
+
+.ua-lien-badge { position: relative; }
+
+.ua-compte-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ua-badge-indigo-bg);
+    color: var(--ua-badge-indigo-fg);
+    box-shadow: 0 0 0 2px var(--ua-surface);
+    font-size: 0.66rem;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+}
+
+.ua-chat-grille {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.ua-chat-liste {
+    overflow: hidden;
+}
+
+.ua-chat-liste-titre {
+    padding: 16px 18px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ua-muted);
+}
+
+.ua-chat-ligne {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--ua-line);
+    color: var(--ua-ink);
+    text-decoration: none;
+}
+
+.ua-chat-ligne:hover,
+.ua-chat-ligne.is-active {
+    background: var(--ua-brand-soft);
+    text-decoration: none;
+}
+
+.ua-chat-ligne-texte {
+    flex: 1;
+    min-width: 0;
+}
+
+.ua-chat-ligne-nom {
+    display: block;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ua-chat-ligne-extrait {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ua-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ua-chat-entete {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--ua-line);
+}
+
+.ua-chat-entete-texte {
+    flex: 1;
+    min-width: 0;
+}
+
+.ua-chat-entete-nom {
+    margin: 0;
+    color: var(--ua-ink);
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ua-chat-entete-sous {
+    margin: 2px 0 0;
+    color: var(--ua-muted);
+    font-size: 0.74rem;
+}
+
+.ua-chat-entete-retour {
+    color: var(--ua-brand);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ua-chat-entete-retour:hover {
+    text-decoration: underline;
+}
+
+.ua-chat-fil {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: min(58vh, 520px);
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid var(--ua-line);
+    border-radius: 18px;
+    background: var(--ua-surface-2);
+    scroll-behavior: smooth;
+}
+
+.ua-chat-vide {
+    margin: auto;
+    text-align: center;
+    color: var(--ua-muted);
+}
+
+.ua-chat-bulle {
+    align-self: flex-start;
+    max-width: min(78%, 560px);
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--ua-surface);
+    border: 1px solid var(--ua-line);
+    box-shadow: 0 6px 16px var(--ua-shadow);
+}
+
+.ua-chat-bulle.mien {
+    align-self: flex-end;
+    border-radius: 16px 16px 4px 16px;
+    background: var(--ua-brand-soft);
+    border-color: transparent;
+}
+
+.ua-chat-corps {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ua-ink);
+}
+
+.ua-chat-meta {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.68rem;
+    color: var(--ua-muted);
+}
+
+.ua-chat-pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ua-chat-suppr {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ua-muted);
+    cursor: pointer;
+}
+
+.ua-chat-suppr:hover {
+    color: #e11d48;
+    background: var(--ua-brand-soft);
+}
+
+.ua-chat-suppr .ua-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ua-chat-compose {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.ua-chat-compose .ua-btn {
+    flex-shrink: 0;
+}
+
+.ua-chat-compose textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 74px;
+    resize: vertical;
+}
+
+.ua-chat-aide {
+    margin: 8px 0 0;
+    color: var(--ua-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.ua-chat-aide #ua-chat-compteur {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.ua-chat-aide #ua-chat-compteur.est-plein {
+    color: #e11d48;
+}
+
+@media (max-width: 900px) {
+    .ua-chat-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .ua-chat-fil {
+        height: 50vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .ua-chat-entete-retour {
+        display: none;
+    }
+
+    .ua-chat-compose {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ua-chat-compose textarea {
+        width: 100%;
+    }
+
+    .ua-chat-compose .ua-btn {
+        width: 100%;
+    }
+
+    .ua-chat-bulle {
+        max-width: 90%;
+    }
+
+    .ua-chat-fil {
+        height: 46vh;
+        padding: 14px;
+    }
+}

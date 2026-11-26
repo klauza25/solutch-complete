@@ -1,0 +1,224 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}" data-theme="light" data-theme-choice="auto" data-son="on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}{{ plateforme.nom }} — {% translate "plateforme de gestion académique" %}{% endblock %}">
+    <title>{% block title %}{{ plateforme.nom }}{% endblock %}</title>
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    {% static 'img/logo-univers.jpg' as social_image %}
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <meta property="og:title" content="{% block social_title %}{{ plateforme.nom }}{% endblock %}">
+    <meta property="og:description" content="{{ plateforme.nom }} — {{ plateforme.signature }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ social_image }}">
+    <meta property="og:image:alt" content="{{ plateforme.nom }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ plateforme.nom }}{% endblock %}">
+    <meta name="twitter:description" content="{{ plateforme.nom }} — {{ plateforme.signature }}">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ social_image }}">
+    <meta name="devise" content="{{ plateforme.devise }}">
+
+    <!-- Thème résolu avant la peinture : sans ce bloc, la page s'affiche claire
+         puis bascule, ce qui fait clignoter tout le tableau de bord. -->
+    <script>
+<!--
+        (function () {
+            var choix = 'auto';
+            try {
+                var stocke = localStorage.getItem('ua-theme');
+                if (stocke === 'light' || stocke === 'dark' || stocke === 'auto') choix = stocke;
+            } catch (erreur) { /* stockage privé : on reste sur le thème système */ }
+
+            function sombre(preference) {
+                return preference === 'dark'
+                    || (preference === 'auto'
+                        && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            }
+
+            var racine = document.documentElement;
+            racine.dataset.theme = sombre(choix) ? 'dark' : 'light';
+            racine.dataset.themeChoice = choix;
+
+            /* Le choix « son » se relève ici, avant la peinture : le bouton de la
+               barre afficherait sinon la mauvaise icône un instant. */
+            var son = 'on';
+            try {
+                if (localStorage.getItem('ua-son') === 'off') son = 'off';
+            } catch (erreur) { /* stockage privé : les sons restent proposés */ }
+            racine.dataset.son = son;
+
+            window.uaThemeAppliquer = function (preference) {
+                racine.dataset.theme = sombre(preference) ? 'dark' : 'light';
+                racine.dataset.themeChoice = preference;
+                try { localStorage.setItem('ua-theme', preference); } catch (erreur) {}
+            };
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                var preference = racine.dataset.themeChoice || 'auto';
+                if (preference === 'auto') {
+                    racine.dataset.theme = sombre('auto') ? 'dark' : 'light';
+                }
+            });
+        })();
+//-->
+    </script>
+
+    <!-- Tailwind CSS compilé -->
+    <link href="{% static 'css/output.css' %}?v=20261126-theme-mobile" rel="stylesheet">
+
+    <style><!--
+        /* Police globale */
+        html {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-feature-settings: 'cv11', 'ss01';
+        }
+
+        /* Scrollbar moderne */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--ua-surface-scroll);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--ua-surface-scroll-hover);
+        }
+
+        /* Animations utilitaires */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.3s ease-out;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Focus visible pour l'accessibilité */
+        *:focus-visible {
+            outline: 2px solid var(--ua-brand);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Écran de chargement global — CSS critique, avant toute peinture. */
+        .ua-global-loading {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: linear-gradient(135deg,
+                var(--ua-hero-from, #5b5bf6) 0%,
+                var(--ua-hero-to, #aab4fc) 100%);
+            color: #fff;
+            transition: opacity .25s ease, visibility .25s ease;
+        }
+        .ua-global-loading--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .ua-global-loading-card { text-align: center; }
+        .ua-global-loading-spinner {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 18px;
+            border: 4px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: ua-sync-spin .8s linear infinite;
+        }
+        .ua-global-loading-title {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .ua-global-loading-text {
+            margin: 0;
+            opacity: .85;
+        }
+        @keyframes ua-sync-spin {
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ua-global-loading-spinner { animation-duration: 1.8s; }
+        }
+
+        /* Empêcher le flash de contenu non stylé */
+        .no-flash {
+            opacity: 1 !important;
+        }
+    --></style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen">
+    <div id="ua-global-loading" class="ua-global-loading" role="status" aria-live="polite">
+        <div class="ua-global-loading-card">
+            <div class="ua-global-loading-spinner" aria-hidden="true"></div>
+            <p class="ua-global-loading-title">{% translate "Chargement…" %}</p>
+            <p class="ua-global-loading-text">{{ plateforme.nom|default:'Univers Academy' }}</p>
+        </div>
+    </div>
+    <noscript><style><!-- .ua-global-loading { display: none; } --></style></noscript>
+
+    {% block body %}{% endblock %}
+
+    <aside id="cookie-consent"
+           data-ga-id="{{ analytics_measurement_id }}"
+           class="fixed inset-x-3 bottom-3 z-20 mx-auto max-w-3xl rounded-xl border border-slate-300 bg-white p-4 text-slate-900 shadow-2xl sm:inset-x-6 sm:p-5"
+           role="region" aria-label="{% translate 'Préférences de confidentialité' %}" hidden>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="max-w-xl">
+                <h2 class="text-sm font-semibold">{% translate "Votre confidentialité" %}</h2>
+                <p class="mt-1 text-sm text-slate-700">
+                    {% translate "Les cookies nécessaires assurent le fonctionnement du site. Google Analytics ne sera activé qu’avec votre accord." %}
+                    <a href="{% url 'core:privacy' %}" class="font-medium text-blue-800 underline">{% translate "En savoir plus" %}</a>
+                </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-2">
+                <button type="button" data-cookie-choice="reject"
+                        class="rounded-lg border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
+                    {% translate "Refuser" %}
+                </button>
+                <button type="button" data-cookie-choice="accept"
+                        class="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                    {% translate "Accepter" %}
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    {% block extra_scripts %}{% endblock %}
+    <script src="{% static 'js/global-loading.js' %}" defer></script>
+    <script src="{% static 'js/cookie-consent.js' %}" defer></script>
+</body>
+</html>

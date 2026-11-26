@@ -1,0 +1,45 @@
+{% load ui i18n %}
+<a href="{% url 'core:dashboard:comptabilite-dashboard' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'comptabilite-dashboard' %}is-active{% endif %}">
+    {% icon "grid" %}<span>{% translate "Tableau de bord" %}</span>
+</a>
+{% include "dashboard/messagerie/_nav_item.html" %}
+<a href="{% url 'core:dashboard:journal' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'journal' or request.resolver_match.url_name == 'transaction-detail' or request.resolver_match.url_name == 'transaction-edit' %}is-active{% endif %}">
+    {% icon "file-text" %}<span>{% translate "Journal comptable" %}</span>
+</a>
+<a href="{% url 'core:dashboard:transaction-create' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'transaction-create' %}is-active{% endif %}">
+    {% icon "wallet" %}<span>{% translate "Nouvelle opération" %}</span>
+</a>
+<a href="{% url 'core:dashboard:payment-create' %}?mode=enrollment" class="ua-nav-link {% if request.resolver_match.url_name == 'payment-create' and request.GET.mode != 'monthly' %}is-active{% endif %}">
+    {% icon "user-plus" %}<span>{% translate "Inscription" %}</span>
+</a>
+<a href="{% url 'core:dashboard:payment-create' %}?mode=monthly" class="ua-nav-link {% if request.resolver_match.url_name == 'payment-create' and request.GET.mode == 'monthly' %}is-active{% endif %}">
+    {% icon "credit-card" %}<span>{% translate "Frais mensuel" %}</span>
+</a>
+<a href="{% url 'core:dashboard:accounts' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'accounts' or request.resolver_match.url_name == 'account-update' or request.resolver_match.url_name == 'account-adjust' or request.resolver_match.url_name == 'account-reset' %}is-active{% endif %}">
+    {% icon "wallet" %}<span>{% translate "Caisses & comptes" %}</span>
+</a>
+<a href="{% url 'core:dashboard:categories' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'categories' or request.resolver_match.url_name == 'category-update' %}is-active{% endif %}">
+    {% icon "file-text" %}<span>{% translate "Catégories" %}</span>
+</a>
+<a href="{% url 'core:dashboard:closures' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'closures' or request.resolver_match.url_name == 'closure-create' %}is-active{% endif %}">
+    {% icon "check-circle" %}<span>{% translate "Clôtures" %}</span>
+</a>
+<a href="{% url 'core:dashboard:student-list' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'student-list' or request.resolver_match.url_name == 'student-detail' or request.resolver_match.url_name == 'enrollment-detail' %}is-active{% endif %}">
+    {% icon "graduation" %}<span>{% translate "Suivre les étudiants" %}</span>
+</a>
+<a href="{% url 'core:dashboard:trainer-salaries' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'trainer-salaries' %}is-active{% endif %}">
+    {% icon "users" %}<span>{% translate "Salaires des formateurs" %}</span>
+</a>
+{% if 'ASSISTANT_ADMIN' in user_roles %}
+<a href="{% url 'core:dashboard:user-list' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'user-list' or request.resolver_match.url_name == 'user-detail' or request.resolver_match.url_name == 'user-create' or request.resolver_match.url_name == 'user-edit' %}is-active{% endif %}">
+    {% icon "users" %}<span>{% translate "Utilisateurs" %}</span>
+</a>
+{% endif %}
+{% if 'ASSISTANT_ADMIN' in user_roles %}
+<a href="{% url 'core:dashboard:access-requests' %}" class="ua-nav-link {% if request.resolver_match.url_name == 'access-requests' or request.resolver_match.url_name == 'access-request-review' %}is-active{% endif %}">
+    {% icon "user-check" %}<span>{% translate "Demandes d'accès étudiant" %}</span>
+</a>
+{% endif %}
+{% if 'ASSISTANT_ADMIN' in user_roles %}
+{% include "dashboard/accueil/_nav_guichet.html" %}
+{% endif %}

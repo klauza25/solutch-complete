@@ -1,0 +1,37 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Créer/Modifier utilisateur" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/super_admin/_nav.html" %}{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% if editing %}{% translate "Modifier un utilisateur" %}{% else %}{% translate "Créer un utilisateur" %}{% endif %}</h1>
+        <p class="ua-page-sub">
+            {% if editing %}
+            {% translate "Mettez à jour les informations du compte et son statut d'accès." %}
+            {% else %}
+            {% translate "Renseignez l'identité, le rôle et les identifiants du nouveau compte." %}
+            {% endif %}
+        </p>
+    </div>
+    <a href="{% url 'core:dashboard:user-list' %}" class="ua-btn ua-btn-ghost">{% translate "Annuler" %}</a>
+</div>
+
+<section class="ua-card ua-card-pad max-w-2xl">
+    <form method="post" class="ua-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="flex flex-wrap gap-3 mt-6">
+            <button type="submit" class="ua-btn ua-btn-primary">
+                {% icon "check-circle" %} {% translate "Enregistrer" %}
+            </button>
+            <a href="{% url 'core:dashboard:user-list' %}" class="ua-btn ua-btn-ghost">{% translate "Annuler" %}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

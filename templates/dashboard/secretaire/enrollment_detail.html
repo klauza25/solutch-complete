@@ -1,0 +1,166 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% blocktrans with n=enrollment.student.get_full_name %}Inscription — {{ n }}{% endblocktrans %}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/secretaire/_nav.html" %}{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+{% translate "Fiche étudiant" as act_fiche %}
+{% translate "Modifier" as act_modifier %}
+{% translate "Retour" as act_retour %}
+{% translate "Historique de l'inscription" as audit_titre_inscription %}
+{% translate "Création et modifications de l'inscription." as audit_sous_titre_inscription %}
+{% translate "Aucun événement d'audit pour cette inscription." as audit_vide_inscription %}
+{% translate "Tarif" as lbl_tarif %}
+{% translate "Remise" as lbl_remise %}
+{% translate "Tarif mensuel" as lbl_tarif_mensuel %}
+{% translate "Mensualités payées" as lbl_total_paye %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{{ enrollment.session.course.title }}</h1>
+        <p class="ua-page-sub">{{ enrollment.student.get_full_name|default:enrollment.student.email }} · {{ enrollment.session.display_name }} · {{ enrollment.session.starts_at|date:"d/m/Y" }}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        <a href="{% url 'core:dashboard:student-detail' enrollment.student.id %}" class="ua-btn ua-btn-light">{% icon "graduation" %} {{ act_fiche }}</a>
+        {% if is_elevated or 'ASSISTANT_ADMIN' in user_roles or 'DIRECTION' in user_roles %}
+        <a href="{% url 'core:dashboard:enrollment-edit' enrollment.id %}" class="ua-btn ua-btn-primary">{% icon "settings" %} {{ act_modifier }}</a>
+        {% endif %}
+        <a href="{% url 'core:dashboard:comptabilite-dashboard' %}" class="ua-btn ua-btn-ghost">{{ act_retour }}</a>
+    </div>
+</div>
+
+{% if enrollment.status == 'PENDING' %}
+<section class="ua-card ua-card-pad mb-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="ua-section-title">{% translate "Inscription en attente de validation" %}</h2>
+            <p class="ua-muted text-sm mt-1">
+                {% translate "Ce dossier a été créé au guichet : il ne peut pas être encaissé avant sa validation." %}
+            </p>
+        </div>
+        {% if can_validate_enrollment %}
+        <form method="post" action="{% url 'core:dashboard:enrollment-validate' enrollment.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ua-btn ua-btn-primary">{% icon "check-circle" %} {% translate "Valider l'inscription" %}</button>
+        </form>
+        {% else %}
+        <span class="ua-badge ua-badge-amber">{% translate "Validation requise" %}</span>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+    {% include "dashboard/_stat.html" with label=lbl_tarif_mensuel value=enrollment.monthly_tariff_amount icon="wallet" tone="indigo" hint=plateforme.devise %}
+    {% include "dashboard/_stat.html" with label=lbl_total_paye value=monthly_paid_total icon="check-circle" tone="green" hint=plateforme.devise %}
+</div>
+
+<section class="ua-card ua-card-pad mb-5" id="monthly-payment">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+            <h2 class="ua-section-title">{% translate "Suivi des mensualités" %}</h2>
+            <p class="ua-muted text-sm">{{ enrollment.session.course.title }} · {{ enrollment.monthly_tariff_amount }} {{ plateforme.devise }} / {% translate "mois" %}</p>
+        </div>
+        <form method="get" class="flex items-center gap-2">
+            <label for="monthly-year" class="text-sm">{% translate "Année" %}</label>
+            <input id="monthly-year" class="ua-input w-28" type="number" name="year" value="{{ selected_year }}">
+            <button class="ua-btn ua-btn-ghost ua-btn-sm" type="submit">{% translate "Afficher" %}</button>
+        </form>
+    </div>
+
+    <div class="ua-table-wrap">
+        <table class="ua-table">
+            <thead>
+                <tr>
+                    <th>{% translate "Mois" %}</th>
+                    <th>{% translate "Montant attendu" %}</th>
+                    <th>{% translate "Montant payé" %}</th>
+                    <th>{% translate "État" %}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in monthly_rows %}
+                <tr>
+                    <td>{{ row.label|capfirst }} {{ selected_year }}</td>
+                    <td>{{ row.expected|floatformat:0 }} {{ plateforme.devise }}</td>
+                    <td>{{ row.paid|floatformat:0 }} {{ plateforme.devise }}</td>
+                    <td>
+                        {% if row.state == 'paid' %}<span class="ua-badge ua-badge-green">{% translate "Payé" %}</span>
+                        {% elif row.state == 'partial' %}<span class="ua-badge ua-badge-amber">{% translate "Partiel" %}</span>
+                        {% elif row.state == 'unpaid' %}<span class="ua-badge ua-badge-rose">{% translate "Impayé" %}</span>
+                        {% else %}<span class="ua-muted">{% translate "Non concerné" %}</span>{% endif %}
+                    </td>
+                    <td>
+                        {% if can_record_payment and row.remaining and enrollment.status == 'ACTIVE' or can_record_payment and row.remaining and enrollment.status == 'COMPLETED' %}
+                        <a class="ua-btn ua-btn-ghost ua-btn-sm" href="?year={{ selected_year }}&month={{ row.number }}#monthly-payment">{% translate "Encaisser" %}</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if can_record_payment and enrollment.status == 'ACTIVE' or can_record_payment and enrollment.status == 'COMPLETED' %}
+    <form method="post" class="ua-form mt-5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="monthly-payment">
+        {% include "dashboard/_form.html" with form=payment_form %}
+        <button type="submit" class="ua-btn ua-btn-primary">{% icon "credit-card" %} {% translate "Enregistrer le paiement" %}</button>
+    </form>
+    {% endif %}
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+    <section class="ua-card ua-card-pad">
+        <h2 class="ua-section-title mb-4">{% translate "Dossier" %}</h2>
+        <dl class="space-y-3 text-sm">
+            <div><dt class="text-xs ua-muted">{% translate "Statut" %}</dt><dd>{{ enrollment.get_status_display }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Paiement" %}</dt><dd>{{ enrollment.payment_state }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Date d'inscription" %}</dt><dd>{{ enrollment.enrolled_at|date:"d/m/Y H:i" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Date de début" %}</dt><dd>{{ enrollment.start_date|date:"d/m/Y"|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Modalités" %}</dt><dd>{{ enrollment.payment_plan|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Enregistré par" %}</dt><dd>{{ enrollment.registered_by.display_label|default:"—" }}</dd></div>
+            <div><dt class="text-xs ua-muted">{% translate "Observations" %}</dt><dd>{{ enrollment.notes|default:"—"|linebreaksbr }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="ua-card ua-card-pad">
+        <h2 class="ua-section-title mb-4">{% translate "Historique des paiements" %}</h2>
+        {% for payment in payments %}
+        <div class="ua-list-row">
+            <div>
+                <span class="ua-cell-title">{{ payment.reference }} · {{ payment.amount }} {{ plateforme.devise }}</span>
+                <span class="ua-cell-sub block">{{ payment.get_method_display }} · {{ payment.paid_at|date:"d/m/Y H:i" }}</span>
+                {% if payment.period_month %}
+                <span class="ua-cell-sub block">{{ payment.get_motif_display }} · {{ payment.period_label }} {{ payment.period_year }}</span>
+                {% endif %}
+            </div>
+            <a class="ua-btn ua-btn-ghost ua-btn-sm" href="{% url 'core:dashboard:payment-receipt' payment.id %}">{% translate "Reçu" %}</a>
+        </div>
+        {% empty %}
+        <p class="ua-empty">{% translate "Aucun paiement enregistré." %}</p>
+        {% endfor %}
+    </section>
+</div>
+
+{% if documents %}
+<section class="ua-card ua-card-pad mt-5">
+    <h2 class="ua-section-title mb-4">{% translate "Documents liés" %}</h2>
+    {% for document in documents %}
+    <div class="ua-list-row">
+        <div>
+            <span class="ua-cell-title">{{ document.get_doc_type_display }}</span>
+            <span class="ua-cell-sub block">{{ document.original_name }}</span>
+        </div>
+        <a class="ua-btn ua-btn-ghost ua-btn-sm" href="{% url 'core:dashboard:student-document-download' document.id %}">{% translate "Télécharger" %}</a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% include "dashboard/_audit_trail.html" with audit_entries=audit_entries audit_title=audit_titre_inscription audit_subtitle=audit_sous_titre_inscription audit_empty=audit_vide_inscription %}
+{% endblock %}

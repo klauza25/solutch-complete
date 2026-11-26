@@ -1,0 +1,162 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Comptabilité" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/comptabilite/_nav.html" %}{% endblock %}
+
+{% block hero_title %}{% translate "Santé financière du mois" %}{% endblock %}
+{% block hero_text %}
+{% blocktrans with dv=plateforme.devise r=total_revenue_month|floatformat:0 d=total_expenses_month|floatformat:0 %}{{ r }} {{ dv }} de recettes pour {{ d }} {{ dv }} de dépenses enregistrées.{% endblocktrans %}
+{% endblock %}
+{% block hero_actions %}
+<a href="{% url 'core:dashboard:payment-create' %}" class="ua-btn ua-btn-light">
+    {% icon "user-plus" %} {% translate "Inscrire un étudiant" %}
+</a>
+<a href="{% url 'core:dashboard:transaction-create' %}" class="ua-btn ua-btn-ghost">
+    {% icon "wallet" %} {% translate "Nouvelle opération" %}
+</a>
+{% endblock %}
+{% block hero_aside %}
+<div class="ua-hero-card">
+    <p class="ua-hero-card-value">{{ total_balance|floatformat:0 }}</p>
+    <p class="ua-hero-card-label">{% blocktrans with dv=plateforme.devise trimmed %}{{ dv }} de solde des caisses{% endblocktrans %}</p>
+</div>
+{% endblock %}
+
+{% block dashboard_content %}
+{% compteurs %}
+{% include "dashboard/_finance_filter.html" %}
+{% translate "Entrées du jour" as lbl_entrees_jour %}
+{% translate "Sorties du jour" as lbl_sorties_jour %}
+{% translate "Solde des caisses" as lbl_solde_caisses %}
+{% translate "En attente" as lbl_en_attente %}
+{% translate "Validés" as hint_valides %}
+{% translate "Toutes caisses actives" as hint_toutes_caisses %}
+{% translate "Opérations non validées" as hint_non_validees %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+    {% include "dashboard/_stat.html" with label=lbl_entrees_jour value=today_in icon="trending-up" tone="green" unite=plateforme.devise hint=hint_valides %}
+    {% include "dashboard/_stat.html" with label=lbl_sorties_jour value=today_out icon="wallet" tone="rose" unite=plateforme.devise hint=hint_valides %}
+    {% include "dashboard/_stat.html" with label=lbl_solde_caisses value=total_balance icon="chart" tone="indigo" hint=hint_toutes_caisses %}
+    {% include "dashboard/_stat.html" with label=lbl_en_attente value=pending_transactions icon="clock" tone="amber" hint=hint_non_validees %}
+</div>
+
+{% include "dashboard/_validation_queue.html" %}
+
+{% include "dashboard/_charts.html" %}
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-5 mb-5">
+    <section class="ua-card ua-card-pad">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="ua-section-title">{% translate "Caisses" %}</h2>
+            <a href="{% url 'core:dashboard:accounts' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Gérer" %}</a>
+        </div>
+        {% for row in cash_rows %}
+        <div class="ua-list-row">
+            <div>
+                <p class="text-sm font-semibold">{{ row.account.name }}</p>
+                <p class="text-xs ua-muted">{{ row.account.get_kind_display }}</p>
+            </div>
+            <span class="text-sm font-bold">{{ row.balance }} {{ plateforme.devise }}</span>
+        </div>
+        {% empty %}
+        <p class="ua-empty">{% translate "Aucune caisse active." %}</p>
+        {% endfor %}
+        <div class="mt-4 text-xs ua-muted">{% blocktrans with c=closure_today %}Clôtures aujourd'hui : {{ c }}{% endblocktrans %}</div>
+        <a href="{% url 'core:dashboard:closure-create' %}" class="ua-btn ua-btn-light w-full justify-center mt-3">{% icon "check-circle" %} {% translate "Clôturer une caisse" %}</a>
+    </section>
+
+    <section class="ua-card overflow-hidden xl:col-span-2">
+        <div class="flex items-center justify-between gap-3 px-6 pt-6 pb-4">
+            <div>
+                <h2 class="ua-section-title">{% translate "Opérations récentes" %}</h2>
+                <p class="text-xs ua-muted mt-1">{% translate "Derniers mouvements enregistrés" %}</p>
+            </div>
+            <a href="{% url 'core:dashboard:journal' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Journal" %}</a>
+        </div>
+        <div class="ua-table-wrap">
+            <table class="ua-table">
+                <thead><tr><th>{% translate "Référence" %}</th><th>{% translate "Libellé" %}</th><th>{% translate "Caisse" %}</th><th>{% translate "Date" %}</th><th class="text-right">{% translate "Montant" %}</th></tr></thead>
+                <tbody>
+                    {% for tx in recent_transactions %}
+                    <tr>
+                        <td><a class="ua-cell-title" href="{% url 'core:dashboard:transaction-detail' tx.id %}">{{ tx.reference }}</a></td>
+                        <td>{{ tx.label }}<span class="ua-cell-sub block">{{ tx.category.name|default:"—" }}</span></td>
+                        <td>{{ tx.account.name }}</td>
+                        <td>{{ tx.occurred_at|date:"d/m/Y H:i" }}</td>
+                        <td class="text-right font-bold" {% if tx.tx_type == 'OUT' %}style="color:#be123c;"{% else %}style="color:#15803d;"{% endif %}>
+                            {% if tx.tx_type == 'OUT' %}−{% endif %}{{ tx.amount }} {{ plateforme.devise }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="ua-empty">{% translate "Aucune opération enregistrée." %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<section class="ua-card overflow-hidden">
+    <div class="flex items-center justify-between gap-3 px-6 pt-6 pb-4">
+        <div>
+            <h2 class="ua-section-title">{% translate "Paiements étudiants récents" %}</h2>
+            <p class="text-xs ua-muted mt-1">{% translate "Les 10 derniers encaissements" %}</p>
+        </div>
+        <a href="{% url 'core:dashboard:payment-create' %}" class="ua-btn ua-btn-ghost ua-btn-sm">
+            {% icon "credit-card" %} {% translate "Nouveau" %}
+        </a>
+    </div>
+    <div class="ua-table-wrap">
+        <table class="ua-table">
+            <thead>
+                <tr>
+                    <th>{% translate "Étudiant" %}</th>
+                    <th>{% translate "Référence" %}</th>
+                    <th>{% translate "Méthode" %}</th>
+                    <th>{% translate "Statut" %}</th>
+                    <th>{% translate "Date" %}</th>
+                    <th class="text-right">{% translate "Montant" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in recent_payments %}
+                <tr>
+                    <td>
+                        <p class="ua-cell-title">
+                            {{ payment.enrollment.student.get_full_name|default:payment.enrollment.student.email }}
+                        </p>
+                        <p class="ua-cell-sub">{{ payment.enrollment.session.course.title }}</p>
+                    </td>
+                    <td class="font-mono text-xs">{{ payment.reference }}</td>
+                    <td class="ua-muted">{{ payment.get_method_display }}</td>
+                    <td>
+                        <span class="ua-badge
+                            {% if payment.status == 'COMPLETED' %}ua-badge-green
+                            {% elif payment.status == 'PENDING' %}ua-badge-amber
+                            {% else %}ua-badge-rose{% endif %}">
+                            {{ payment.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="ua-muted whitespace-nowrap">
+                        {{ payment.paid_at|date:"d/m/Y" }}
+                        {% if payment.period_month %}
+                        <span class="block">{{ payment.period_label }} {{ payment.period_year }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-right font-bold" style="color:#15803d;">
+                        {{ payment.amount|floatformat:0 }} {{ plateforme.devise }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="ua-empty">{% translate "Aucun paiement enregistré" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "dashboard/_charts_scripts.html" %}
+{% endblock %}

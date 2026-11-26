@@ -1,0 +1,147 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n static %}
+
+{% block title %}{% translate "Inscription et paiements étudiants" %} — {{ plateforme.nom }}{% endblock %}
+{% block sidebar_nav %}{% include "dashboard/comptabilite/_nav.html" %}{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        {% if mode == 'monthly' %}
+        <h1 class="ua-page-title">{% translate "Frais mensuel" %}</h1>
+        <p class="ua-page-sub">{% translate "Encaissez la mensualité d'un étudiant pour le mois réglé." %}</p>
+        {% else %}
+        <h1 class="ua-page-title">{% translate "Inscription" %}</h1>
+        <p class="ua-page-sub">{% translate "Enregistrez les frais d'inscription d'un étudiant sur son dossier." %}</p>
+        {% endif %}
+    </div>
+    <a href="{% url 'core:dashboard:student-list' %}" class="ua-btn ua-btn-light">{% icon "search" %} {% translate "Suivre les étudiants" %}</a>
+</div>
+
+{% include "dashboard/_year_band.html" %}
+
+{% if can_enroll %}
+<section class="ua-card ua-card-pad max-w-3xl" id="inscription">
+    <h2 class="ua-section-title mb-4">{% translate "Inscrire un étudiant" %}</h2>
+    <form method="post" class="ua-form">
+        {% csrf_token %}
+        <input type="hidden" name="form_kind" value="enroll">
+        {{ counter_form.submission_key }}
+        {{ counter_form.non_field_errors }}
+
+        <div class="mb-4">
+            <label for="{{ counter_form.student.id_for_label }}">{{ counter_form.student.label }}</label>
+            <input id="student-search-enrollment" type="search" class="ua-input mb-2"
+                   placeholder="{% translate 'Nom, email ou identifiant…' %}"
+                   aria-label="{% translate 'Rechercher un étudiant' %}"
+                   aria-controls="{{ counter_form.student.id_for_label }}"
+                   autocomplete="off">
+            {{ counter_form.student }}
+            {{ counter_form.student.errors }}
+        </div>
+
+        <fieldset id="new-student-fields" class="ua-card ua-card-pad mb-5">
+            <legend class="ua-section-title">{% translate "Nouveau dossier étudiant" %}</legend>
+            <p class="ua-muted text-sm mb-3">{% translate "Renseignez ces informations seulement si le compte n'existe pas." %}</p>
+            {% for field in counter_form %}
+                {% if field.name == 'first_name' or field.name == 'last_name' or field.name == 'email' or field.name == 'phone' %}
+                <div class="mb-4">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </fieldset>
+
+        {% for field in counter_form %}
+            {% if field.name == 'course' or field.name == 'session' or field.name == 'start_date' or field.name == 'monthly_tariff_amount' %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span style="color:#e11d48;">*</span>{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+                {{ field.errors }}
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <details class="ua-card ua-card-pad mb-5" {% if counter_form.errors %}open{% endif %}>
+            <summary class="ua-section-title cursor-pointer">{% translate "Enregistrer un premier paiement (facultatif)" %}</summary>
+            <p class="ua-muted text-sm mt-2 mb-4">{% translate "Choisissez les frais d'inscription ou une mensualité. Vous pourrez aussi enregistrer ce paiement plus tard." %}</p>
+            {% for field in counter_form %}
+                {% if field.name == 'first_payment_amount' or field.name == 'first_payment_motif' or field.name == 'first_payment_month' or field.name == 'first_payment_year' or field.name == 'first_payment_method' or field.name == 'first_payment_account' or field.name == 'first_payment_paid_at' %}
+                <div class="mb-4">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span style="color:#e11d48;">*</span>{% endif %}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </details>
+
+        <button type="submit" class="ua-btn ua-btn-primary">{% icon "check-circle" %} {% translate "Inscrire l'étudiant" %}</button>
+    </form>
+</section>
+
+{% else %}
+<section class="ua-card ua-card-pad max-w-3xl">
+    <p class="ua-empty">{% translate "Votre poste ne dispose pas du droit d'inscription. Vous pouvez rechercher un étudiant et consulter son dossier." %}</p>
+    <a href="{% url 'core:dashboard:student-list' %}" class="ua-btn ua-btn-primary mt-4">{% translate "Suivre les étudiants" %}</a>
+</section>
+{% endif %}
+
+<details class="ua-card ua-card-pad max-w-3xl mt-5" {% if form.errors or selected_student %}open{% endif %}>
+    <summary class="ua-section-title cursor-pointer">
+        {% if mode == 'monthly' %}{% translate "Encaisser un frais mensuel" %}{% else %}{% translate "Encaisser des frais d'inscription" %}{% endif %}
+    </summary>
+    <form method="post" class="ua-form mt-4" id="existing-payment-form">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="{{ mode }}">
+        {{ form.motif.as_hidden }}
+        {% if form.non_field_errors %}
+        <div class="ua-card ua-card-pad text-sm font-semibold text-rose-600 mb-4">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+        {% if field.name != 'motif' and field.name != 'period_month' and field.name != 'period_year' %}
+        <div class="mb-4">
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}{% if field.field.required %} <span style="color:#e11d48;">*</span>{% endif %}
+            </label>
+            {% if field.name == 'student' %}
+            <input id="student-search-payment" type="search" class="ua-input mb-2"
+                   placeholder="{% translate 'Nom, email ou identifiant…' %}"
+                   aria-label="{% translate 'Rechercher un étudiant' %}"
+                   aria-controls="{{ field.id_for_label }}"
+                   autocomplete="off">
+            {% endif %}
+            {{ field }}
+            {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+            {{ field.errors }}
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% if mode == 'monthly' %}
+        {% for field in form %}
+        {% if field.name == 'period_month' or field.name == 'period_year' %}
+        <div class="mb-4">
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}{% if field.field.required %} <span style="color:#e11d48;">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+
+        <button type="submit" class="ua-btn ua-btn-primary">{% icon "credit-card" %} {% translate "Enregistrer le paiement" %}</button>
+    </form>
+</details>
+
+<script src="{% static 'js/payment-form.js' %}" defer></script>
+{% endblock %}

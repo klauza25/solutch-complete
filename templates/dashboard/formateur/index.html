@@ -1,0 +1,162 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Formateur" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/pedagogie/_nav.html" %}{% endblock %}
+
+{% block hero_title %}{% translate "Vos sessions de formation" %}{% endblock %}
+{% block hero_text %}{% blocktrans with s=sessions|length n=student_count %}{{ s }} session(s) à animer et {{ n }} étudiant(s) inscrit(s).{% endblocktrans %}{% endblock %}
+{% block hero_actions %}
+<a href="{% url 'core:dashboard:resources' %}" class="ua-btn ua-btn-light">
+    {% icon "book-open" %} {% translate "Mes ressources" %}
+</a>
+<a href="{% url 'core:dashboard:textbook' %}" class="ua-btn ua-btn-light">
+    {% icon "file-text" %} {% translate "Cahier de texte" %}
+</a>
+<a href="{% url 'core:dashboard:session-records' %}" class="ua-btn ua-btn-ghost">
+    {% icon "presentation" %} {% translate "Séances" %}
+</a>
+{% endblock %}
+
+{% block dashboard_content %}
+{% compteurs %}
+{% translate "Mes sessions" as lbl_mes_sessions %}
+{% translate "Étudiants suivis" as lbl_etudiants_suivis %}
+{% translate "Heures réalisées" as lbl_heures_realisees %}
+{% translate "Heures restantes" as lbl_heures_restantes %}
+{% translate "Planifiées ou en cours" as hint_planifiees %}
+{% translate "Inscriptions actives" as hint_inscriptions_actives %}
+{% translate "Comptes rendus validés" as hint_rendus_valides %}
+{% translate "Sur les séances planifiées" as hint_seances_planifiees %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+    {% include "dashboard/_stat.html" with label=lbl_mes_sessions value=sessions|length icon="presentation" tone="indigo" hint=hint_planifiees %}
+    {% include "dashboard/_stat.html" with label=lbl_etudiants_suivis value=student_count icon="graduation" tone="green" hint=hint_inscriptions_actives %}
+    {% include "dashboard/_stat.html" with label=lbl_heures_realisees value=minutes_actual|duree icon="clock" tone="sky" hint=hint_rendus_valides %}
+    {% include "dashboard/_stat.html" with label=lbl_heures_restantes value=minutes_remaining|duree icon="trending-up" tone="amber" hint=hint_seances_planifiees %}
+</div>
+
+<section class="ua-card ua-card-pad mb-5">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h2 class="ua-section-title">{% translate "Votre part estimée" %}</h2>
+            <p class="ua-page-sub mt-1">{% translate "30 % des paiements validés des étudiants de vos groupes." %}</p>
+        </div>
+        <div class="text-right">
+            <p class="ua-stat-value">{{ salaire.salary|floatformat:0 }}</p>
+            <p class="ua-stat-hint">{{ plateforme.devise }}</p>
+        </div>
+    </div>
+    <p class="ua-muted text-xs mt-3">
+        {% blocktrans with t=salaire.payments_total|floatformat:0 dv=plateforme.devise %}Paiements validés pris en compte : {{ t }} {{ dv }}.{% endblocktrans %}
+    </p>
+    <p class="ua-muted text-xs mt-1">{% translate "Estimation indicative : aucun montant n’est versé ni écrit en caisse." %}</p>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
+    <section class="ua-card ua-card-pad">
+        <h2 class="ua-section-title mb-4">{% translate "Planning du jour" %}</h2>
+        {% for record in today_records %}
+        <div class="ua-list-row">
+            <div>
+                <a class="ua-cell-title" href="{% url 'core:dashboard:session-record-detail' record.id %}">{{ record.session.course.title }}</a>
+                <span class="ua-cell-sub block">{{ record.planned_start|time:"H:i"|default:"—" }} → {{ record.planned_end|time:"H:i"|default:"—" }}{% if record.topic %} · {{ record.topic }}{% endif %}</span>
+            </div>
+            <a class="ua-btn ua-btn-ghost ua-btn-sm" href="{% url 'core:dashboard:session-record-attendance' record.id %}">{% translate "Présences" %}</a>
+        </div>
+        {% empty %}
+        <p class="ua-empty">{% translate "Aucune séance planifiée aujourd'hui." %}</p>
+        {% endfor %}
+        <h3 class="text-xs ua-muted mt-4 mb-2">{% translate "Prochaines séances" %}</h3>
+        {% for record in upcoming_records %}
+        <div class="ua-list-row">
+            <div>
+                <a class="ua-cell-title" href="{% url 'core:dashboard:session-record-detail' record.id %}">{{ record.session.course.title }}</a>
+                <span class="ua-cell-sub block">{{ record.date|date:"d/m/Y" }}{% if record.planned_start %} · {{ record.planned_start|time:"H:i" }}{% endif %}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p class="ua-empty">{% translate "Aucune séance à venir." %}</p>
+        {% endfor %}
+    </section>
+
+    <section class="ua-card ua-card-pad">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="ua-section-title">{% translate "Absences récentes" %}</h2>
+            <a href="{% url 'core:dashboard:attendance-history' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Historique" %}</a>
+        </div>
+        {% for attendance in recent_absences %}
+        <div class="ua-list-row">
+            <div>
+                <span class="ua-cell-title">{{ attendance.enrollment.student.get_full_name|default:attendance.enrollment.student.email }}</span>
+                <span class="ua-cell-sub block">{{ attendance.enrollment.session.course.title }} · {{ attendance.date|date:"d/m/Y" }}</span>
+            </div>
+            <span class="ua-badge {% if attendance.status == 'ABSENT' %}ua-badge-rose{% else %}ua-badge-amber{% endif %}">{{ attendance.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <p class="ua-empty">{% translate "Aucune absence récente." %}</p>
+        {% endfor %}
+    </section>
+</div>
+
+<h2 class="ua-section-title mb-3">{% translate "Mes groupes" %}</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+{% translate "À définir" as lbl_a_definir %}
+    {% for session in sessions %}
+    <article class="ua-card ua-card-pad">
+        <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+                <span class="ua-badge {% if session.status == 'ACTIVE' %}ua-badge-green{% else %}ua-badge-indigo{% endif %}">
+                    {{ session.get_status_display }}
+                </span>
+                <h2 class="ua-section-title mt-3 truncate">{{ session.course.title }}</h2>
+                <p class="text-xs ua-muted mt-1">{{ session.course.domain }}</p>
+            </div>
+            <span class="ua-avatar-sm">{% icon "presentation" %}</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+            <div>
+                <p class="ua-muted">{% translate "Période" %}</p>
+                <p class="font-semibold mt-0.5" style="color:#1e2044;">
+                    {{ session.starts_at|date:"d/m/Y" }} → {{ session.ends_at|date:"d/m/Y" }}
+                </p>
+            </div>
+            <div>
+                <p class="ua-muted">{% translate "Horaires" %}</p>
+                <p class="font-semibold mt-0.5" style="color:#1e2044;">
+                    {{ session.schedule|default:lbl_a_definir }}
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="flex items-center justify-between text-xs mb-2">
+                <span class="ua-muted">{% blocktrans with a=session.enrolled_count b=session.capacity %}{{ a }} / {{ b }} inscrits{% endblocktrans %}</span>
+                <span class="ua-muted">{% blocktrans with n=session.enrolled_count %}{{ n }} places prises{% endblocktrans %}</span>
+            </div>
+            <div class="ua-progress">
+                <span style="width: {% widthratio session.enrolled_count session.capacity 100 %}%;"></span>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+            {% if not is_elevated %}
+            <a href="{% url 'core:dashboard:session-record-create' session.id %}"
+               class="ua-btn ua-btn-light flex-1 justify-center">
+                {% icon "calendar" %} {% translate "Planifier une séance" %}
+            </a>
+            <a href="{% url 'core:dashboard:formateur-attendance' session.id %}"
+               class="ua-btn ua-btn-primary flex-1 justify-center">
+                {% icon "check-circle" %} {% translate "Saisie rapide" %}
+            </a>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}
+    <div class="ua-card ua-empty lg:col-span-2">
+        {% translate "Aucune session ne vous est attribuée pour le moment." %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

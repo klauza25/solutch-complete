@@ -1,0 +1,84 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Présences" %} — {{ plateforme.nom }} — {{ record.session.course.title }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/pedagogie/_nav.html" %}{% endblock %}
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% blocktrans with d=record.date|date:"d/m/Y" %}Présences du {{ d }}{% endblocktrans %}</h1>
+        <p class="ua-page-sub">{{ record.session.course.title }} · {{ record.session }}{% if record.topic %} · {{ record.topic }}{% endif %}</p>
+    </div>
+    <a href="{% url 'core:dashboard:session-record-detail' record.id %}" class="ua-btn ua-btn-ghost">{% translate "Retour à la séance" %}</a>
+</div>
+
+{% translate "Inscrits" as lbl_inscrits %}
+{% translate "Présents" as lbl_presents %}
+{% translate "Absents" as lbl_absents %}
+{% translate "Retards" as lbl_retards %}
+{% translate "Excusés" as lbl_excuses %}
+{% translate "groupe" as hint_groupe %}
+{% translate "validés" as hint_valides %}
+{% translate "sans justification" as hint_sans_justif %}
+{% translate "arrivées tardives" as hint_tardives %}
+{% translate "justifiés" as hint_justifies %}
+<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 mb-5">
+    {% include "dashboard/_stat.html" with label=lbl_inscrits value=summary.inscrits icon="users" tone="indigo" hint=hint_groupe %}
+    {% include "dashboard/_stat.html" with label=lbl_presents value=summary.presents icon="user-check" tone="green" hint=hint_valides %}
+    {% include "dashboard/_stat.html" with label=lbl_absents value=summary.absents icon="close" tone="rose" hint=hint_sans_justif %}
+    {% include "dashboard/_stat.html" with label=lbl_retards value=summary.retards icon="clock" tone="amber" hint=hint_tardives %}
+    {% include "dashboard/_stat.html" with label=lbl_excuses value=summary.excuses icon="info" tone="sky" hint=hint_justifies %}
+</div>
+
+<section class="ua-card ua-card-pad">
+    <form method="post">
+        {% csrf_token %}
+        <div class="ua-table-wrap">
+            <table class="ua-table">
+                <thead><tr><th>{% translate "Étudiant" %}</th><th>{% translate "Statut" %}</th><th>{% translate "Heure d'arrivée" %}</th><th>{% translate "Motif d'absence" %}</th><th>{% translate "Observation" %}</th></tr></thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>
+                            <span class="ua-cell-title">{{ row.student.get_full_name|default:row.student.email }}</span>
+                            <span class="ua-cell-sub block">{{ row.student.internal_code|default:"—" }}</span>
+                        </td>
+                        <td>
+                            <select name="status_{{ row.enrollment.id }}" class="px-2 py-1 rounded-lg border" style="border-color:#e6e7f5;" {% if not can_edit %}disabled{% endif %}>
+                                <option value="">—</option>
+                                {% for value, label in attendance_choices %}
+                                <option value="{{ value }}" {% if row.attendance and row.attendance.status == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td>
+                            <input type="time" name="arrival_{{ row.enrollment.id }}" value="{{ row.attendance.arrival_time|time:'H:i' }}"
+                                   class="px-2 py-1 rounded-lg border" style="border-color:#e6e7f5;width:110px;" {% if not can_edit %}disabled{% endif %}>
+                        </td>
+                        <td>
+                            <input type="text" name="reason_{{ row.enrollment.id }}" value="{{ row.attendance.absence_reason }}"
+                                   class="px-2 py-1 rounded-lg border" style="border-color:#e6e7f5;width:150px;" {% if not can_edit %}disabled{% endif %}>
+                        </td>
+                        <td>
+                            <input type="text" name="note_{{ row.enrollment.id }}" value="{{ row.attendance.note }}"
+                                   class="px-2 py-1 rounded-lg border" style="border-color:#e6e7f5;width:150px;" {% if not can_edit %}disabled{% endif %}>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="ua-empty">{% translate "Aucun étudiant inscrit à ce groupe." %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if can_edit %}
+        <div class="flex flex-wrap gap-3 mt-5">
+            <button type="submit" class="ua-btn ua-btn-primary">{% icon "check-circle" %} {% translate "Enregistrer les présences" %}</button>
+            <a href="{% url 'core:dashboard:session-record-detail' record.id %}" class="ua-btn ua-btn-ghost">{% translate "Annuler" %}</a>
+        </div>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

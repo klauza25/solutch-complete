@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+
+{% block body %}
+{% translate "Mon espace" as mon_espace %}
+{% translate "Navigation" as nav_label %}
+<div class="ua-shell">
+    <aside class="ua-sidebar" id="ua-sidebar" aria-label="{% translate 'Navigation principale' %}">
+        <a href="{% url 'core:dashboard:dashboard-router' %}" class="ua-brand">
+            <span class="ua-brand-mark"><img src="{% static 'img/logo-univers.jpg' %}" alt="" class="h-full w-full p-2 object-contain"></span>
+            <span class="min-w-0">
+                <span class="ua-brand-name block">{{ plateforme.nom }}</span>
+                <span class="ua-brand-sub block truncate">{{ user_primary_role_label|default:mon_espace }}</span>
+            </span>
+        </a>
+
+        <nav class="ua-nav">
+            <p class="ua-nav-label">{{ nav_label }}</p>
+            {% block sidebar_nav %}{% endblock %}
+        </nav>
+
+        <div class="ua-side-bottom">
+            <div class="ua-user-mini">
+                {% if user_avatar_url %}
+                <img src="{{ user_avatar_url }}" alt="" class="ua-avatar object-cover">
+                {% else %}
+                <span class="ua-avatar">{{ user_initials }}</span>
+                {% endif %}
+                <span class="min-w-0">
+                    <span class="ua-user-mini-name block truncate">{{ user_display_name|default:request.user.email }}</span>
+                    <span class="ua-user-mini-role block truncate">{{ request.user.internal_code|default:user_primary_role_label }}</span>
+                </span>
+            </div>
+            <a href="{% url 'core:dashboard:profile' %}" class="ua-nav-link">
+                {% icon "settings" %}<span>{% translate "Mon profil" %}</span>
+            </a>
+            <form method="post" action="{% url 'core:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="ua-nav-link w-full text-left">
+                    {% icon "logout" %}<span>{% translate "Déconnexion" %}</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="ua-backdrop" id="ua-backdrop" onclick="uaToggleSidebar(false)"></div>
+
+    <div class="ua-main">
+        <header class="ua-topbar">
+            <button class="ua-icon-btn ua-burger" type="button" onclick="uaToggleSidebar()" aria-label="{% translate 'Ouvrir le menu' %}">
+                {% icon "menu" %}
+            </button>
+
+            {% if can_manage_users %}
+            <form class="ua-search" method="get" action="{% url 'core:dashboard:user-list' %}" role="search">
+                {% icon "search" %}
+                <input type="search" name="q" placeholder="{% translate 'Rechercher un utilisateur…' %}"
+                       value="{{ request.GET.q|default:'' }}" aria-label="{% translate 'Rechercher un utilisateur' %}">
+            </form>
+            {% else %}
+            <div class="hidden sm:flex items-center gap-2 text-sm font-semibold ua-muted">
+                {% icon "sparkles" %}<span>{{ user_primary_role_label }}</span>
+            </div>
+            {% endif %}
+
+            <div class="ua-topbar-right">
+                <span class="ua-chip">{% icon "calendar" %} {% now "D d M Y" %}</span>
+
+                <form method="post" action="{% url 'set_language' %}" class="ua-switch"
+                      aria-label="{% translate 'Langue de l’interface' %}">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}">
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% for code, nom in LANGUAGES %}
+                    <button type="submit" name="language" value="{{ code }}"
+                            class="{% if code == LANGUAGE_CODE %}is-on{% endif %}">{{ code|upper }}</button>
+                    {% endfor %}
+                </form>
+
+                <a href="{% url 'core:dashboard:messagerie' %}" class="ua-icon-btn ua-lien-badge"
+                   title="{% translate 'Messagerie' %}" aria-label="{% translate 'Messagerie' %}">
+                    {% icon "message" %}
+                    {% if unread_messages %}<span class="ua-compte-badge">{{ unread_messages }}</span>{% endif %}
+                </a>
+
+                {% cloche %}
+
+                <button type="button" class="ua-icon-btn ua-topbar-secondaire" id="ua-son-btn"
+                        title="{% translate 'Sons de notification' %}"
+                        aria-label="{% translate 'Activer ou couper les sons de notification' %}">
+                    <span class="ua-son-actif">{% icon "volume" %}</span>
+                    <span class="ua-son-coupe">{% icon "volume-off" %}</span>
+                </button>
+
+                <button type="button" class="ua-icon-btn ua-topbar-secondaire ua-theme-toggle" id="ua-theme-btn" onclick="uaBasculerTheme()"
+                        title="{% translate 'Thème clair ou sombre' %}"
+                        aria-label="{% translate 'Changer de thème' %}">
+                    <span class="ua-icone-clair">{% icon "moon" %}</span>
+                    <span class="ua-icone-sombre">{% icon "sun" %}</span>
+                </button>
+
+                {% if is_platform_admin %}
+                <a href="{% url 'core:dashboard:admin-dashboard' %}" class="ua-icon-btn ua-topbar-secondaire"
+                   title="{% translate 'Pilotage général' %}" aria-label="{% translate 'Pilotage général' %}">
+                    {% icon "grid" %}
+                </a>
+                {% endif %}
+                <a href="{% url 'core:home' %}" class="ua-icon-btn ua-topbar-secondaire" title="{% translate 'Site public' %}"
+                   aria-label="{% translate 'Site public' %}">
+                    {% icon "home" %}
+                </a>
+                <div class="ua-profile">
+                    <a href="{% url 'core:dashboard:profile' %}" class="flex items-center gap-3 min-w-0"
+                       title="{% translate 'Mon profil' %}">
+                        {% if user_avatar_url %}
+                        <img src="{{ user_avatar_url }}" alt="" class="ua-avatar ua-avatar-lg object-cover">
+                        {% else %}
+                        <span class="ua-avatar ua-avatar-lg">{{ user_initials }}</span>
+                        {% endif %}
+                        <span class="ua-profile-meta min-w-0">
+                            <span class="ua-profile-name block">{{ user_display_name|default:request.user.email }}</span>
+                            <span class="ua-profile-role block">{{ user_primary_role_label }}</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="ua-content">
+            {% block hero %}
+            <section class="ua-hero">
+                <div class="ua-hero-content">
+                    <p class="ua-hero-eyebrow">
+                        {{ greeting }}{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %}
+                    </p>
+                    <h1 class="ua-hero-title">{% block hero_title %}{% translate "Bienvenue sur votre espace" %}{% endblock %}</h1>
+                    <p class="ua-hero-text">
+                        {% block hero_text %}{% translate "Voici l’essentiel de votre activité aujourd’hui." %}{% endblock %}
+                    </p>
+                    <div class="ua-hero-actions">
+                        {% block hero_actions %}{% endblock %}
+                    </div>
+                </div>
+                {% block hero_aside %}{% endblock %}
+            </section>
+            {% endblock %}
+
+            {% block dashboard_content %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+{# Les messages s'empilent en bas à droite ; notifications.js ne fait que les animer. #}
+<div class="ua-toasts" id="ua-toasts" role="status" aria-live="polite">
+    {% for message in messages %}
+    <div class="ua-toast ua-toast--{{ message.tags|default:'info' }}">
+        <span class="ua-toast-icone">
+            {% if message.tags == 'success' %}{% icon "check-circle" %}
+            {% elif message.tags == 'warning' %}{% icon "bell" %}
+            {% else %}{% icon "info" %}{% endif %}
+        </span>
+        <span class="ua-toast-texte">{{ message }}</span>
+        <button type="button" class="ua-toast-fermer"
+                aria-label="{% translate 'Fermer cette notification' %}">{% icon "close" %}</button>
+    </div>
+    {% endfor %}
+</div>
+
+<script src="{% static 'js/notifications.js' %}?v=20261123-notif2" defer></script>
+
+<script>
+<!--
+function uaToggleSidebar(force) {
+    const sidebar = document.getElementById('ua-sidebar');
+    const backdrop = document.getElementById('ua-backdrop');
+    if (!sidebar) return;
+    const open = typeof force === 'boolean'
+        ? force
+        : !sidebar.classList.contains('is-open');
+    sidebar.classList.toggle('is-open', open);
+    if (backdrop) backdrop.classList.toggle('is-open', open);
+}
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') uaToggleSidebar(false);
+});
+
+function uaBasculerTheme() {
+    const sombre = document.documentElement.dataset.theme === 'dark';
+    window.uaThemeAppliquer(sombre ? 'light' : 'dark');
+}
+//-->
+</script>
+{% endblock %}

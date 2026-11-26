@@ -1,0 +1,99 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Mon profil" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'core:dashboard:dashboard-router' %}" class="ua-nav-link">
+    {% icon "grid" %}<span>{% translate "Mon espace" %}</span>
+</a>
+<a href="{% url 'core:dashboard:profile' %}" class="ua-nav-link is-active">
+    {% icon "settings" %}<span>{% translate "Mon profil" %}</span>
+</a>
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% translate "Mon profil" %}</h1>
+        <p class="ua-page-sub">{% translate "Vos informations personnelles, votre photo, votre mot de passe et votre adresse e-mail." %}</p>
+    </div>
+    <a href="{% url 'core:dashboard:dashboard-router' %}" class="ua-btn ua-btn-ghost">{% translate "Retour au tableau de bord" %}</a>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+    {% url 'core:dashboard:profile' as profile_url %}
+    <section class="ua-card ua-card-pad">
+        <h2 class="ua-section-title mb-4">{% translate "Photo de profil" %}</h2>
+        {% include "dashboard/_photo.html" with personne=profile_user formulaire=avatar_form url=profile_url %}
+    </section>
+
+    <section class="ua-card ua-card-pad xl:col-span-2">
+        <h2 class="ua-section-title mb-1">{% translate "Informations personnelles" %}</h2>
+        <p class="text-xs ua-muted mb-5">{% translate "L'identifiant interne et le rôle ne sont pas modifiables depuis cette page." %}</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 text-sm">
+            <div>
+                <span class="ua-muted text-xs block">{% translate "Identifiant interne" %}</span>
+                <strong>{{ profile_user.internal_code|default:"—" }}</strong>
+            </div>
+            <div>
+                <span class="ua-muted text-xs block">{% translate "Rôle" %}</span>
+                <strong>{{ user_primary_role_label }}</strong>
+            </div>
+            <div>
+                <span class="ua-muted text-xs block">{% translate "Adresse e-mail du compte" %}</span>
+                <strong>{{ profile_user.email }}</strong>
+            </div>
+            <div>
+                <span class="ua-muted text-xs block">{% translate "Compte créé le" %}</span>
+                <strong>{{ account_since|date:"d/m/Y H:i" }}</strong>
+            </div>
+        </div>
+
+        <form method="post" class="ua-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="profile">
+            {% include "dashboard/_form.html" with form=profile_form %}
+            <div class="flex flex-wrap gap-3 mt-5">
+                <button type="submit" class="ua-btn ua-btn-primary">
+                    {% icon "check-circle" %} {% translate "Enregistrer" %}
+                </button>
+                <a href="{% url 'core:dashboard:profile' %}" class="ua-btn ua-btn-ghost">{% translate "Annuler" %}</a>
+            </div>
+        </form>
+    </section>
+</div>
+
+<section class="ua-card ua-card-pad mt-5 max-w-2xl">
+    <h2 class="ua-section-title mb-1">{% translate "Changer d'adresse e-mail" %}</h2>
+    <p class="text-xs ua-muted mb-4">
+        {% translate "Le changement n'est appliqué qu'après confirmation par un lien envoyé à la nouvelle adresse." %}
+    </p>
+    <form method="post" class="ua-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="email">
+        {% include "dashboard/_form.html" with form=email_form %}
+        <button type="submit" class="ua-btn ua-btn-primary mt-4">
+            {% icon "mail" %} {% translate "Envoyer la confirmation" %}
+        </button>
+    </form>
+</section>
+
+<section class="ua-card ua-card-pad mt-5 max-w-2xl">
+    <h2 class="ua-section-title mb-1">{% translate "Changer de mot de passe" %}</h2>
+    <p class="text-xs ua-muted mb-4">
+        {% translate "Vous restez connecté sur cet appareil ; le nouveau mot de passe sert à la prochaine connexion." %}
+    </p>
+    <form method="post" class="ua-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="password">
+        {% include "dashboard/_form.html" with form=password_form %}
+        <button type="submit" class="ua-btn ua-btn-primary mt-4">
+            {% icon "shield" %} {% translate "Enregistrer le mot de passe" %}
+        </button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Secrétariat" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}{% include "dashboard/secretaire/_nav.html" %}{% endblock %}
+
+{% block hero_title %}{% translate "Suivi des inscriptions" %}{% endblock %}
+{% block hero_text %}
+{% blocktrans trimmed with p=pending_enrollments t=total_enrollments %}{{ p }} inscription(s) en attente sur {{ t }} dossier(s) au total.{% endblocktrans %}
+{% endblock %}
+{% block hero_actions %}
+{% translate "Nouvel étudiant" as act_etudiant %}
+{% translate "Nouvelle inscription" as act_inscription %}
+{% if not is_elevated %}
+<a href="{% url 'core:dashboard:student-create' %}" class="ua-btn ua-btn-light">{% icon "user-plus" %} {{ act_etudiant }}</a>
+<a href="{% url 'core:dashboard:enrollment-create' %}" class="ua-btn ua-btn-ghost">{% icon "clipboard" %} {{ act_inscription }}</a>
+{% endif %}
+{% endblock %}
+
+{% block dashboard_content %}
+{% compteurs %}
+{% translate "Inscriptions en attente" as lbl_attente %}
+{% translate "Dossiers d'inscription" as lbl_dossiers %}
+{% translate "Prospects convertis" as lbl_convertis %}
+{% translate "À confirmer" as hint_attente %}
+{% translate "Toutes sessions" as hint_dossiers %}
+{% translate "Vers une inscription" as hint_convertis %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
+    {% include "dashboard/_stat.html" with label=lbl_attente value=pending_enrollments icon="clock" tone="amber" hint=hint_attente %}
+    {% include "dashboard/_stat.html" with label=lbl_dossiers value=total_enrollments icon="clipboard" tone="indigo" hint=hint_dossiers %}
+    {% include "dashboard/_stat.html" with label=lbl_convertis value=converted_prospects icon="user-check" tone="sky" hint=hint_convertis %}
+</div>
+
+{% include "dashboard/_finance_filter.html" %}
+{% translate "Entrées du mois" as lbl_entrees_mois %}
+{% translate "Sorties du mois" as lbl_sorties_mois %}
+{% translate "Solde du mois" as lbl_solde_mois %}
+{% translate "Opérations validées sur la période" as hint_finance_mois %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
+    {% include "dashboard/_stat.html" with label=lbl_entrees_mois value=finance_income|floatformat:0 icon="wallet" tone="green" hint=hint_finance_mois %}
+    {% include "dashboard/_stat.html" with label=lbl_sorties_mois value=finance_expense|floatformat:0 icon="trending-up" tone="rose" hint=hint_finance_mois %}
+    {% include "dashboard/_stat.html" with label=lbl_solde_mois value=finance_net|floatformat:0 icon="chart" tone="indigo" hint=finance_periode %}
+</div>
+
+<section class="ua-card ua-card-pad mb-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="ua-section-title">{% translate "Actions rapides" %}</h2>
+            <p class="text-xs ua-muted mt-1">{% blocktrans trimmed with p=awaiting_prospects d=documents_count %}{{ p }} prospect(s) à traiter · {{ d }} document(s) au fichier{% endblocktrans %}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'core:dashboard:student-list' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Étudiants" %}</a>
+            <a href="{% url 'core:dashboard:prospect-list' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Prospects" %}</a>
+            <a href="{% url 'core:dashboard:visit-list' %}" class="ua-btn ua-btn-ghost ua-btn-sm">{% translate "Visites" %}</a>
+        </div>
+    </div>
+</section>
+
+<section class="ua-card overflow-hidden">
+    <div class="px-6 pt-6 pb-4">
+        <h2 class="ua-section-title">{% translate "Inscriptions récentes" %}</h2>
+        <p class="text-xs ua-muted mt-1">{% translate "Les 10 derniers dossiers enregistrés" %}</p>
+    </div>
+    <div class="ua-table-wrap">
+        <table class="ua-table">
+            <thead>
+                <tr>
+                    <th>{% translate "Étudiant" %}</th>
+                    <th>{% translate "Formation" %}</th>
+                    <th>{% translate "Session" %}</th>
+                    <th>{% translate "Statut" %}</th>
+                    <th>{% translate "Date" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in recent_enrollments %}
+                <tr>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            {% vignette enrollment.student %}
+                            <div class="min-w-0">
+                                <p class="ua-cell-title truncate">
+                                    {{ enrollment.student.get_full_name|default:enrollment.student.email }}
+                                </p>
+                                <p class="ua-cell-sub truncate">{{ enrollment.student.internal_code|default:"—" }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ enrollment.session.course.title }}</td>
+                    <td class="ua-muted whitespace-nowrap">
+                        {{ enrollment.session.starts_at|date:"d/m/Y" }}
+                    </td>
+                    <td>
+                        <span class="ua-badge
+                            {% if enrollment.status == 'ACTIVE' %}ua-badge-green
+                            {% elif enrollment.status == 'PENDING' %}ua-badge-amber
+                            {% elif enrollment.status == 'COMPLETED' %}ua-badge-indigo
+                            {% else %}ua-badge-rose{% endif %}">
+                            {{ enrollment.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="ua-muted whitespace-nowrap">{{ enrollment.enrolled_at|date:"d/m/Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="ua-empty">{% translate "Aucune inscription enregistrée" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

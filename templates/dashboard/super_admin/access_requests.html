@@ -1,0 +1,141 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load ui i18n %}
+
+{% block title %}{% translate "Demandes d'accès" %} — {{ plateforme.nom }}{% endblock %}
+
+{% block sidebar_nav %}
+    {% if 'ASSISTANT_ADMIN' in user_roles %}
+        {% include "dashboard/comptabilite/_nav.html" %}
+    {% elif 'RESP_PEDA' in user_roles %}
+        {% include "dashboard/pedagogie/_nav.html" %}
+    {% else %}
+        {% include "dashboard/admin/_nav.html" %}
+    {% endif %}
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block dashboard_content %}
+{% translate "Rôle à définir" as var_role_definir %}
+<div class="ua-page-head">
+    <div>
+        <h1 class="ua-page-title">{% translate "Demandes d'accès" %}</h1>
+        <p class="ua-page-sub">
+            {% blocktrans with pc=pending_count tc=total_count %}{{ pc }} en attente · {{ tc }} demande(s) au total{% endblocktrans %}
+        </p>
+    </div>
+    {% if 'SUPER_ADMIN' in user_roles or 'ADMIN' in user_roles %}
+    <a href="{% url 'core:dashboard:user-list' %}" class="ua-btn ua-btn-ghost">
+        {% icon "users" %} {% translate "Voir les utilisateurs" %}
+    </a>
+    {% endif %}
+</div>
+
+<div class="flex flex-wrap gap-2 mb-5">
+    <a href="?statut=all" class="ua-btn ua-btn-sm {% if status_filter == 'all' %}ua-btn-primary{% else %}ua-btn-ghost{% endif %}">{% translate "Toutes" %}</a>
+    <a href="?statut=PENDING" class="ua-btn ua-btn-sm {% if status_filter == 'PENDING' %}ua-btn-primary{% else %}ua-btn-ghost{% endif %}">{% translate "En attente" %}</a>
+    <a href="?statut=APPROVED" class="ua-btn ua-btn-sm {% if status_filter == 'APPROVED' %}ua-btn-primary{% else %}ua-btn-ghost{% endif %}">{% translate "Approuvées" %}</a>
+    <a href="?statut=REJECTED" class="ua-btn ua-btn-sm {% if status_filter == 'REJECTED' %}ua-btn-primary{% else %}ua-btn-ghost{% endif %}">{% translate "Refusées" %}</a>
+</div>
+
+<section class="ua-card overflow-hidden">
+    <div class="ua-table-wrap">
+        <table class="ua-table">
+            <thead>
+                <tr>
+                    <th>{% translate "Demandeur" %}</th>
+                    <th>{% translate "Email" %}</th>
+                    <th>{% translate "Date" %}</th>
+                    <th>{% translate "Rôle" %}</th>
+                    <th>{% translate "Statut" %}</th>
+                    <th>{% translate "Décision" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ar in requests %}
+                <tr>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            {% vignette ar.user %}
+                            <div class="min-w-0">
+                                <p class="ua-cell-title truncate">
+                                    {{ ar.user.get_full_name|default:ar.user.email }}
+                                </p>
+                                {% if ar.user.phone %}<p class="ua-cell-sub">{% include "dashboard/_whatsapp.html" with phone=ar.user.phone %}</p>{% endif %}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="ua-muted">{{ ar.user.email }}</td>
+                    <td class="ua-muted whitespace-nowrap">{{ ar.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <p class="ua-cell-title">
+                            {{ ar.get_requested_role_display|default:var_role_definir }}
+                        </p>
+                        {% if ar.assigned_role %}
+                        <p class="ua-cell-sub">
+                            {% blocktrans with r=ar.get_assigned_role_display %}Attribué : {{ r }}{% endblocktrans %}
+                        </p>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if ar.status == 'PENDING' %}
+                        <span class="ua-badge ua-badge-amber">{{ ar.get_status_display }}</span>
+                        {% elif ar.status == 'APPROVED' %}
+                        <span class="ua-badge ua-badge-green">{{ ar.get_status_display }}</span>
+                        {% else %}
+                        <span class="ua-badge ua-badge-rose">{{ ar.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if ar.status == 'PENDING' %}
+                            {% if ar.requested_role in roles_attribuables %}
+                            <form method="post" action="{% url 'core:dashboard:access-request-review' ar.id %}"
+                                  class="flex flex-wrap gap-2 items-center">
+                                {% csrf_token %}
+                                <input type="text" name="note" placeholder="{% translate 'Motif (facultatif)' %}"
+                                       class="px-3 py-2 text-xs rounded-xl border border-[#e6e7f5] bg-[#fbfbff] outline-none focus:border-indigo-300">
+                                <select name="role_key"
+                                        class="px-3 py-2 text-xs rounded-xl border border-[#e6e7f5] bg-[#fbfbff] outline-none focus:border-indigo-300">
+                                    <option value="">{% translate "-- Rôle à attribuer --" %}</option>
+                                    {% for val, label in role_choices %}
+                                    <option value="{{ val }}" {% if ar.requested_role == val %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <select name="session"
+                                        class="px-3 py-2 text-xs rounded-xl border border-[#e6e7f5] bg-[#fbfbff] outline-none focus:border-indigo-300">
+                                    <option value="">{% translate "-- Groupe (obligatoire si étudiant) --" %}</option>
+                                    {% for group in enrollment_sessions %}
+                                    <option value="{{ group.id }}">{{ group.course.title }} — {{ group.starts_at|date:"d/m/Y" }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button name="decision" value="approve"
+                                        class="ua-btn ua-btn-sm" style="background:#e6f8ef;color:#15803d;">
+                                    {% icon "check-circle" %} {% translate "Approuver" %}
+                                </button>
+                                <button name="decision" value="reject"
+                                        class="ua-btn ua-btn-sm" style="background:#fde9ee;color:#be123c;">
+                                    {% icon "close" %} {% translate "Refuser" %}
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="ua-muted text-xs">{% translate "Validation réservée à la supervision" %}</span>
+                            {% endif %}
+                        {% else %}
+                            <p class="ua-cell-sub">
+                                {% if ar.reviewed_by %}{% blocktrans with n=ar.reviewed_by.get_full_name|default:ar.reviewed_by.email %}par {{ n }}{% endblocktrans %} {% endif %}
+                                {% if ar.reviewed_at %}{% blocktrans with d=ar.reviewed_at|date:"d/m/Y H:i" %}le {{ d }}{% endblocktrans %}{% endif %}
+                            </p>
+                            {% if ar.decision_note %}
+                            <p class="ua-cell-sub">{{ ar.decision_note }}</p>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="ua-empty">{% translate "Aucune demande d'accès" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
