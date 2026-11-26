@@ -11,15 +11,15 @@ class DashboardDesignRefreshTest(SimpleTestCase):
         return (Path(settings.BASE_DIR) / 'static' / 'css' / nom).read_text(
             encoding='utf-8', errors='replace')
 
-    def test_la_palette_est_bien_lavande_et_indigo(self):
+    def test_la_palette_est_bien_anthracite_et_menthe(self):
         source = self.lire_css('input.css')
-        self.assertIn('--ua-canvas: #d9d9fb;', source)
-        self.assertIn('--ua-brand: #5067eb;', source)
-        self.assertIn('--ua-hero-from: #5067eb;', source)
+        self.assertIn('--ua-canvas: #323846;', source)
+        self.assertIn('--ua-brand: #48dab6;', source)
+        self.assertIn('--ua-hero-from: #159e83;', source)
 
         compile = self.lire_css('output.css')
-        self.assertIn('#d9d9fb', compile)
-        self.assertIn('#5067eb', compile)
+        self.assertIn('#323846', compile)
+        self.assertIn('#48dab6', compile)
 
     def test_les_valeurs_historiques_sont_remappees(self):
         source = self.lire_css('input.css')
@@ -30,6 +30,37 @@ class DashboardDesignRefreshTest(SimpleTestCase):
     def test_le_bouton_de_theme_reste_visible_sur_mobile(self):
         compile = self.lire_css('output.css')
         self.assertIn('.ua-theme-toggle{display:inline-grid}', compile)
+
+    def test_le_style_de_connexion_et_le_selecteur_d_espace_sont_compiles(self):
+        source = self.lire_css('input.css')
+        compile = self.lire_css('output.css')
+        for selecteur in ('.ua-login', '.ua-login-submit', '.ua-org-switcher'):
+            self.assertIn(selecteur, source)
+            self.assertIn(selecteur + '{', compile)
+
+
+class LoginSproutDesignTest(SimpleTestCase):
+    base = Path(settings.BASE_DIR)
+
+    def test_la_connexion_garde_les_champs_metier(self):
+        source = (self.base / 'templates' / 'public' / 'login.html').read_text(
+            encoding='utf-8')
+        self.assertIn('ua-login-visual', source)
+        self.assertIn('ua-login-panel', source)
+        self.assertIn('{{ form.identifier }}', source)
+        self.assertIn('{{ form.password }}', source)
+        self.assertIn('data-password-toggle', source)
+
+
+class MultiWorkspaceDesignTest(SimpleTestCase):
+    base = Path(settings.BASE_DIR)
+
+    def test_le_selecteur_d_espace_est_dans_la_coquille(self):
+        source = (self.base / 'templates' / 'dashboard' / 'base_dashboard.html').read_text(
+            encoding='utf-8')
+        self.assertIn('ua-org-switcher', source)
+        self.assertIn('{% icon "chevron-down" css="ua-org-chevron" %}', source)
+        self.assertIn('{{ plateforme.nom }}', source)
 
 
 class RebrandSolutechTest(SimpleTestCase):

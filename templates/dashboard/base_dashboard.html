@@ -14,6 +14,15 @@
             </span>
         </a>
 
+        <div class="ua-org-switcher" title="{{ plateforme.nom }}">
+            <span class="ua-org-mark">{% icon "grid" %}</span>
+            <span class="min-w-0">
+                <span class="ua-org-caption block">{{ mon_espace }}</span>
+                <span class="ua-org-name block truncate">{{ plateforme.nom }}</span>
+            </span>
+            {% icon "chevron-down" css="ua-org-chevron" %}
+        </div>
+
         <nav class="ua-nav">
             <p class="ua-nav-label">{{ nav_label }}</p>
             {% block sidebar_nav %}{% endblock %}

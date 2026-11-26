@@ -5,63 +5,77 @@
 {% block meta_description %}{% translate "Connectez-vous à votre espace de formation sur" %} {{ plateforme.nom }}.{% endblock %}
 
 {% block body %}
-<div class="min-h-screen flex items-center justify-center px-4 py-10 bg-slate-50">
-    <div class="w-full max-w-md">
-        <div class="mb-8 text-center">
-            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full shadow-sm ring-1 ring-slate-200">
-                <img src="{% static 'img/logo-solutech.svg' %}" alt="{{ plateforme.nom }}" class="h-14 w-14 object-cover">
-            </div>
-            <h1 class="text-2xl font-semibold text-slate-900">{{ plateforme.nom }}</h1>
-            <p class="mt-1 text-sm text-slate-500">{{ plateforme.signature }}</p>
+<div class="ua-login">
+    <section class="ua-login-visual">
+        <div class="ua-login-visual-top">
+            <span class="ua-login-visual-logo">
+                <img src="{% static 'img/logo-solutech.svg' %}" alt="" class="object-contain">
+            </span>
+            <span class="ua-login-visual-wordmark">{{ plateforme.nom }}</span>
         </div>
 
-        <div class="rounded-2xl bg-white shadow-xl shadow-slate-200/60 ring-1 ring-slate-200">
-            <div class="px-6 py-8 sm:px-8">
-                <div class="mb-6 text-center">
-                    <h2 class="text-xl font-semibold text-slate-900">{% translate "Se connecter" %}</h2>
-                    <p class="mt-1 text-sm text-slate-500">{% translate "Accédez à votre espace de formation" %}</p>
-                </div>
-
-                {% if messages %}
-                <div class="mb-6 space-y-2">
-                    {% for message in messages %}
-                    <div class="rounded-lg px-3 py-2 text-sm {% if message.tags == 'error' %}bg-rose-50 text-rose-700 ring-1 ring-rose-100{% else %}bg-sky-50 text-sky-700 ring-1 ring-sky-100{% endif %}">
-                        {{ message }}
-                    </div>
-                    {% endfor %}
-                </div>
-                {% endif %}
-
-                <form method="post" class="space-y-4">
-                    {% csrf_token %}
-                    {% for error in form.non_field_errors %}
-                    <p class="text-sm text-rose-700">{{ error }}</p>
-                    {% endfor %}
-                    <p class="space-y-1">
-                        <label for="{{ form.identifier.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ form.identifier.label }}</label>
-                        {{ form.identifier }}
-                        {% for error in form.identifier.errors %}<span class="block text-sm text-rose-700">{{ error }}</span>{% endfor %}
-                    </p>
-                    <p class="space-y-1">
-                        <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ form.password.label }}</label>
-                        <span class="relative block">
-                            {{ form.password }}
-                            <button type="button" class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-slate-600 hover:text-slate-900"
-                                    data-password-toggle aria-controls="{{ form.password.id_for_label }}"
-                                    aria-pressed="false" data-show-label="{% translate 'Afficher' %}"
-                                    data-hide-label="{% translate 'Masquer' %}">{% translate "Afficher" %}</button>
-                        </span>
-                        {% for error in form.password.errors %}<span class="block text-sm text-rose-700">{{ error }}</span>{% endfor %}
-                    </p>
-                    <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/10">{% translate "Se connecter" %}</button>
-                </form>
+        <div class="ua-login-visual-main">
+            <p class="ua-login-visual-eyebrow">{% translate "Accédez à votre espace de formation" %}</p>
+            <h1 class="ua-login-visual-title">{{ plateforme.nom }}</h1>
+            <p class="ua-login-visual-text">{% translate "Connexion sécurisée par e-mail ou code interne." %}</p>
+            <div class="ua-login-visual-chips" aria-hidden="true">
+                <span>{% translate "Apprenants" %}</span>
+                <span>{% translate "Formateurs" %}</span>
+                <span>{% translate "Secrétariat" %}</span>
             </div>
         </div>
 
-        <p class="mt-6 text-center text-sm text-slate-500">
-            <a href="{% url 'core:home' %}" class="transition hover:text-slate-900">← {% translate "Retour à l'accueil" %}</a>
-        </p>
-    </div>
+        <p class="ua-login-visual-foot">{{ plateforme.signature }}</p>
+    </section>
+
+    <section class="ua-login-panel">
+        <div class="ua-login-card">
+            <p class="ua-login-kicker">{% translate "Connexion" %}</p>
+            <h2 class="ua-login-title">{% translate "Se connecter" %}</h2>
+            <p class="ua-login-subtitle">{% translate "Accédez à votre espace de formation" %}</p>
+
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="ua-login-alert {% if message.tags == 'error' %}ua-login-alert--error{% else %}ua-login-alert--info{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="ua-login-form">
+                {% csrf_token %}
+                {% for error in form.non_field_errors %}
+                <p class="text-sm" style="color: var(--ua-tone-rose-fg)">{{ error }}</p>
+                {% endfor %}
+
+                <div class="ua-login-field">
+                    <label class="ua-login-label" for="{{ form.identifier.id_for_label }}">{{ form.identifier.label }}</label>
+                    {{ form.identifier }}
+                    {% for error in form.identifier.errors %}<span class="text-xs" style="color: var(--ua-tone-rose-fg)">{{ error }}</span>{% endfor %}
+                </div>
+
+                <div class="ua-login-field">
+                    <label class="ua-login-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    <span class="relative block">
+                        {{ form.password }}
+                        <button type="button" class="ua-login-toggle"
+                                data-password-toggle aria-controls="{{ form.password.id_for_label }}"
+                                aria-pressed="false" data-show-label="{% translate 'Afficher' %}"
+                                data-hide-label="{% translate 'Masquer' %}">{% translate "Afficher" %}</button>
+                    </span>
+                    {% for error in form.password.errors %}<span class="text-xs" style="color: var(--ua-tone-rose-fg)">{{ error }}</span>{% endfor %}
+                </div>
+
+                <button type="submit" class="ua-login-submit">{% translate "Se connecter" %}</button>
+            </form>
+
+            <p class="ua-login-foot">
+                <a href="{% url 'core:home' %}" class="ua-login-link">← {% translate "Retour à l'accueil" %}</a>
+            </p>
+        </div>
+    </section>
 </div>
 {% endblock %}
 
