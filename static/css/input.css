@@ -1754,8 +1754,8 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
 
 /* ---------------------------------------------------------------------------
    Sélecteur d'espace (design multi-entreprises) et connexion « Sprout ».
-   Le premier est volontairement purement visuel : aucune donnée métier n'est
-   inventée, seul l'espace courant est affiché.
+   Le super administrateur y choisit la structure courante ; pour les autres
+   comptes l'espace est fixé par leur rattachement et reste affiché en lecture.
 --------------------------------------------------------------------------- */
 
 .ua-org-switcher {
@@ -1803,6 +1803,33 @@ html[data-theme="dark"] [style*="background:#fff"] { background-color: var(--ua-
     font-weight: 800;
     line-height: 1.25;
     color: var(--ua-side-ink);
+}
+
+.ua-org-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ua-side-ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+    cursor: pointer;
+    appearance: none;
+}
+
+.ua-org-select option {
+    color: #17202a;
+    background: #ffffff;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .ua-org-select option {
+    color: #e8edf2;
+    background: #1b2430;
 }
 
 .ua-org-chevron {

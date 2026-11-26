@@ -6000,3 +6000,85 @@ msgstr "Your messaging"
 
 msgid "Choisissez une conversation pour lire et répondre."
 msgstr "Choose a conversation to read and reply."
+
+msgid "Entreprise"
+msgstr "Company"
+
+msgid "Centre de formation"
+msgstr "Training centre"
+
+msgid "Type de structure"
+msgstr "Organization type"
+
+msgid "Structures"
+msgstr "Organizations"
+
+msgid "Structure"
+msgstr "Organization"
+
+msgid "Le nom de la structure est obligatoire."
+msgstr "The organization name is required."
+
+msgid "Le compte et toutes ses données resteront dans cette structure."
+msgstr "The account and all its data will remain in this organization."
+
+msgid "La structure « %(nom)s » a été créée."
+msgstr "The organization \"%(nom)s\" has been created."
+
+msgid "Vous travaillez maintenant dans « %(nom)s »."
+msgstr "You are now working in \"%(nom)s\"."
+
+msgid "Cette structure n'est pas disponible."
+msgstr "This organization is not available."
+
+msgid "Vue plateforme restaurée."
+msgstr "Platform-wide view restored."
+
+msgid "Vue plateforme (toutes les structures)"
+msgstr "Platform-wide view (all organizations)"
+
+msgid "Choisir une structure"
+msgstr "Select an organization"
+
+msgid "Changer d'espace"
+msgstr "Switch workspace"
+
+msgid "Structures & espaces"
+msgstr "Organizations & workspaces"
+
+msgid ""
+"Créez une entreprise ou un centre de formation, puis ouvrez son espace : les"
+" données de chaque structure restent séparées."
+msgstr ""
+"Create a company or a training centre, then open its workspace: each "
+"organization's data stays separate."
+
+msgid "Structures enregistrées"
+msgstr "Registered organizations"
+
+msgid "structure(s)"
+msgstr "organization(s)"
+
+msgid "Aucune structure pour le moment."
+msgstr "No organization yet."
+
+msgid "Ouvrir cet espace"
+msgstr "Open this workspace"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid "Créer une structure"
+msgstr "Create an organization"
+
+msgid "Le reste des réglages pourra être ajusté depuis Paramètres généraux."
+msgstr "The remaining settings can be adjusted in General settings."
+
+msgid "Historique des créations"
+msgstr "Creation history"
+
+msgid "Par"
+msgstr "By"
+
+msgid "-- Espace courant --"
+msgstr "-- Current workspace --"

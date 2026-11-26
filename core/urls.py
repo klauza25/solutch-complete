@@ -3,7 +3,7 @@ from django.urls import path, include
 from . import (
     views, views_legal, views_accueil, views_comptabilite, views_pedagogie,
     views_profile, views_reglages, views_secretariat, views_supervision,
-    views_synchronisation, views_messagerie,
+    views_synchronisation, views_messagerie, views_structures,
 )
 
 app_name = 'core'
@@ -63,6 +63,16 @@ dashboard_urlpatterns = [
     path('super-admin/users/<uuid:user_id>/roles/', views.user_role_assign, name='user-role-assign'),
     path('super-admin/users/<uuid:user_id>/status/', views.user_status_change, name='user-status-change'),
     path('super-admin/permissions/', views.permission_matrix, name='role-permissions'),
+    path('super-admin/structures/', views_structures.structures, name='structures'),
+    path('super-admin/structures/activer/',
+         views_structures.activer_structure_par_formulaire,
+         name='structure-activer'),
+    path('super-admin/structures/vue-plateforme/',
+         views_structures.desactiver_structure,
+         name='structure-globale'),
+    path('super-admin/structures/<uuid:structure_id>/activer/',
+         views_structures.activer_structure,
+         name='structure-activer-id'),
     path('super-admin/access-requests/', views.access_requests_list, name='access-requests'),
     path('super-admin/access-requests/<uuid:request_id>/', views.access_request_review, name='access-request-review'),
     path('super-admin/audit/', views.audit_log_view, name='audit-log'),

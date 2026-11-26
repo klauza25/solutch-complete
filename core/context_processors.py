@@ -78,15 +78,31 @@ def user_profile_context(request):
 
 
 def plateforme_context(request):
-    """Le nom, les coordonnées et la devise signés par la direction.
+    """Nom, coordonnées et devise de la structure affichée à l'écran.
 
-    Les gabarits écrivent `{{ plateforme.nom }}` au lieu de recopier le nom de
-    l'établissement : la ligne de réglages est la seule source, sinon deux
-    documents officiels peuvent se contredire.
+    Chaque structure porte ses propres réglages ; le super administrateur de
+    la plateforme conserve la ligne globale historique et voit la liste des
+    structures. Les gabarits continuent d'écrire `{{ plateforme.nom }}`.
     """
     from . import parametres
+    from .models import Structure
+    from .tenant import structure_courante
 
-    return {'plateforme': parametres.ligne()}
+    structure = structure_courante()
+    est_super_admin = (
+        getattr(request.user, 'is_authenticated', False)
+        and request.user.has_role('SUPER_ADMIN')
+    )
+    # Seul le super administrateur peut changer d'organisation : les autres
+    # comptes ne voient même pas le nom des structures voisines.
+    structures = list(
+        Structure.objects.filter(active=True).order_by('nom')
+    ) if est_super_admin else []
+
+    return {
+        'plateforme': structure or parametres.ligne(),
+        'structures': structures,
+    }
 
 
 def analytics_context(request):

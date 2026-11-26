@@ -13,11 +13,14 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 
-from . import annee_academique
+from . import annee_academique, parametres
 from .decorators import role_required
-from .forms import AcademicYearForm, PlatformSettingForm
+from .forms import (
+    AcademicYearForm, PlatformSettingForm, StructureSettingsForm,
+)
 from .models import (
     AcademicYear, AuditLog, CourseSession, Enrollment, PlatformSetting,
+    Structure,
 )
 from .utils import log_audit
 
@@ -44,17 +47,25 @@ def parametres_generaux(request):
     se changent ici et paraissent partout : c'est le seul endroit qui écrit la
     ligne de réglages, Django Admin la consulte sans la toucher.
     """
-    en_place = PlatformSetting.objects.first()
+    # La ligne lue dépend de l'espace ouvert : une structure modifie ses propres
+    # réglages, la vue plateforme modifie la ligne globale historique.
+    en_place = parametres.ligne()
+    est_structure = isinstance(en_place, Structure)
+    classe_formulaire = StructureSettingsForm if est_structure else PlatformSettingForm
+    instance = en_place if est_structure or en_place.pk else PlatformSetting(id=1)
+
     # L'état d'avant se relève tout de suite : la validation du formulaire écrit
     # déjà les nouvelles valeurs sur l'instance, et l'audit perdrait sa base.
-    avant = _etat_reglages(en_place) if en_place else {}
-    form = PlatformSettingForm(request.POST or None,
-                               instance=en_place or PlatformSetting(id=1))
+    avant = _etat_reglages(instance) if instance.pk else {}
+    form = classe_formulaire(request.POST or None, instance=instance)
     if request.method == 'POST' and form.is_valid():
         reglages = form.save()
-        log_audit(request, 'PLATFORM_SETTINGS_EDIT', 'PlatformSetting',
-                  str(reglages.id), before=avant,
-                  after=_etat_reglages(reglages))
+        log_audit(
+            request, 'PLATFORM_SETTINGS_EDIT',
+            'Structure' if est_structure else 'PlatformSetting',
+            str(reglages.id), before=avant,
+            after=_etat_reglages(reglages),
+        )
         messages.success(request, _("Réglages de l'établissement enregistrés."))
         return redirect('core:dashboard:platform-settings')
     return render(request, 'dashboard/reglages/platform_settings.html', {

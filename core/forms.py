@@ -13,7 +13,7 @@ from . import annee_academique as calendrier
 from .models import (
     User, ScholarshipApplication, ScholarshipDocument,
     Destination, Course, CourseSession, Enrollment, AcademicYear,
-    PlatformSetting,
+    PlatformSetting, Structure, TypeStructure,
     Payment, Attendance, AccessEvent, AccountStatus, RoleKey,
     Role, UserRole,
     REQUESTABLE_ROLE_CHOICES, MOIS, ROLES_DISSOUS, PRIVILEGED_ROLES,
@@ -129,6 +129,14 @@ class RegisterForm(PublicHoneypotModelForm):
 
 
 class UserCreateForm(forms.ModelForm):
+    structure = forms.ModelChoiceField(
+        label=_("Structure"),
+        queryset=Structure.objects.filter(active=True),
+        required=False,
+        empty_label=_("-- Espace courant --"),
+        widget=forms.Select(attrs={'class': 'w-full p-2 border rounded'}),
+        help_text=_("Le compte et toutes ses données resteront dans cette structure."),
+    )
     role = forms.ChoiceField(
         choices=[('', _('-- Choisir un rôle --'))] + [
             (key, label) for key, label in RoleKey.choices
@@ -153,6 +161,16 @@ class UserCreateForm(forms.ModelForm):
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if user is not None and user.has_role('SUPER_ADMIN'):
+            from .tenant import structure_courante
+
+            courante = structure_courante()
+            if courante is not None:
+                self.fields['structure'].initial = courante
+        else:
+            # Un admin de structure écrit toujours dans la sienne : le champ
+            # n'apparaît pas et le signal d'enregistrement se charge du rattachement.
+            self.fields.pop('structure', None)
         if user is not None and not user.has_role('SUPER_ADMIN'):
             self.fields['role'].choices = [
                 (key, label)
@@ -162,7 +180,7 @@ class UserCreateForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['first_name', 'last_name', 'email', 'phone']
+        fields = ['first_name', 'last_name', 'email', 'phone', 'structure']
         widgets = {
             'first_name': forms.TextInput(attrs={'class': 'w-full p-2 border rounded'}),
             'last_name': forms.TextInput(attrs={'class': 'w-full p-2 border rounded'}),
@@ -2559,6 +2577,63 @@ class AcademicYearForm(forms.ModelForm):
         self.fields['start_date'].input_formats = ['%Y-%m-%d']
         self.fields['end_date'].input_formats = ['%Y-%m-%d']
 
+
+
+class StructureForm(forms.ModelForm):
+    """Création d'une entreprise ou d'un centre de formation par le super admin.
+
+    La structure est choisie par le serveur, jamais par un champ du formulaire :
+    un utilisateur ne peut pas s'attribuer une autre organisation.
+    """
+
+    class Meta:
+        model = Structure
+        fields = [
+            'nom', 'type_structure', 'signature', 'adresse', 'telephone',
+            'email', 'devise', 'seuil_alerte', 'rccm', 'niu', 'cnss',
+        ]
+        widgets = {
+            'nom': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'type_structure': forms.Select(attrs={'class': INPUT_CLASS}),
+            'signature': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'adresse': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'telephone': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'email': forms.EmailInput(attrs={'class': INPUT_CLASS}),
+            'devise': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'seuil_alerte': forms.NumberInput(attrs={'class': INPUT_CLASS}),
+            'rccm': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'niu': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'cnss': forms.TextInput(attrs={'class': INPUT_CLASS}),
+        }
+
+    def clean_nom(self):
+        nom = self.cleaned_data['nom'].strip()
+        if not nom:
+            raise forms.ValidationError(_("Le nom de la structure est obligatoire."))
+        return nom
+
+
+class StructureSettingsForm(forms.ModelForm):
+    """Les mêmes réglages, mais portés par une structure isolée."""
+
+    class Meta:
+        model = Structure
+        fields = [
+            'nom', 'signature', 'adresse', 'telephone', 'email',
+            'rccm', 'niu', 'cnss', 'devise', 'seuil_alerte',
+        ]
+        widgets = {
+            'nom': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'signature': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'adresse': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'telephone': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'email': forms.EmailInput(attrs={'class': INPUT_CLASS}),
+            'rccm': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'niu': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'cnss': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'devise': forms.TextInput(attrs={'class': INPUT_CLASS}),
+            'seuil_alerte': forms.NumberInput(attrs={'class': INPUT_CLASS}),
+        }
 
 
 class PlatformSettingForm(forms.ModelForm):

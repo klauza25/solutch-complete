@@ -14,10 +14,18 @@ posées par la migration de départ.
 """
 
 from .models import PlatformSetting
+from .tenant import acces_global, structure_courante
 
 
 def ligne():
-    """La ligne des réglages, ou une instance non sauvée portant les défauts."""
+    """La ligne de réglages de l'espace affiché, jamais une autre.
+
+    Un compte rattaché à une structure lit les réglages de sa structure ; le
+    super administrateur en vue plateforme lit la ligne globale historique.
+    """
+    structure = structure_courante()
+    if structure is not None and not acces_global():
+        return structure
     return PlatformSetting.objects.first() or PlatformSetting()
 
 

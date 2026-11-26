@@ -9,6 +9,8 @@ from django.core.validators import (
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .tenant import StructureManager, filtrer
+
 
 class AccountStatus(models.TextChoices):
     PENDING_APPROVAL = 'PENDING_APPROVAL', _("En attente d'approbation")
@@ -107,12 +109,98 @@ INTERNAL_CODE_PREFIXES = {
 }
 
 
+class TypeStructure(models.TextChoices):
+    ENTREPRISE = 'ENTREPRISE', _("Entreprise")
+    CENTRE_FORMATION = 'CENTRE_FORMATION', _("Centre de formation")
+
+
+class Structure(models.Model):
+    """Une entreprise ou un centre de formation isolé de ses voisins."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    nom = models.CharField(max_length=120, unique=True, verbose_name=_("Nom"))
+    type_structure = models.CharField(
+        max_length=24, choices=TypeStructure.choices,
+        default=TypeStructure.CENTRE_FORMATION,
+        verbose_name=_("Type de structure"),
+    )
+    signature = models.CharField(
+        max_length=180, blank=True,
+        default="Centre de Formation en Langues — Brazzaville",  # i18n-exempt: valeur semée en base, choisie par la direction
+        verbose_name=_("Signature"),
+    )
+    adresse = models.CharField(max_length=240, blank=True, verbose_name=_("Adresse"))
+    telephone = models.CharField(max_length=40, blank=True, verbose_name=_("Téléphone"))
+    email = models.EmailField(
+        blank=True, default='universacademy70@gmail.com',
+        verbose_name=_("E-mail de contact"),
+    )
+    devise = models.CharField(max_length=10, default='FCFA', verbose_name=_("Devise"))
+    seuil_alerte = models.PositiveIntegerField(
+        default=80, verbose_name=_("Seuil d'alerte de caisse (%)")
+    )
+    rccm = models.CharField(max_length=60, blank=True, verbose_name="RCCM")
+    niu = models.CharField(max_length=60, blank=True, verbose_name="NIU")
+    cnss = models.CharField(max_length=60, blank=True, verbose_name="CNSS")
+    active = models.BooleanField(default=True, verbose_name=_("Active"))
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['nom']
+        verbose_name = _("Structure")
+        verbose_name_plural = _("Structures")
+
+    def __str__(self):
+        return self.nom
+
+    def clean(self):
+        super().clean()
+        self.nom = (self.nom or '').strip()
+        if not self.nom:
+            raise ValidationError({'nom': _("Le nom de la structure est obligatoire.")})
+
+    def bloc_legal(self):
+        """Identifiants officiels de cette structure, dans l'ordre d'impression."""
+        return [f'{nom} : {valeur}' for nom, valeur in (
+            ('RCCM', self.rccm), ('NIU', self.niu), ('CNSS', self.cnss),
+        ) if valeur]
+
+    def contacts(self):
+        """Coordonnées telles qu'elles s'impriment sur les documents."""
+        return [valeur for valeur in (
+            self.adresse, self.telephone, self.email
+        ) if valeur]
+
+
+class StructureScoped(models.Model):
+    """Base des modèles métier rattachés à une structure.
+
+    Le champ reste nullable pour permettre la migration des données
+    existantes et les traitements globaux (commandes, super administration).
+    """
+
+    structure = models.ForeignKey(
+        Structure, null=True, blank=True, on_delete=models.PROTECT,
+        related_name='%(class)s_set', verbose_name=_("Structure"),
+    )
+    objects = StructureManager()
+
+    class Meta:
+        abstract = True
+
+
 def avatar_path(instance, filename):
     ext = filename.rsplit('.', 1)[-1].lower()
     return f"avatars/{instance.id}/{uuid.uuid4().hex}.{ext}"
 
 
 class UserManager(BaseUserManager):
+    def get_queryset(self):
+        return filtrer(super().get_queryset())
+
+    def unscoped(self):
+        return super(UserManager, self).get_queryset()
+
     def create_user(self, email, password=None, **extra_fields):
         if not email:
             raise ValueError(_("L'email est obligatoire"))
@@ -142,6 +230,10 @@ class UserManager(BaseUserManager):
 
 class User(AbstractUser):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    structure = models.ForeignKey(
+        Structure, null=True, blank=True, on_delete=models.PROTECT,
+        related_name='comptes', verbose_name=_("Structure")
+    )
     email = models.EmailField(unique=True)
     internal_code = models.CharField(
         max_length=20, unique=True, null=True, blank=True,
@@ -346,7 +438,7 @@ class RolePermission(models.Model):
         unique_together = ('role', 'permission')
 
 
-class AccessRequest(models.Model):
+class AccessRequest(StructureScoped):
     class Status(models.TextChoices):
         PENDING = 'PENDING', _("En attente")
         APPROVED = 'APPROVED', _("Approuvée")
@@ -374,7 +466,7 @@ class AccessRequest(models.Model):
         ordering = ['-created_at']
 
 
-class AcademicYear(models.Model):
+class AcademicYear(StructureScoped):
     """Une année académique, posée par la direction.
 
     L'application n'avait aucune notion d'année : elle ne vivait que dans les
@@ -553,7 +645,7 @@ class PlatformSetting(models.Model):
         ) if valeur]
 
 
-class Course(models.Model):
+class Course(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=200)
     domain = models.CharField(max_length=100, db_index=True)
@@ -581,7 +673,7 @@ class Course(models.Model):
         return f"{self.title} ({self.domain})"
 
 
-class CourseSession(models.Model):
+class CourseSession(StructureScoped):
     class Status(models.TextChoices):
         PLANNED = 'PLANNED', _("Planifiée")
         ACTIVE = 'ACTIVE', _("En cours")
@@ -648,7 +740,7 @@ class CourseSession(models.Model):
         return self.enrolled_count >= self.capacity
 
 
-class Enrollment(models.Model):
+class Enrollment(StructureScoped):
     class Status(models.TextChoices):
         PENDING = 'PENDING', _("En attente")
         ACTIVE = 'ACTIVE', _("Active")
@@ -800,7 +892,7 @@ class Enrollment(models.Model):
         super().save(*args, **kwargs)
 
 
-class Attendance(models.Model):
+class Attendance(StructureScoped):
     class Status(models.TextChoices):
         PRESENT = 'PRESENT', _("Présent")
         ABSENT = 'ABSENT', _("Absent")
@@ -831,7 +923,7 @@ class Attendance(models.Model):
         ordering = ['-date']
 
 
-class StudentSessionNote(models.Model):
+class StudentSessionNote(StructureScoped):
     """Fiche de cours remplie par l'apprenant après chaque séance.
 
     Reprend les colonnes de la fiche papier remise aux étudiants : notions
@@ -884,7 +976,7 @@ MOIS = (
 )
 
 
-class Payment(models.Model):
+class Payment(StructureScoped):
     class Method(models.TextChoices):
         CASH = 'CASH', _("Espèces")
         MOBILE_MONEY = 'MOBILE_MONEY', _("Mobile Money")
@@ -961,7 +1053,7 @@ class Payment(models.Model):
         return dict(MOIS)[self.period_month]
 
 
-class Expense(models.Model):
+class Expense(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     category = models.CharField(max_length=100)
     amount = models.PositiveIntegerField(validators=[MinValueValidator(1)])
@@ -987,7 +1079,7 @@ class Expense(models.Model):
         ordering = ['-occurred_at']
 
 
-class Destination(models.Model):
+class Destination(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100, unique=True)
     active = models.BooleanField(default=True)
@@ -1000,7 +1092,7 @@ class Destination(models.Model):
         return self.name
 
 
-class ScholarshipApplication(models.Model):
+class ScholarshipApplication(StructureScoped):
     class Status(models.TextChoices):
         SUBMITTED = 'SUBMITTED', _("Soumise")
         UNDER_REVIEW = 'UNDER_REVIEW', _("En cours d'examen")
@@ -1059,7 +1151,7 @@ def scholarship_doc_path(instance, filename):
     return f"private/scholarships/{instance.application.reference}/{safe_name}"
 
 
-class ScholarshipDocument(models.Model):
+class ScholarshipDocument(StructureScoped):
     class DocType(models.TextChoices):
         IDENTITY = 'IDENTITY', _("Pièce d'identité")
         DIPLOMA = 'DIPLOMA', _("Diplômes")
@@ -1090,7 +1182,7 @@ class ScholarshipDocument(models.Model):
         return f"{self.get_document_type_display()} — {self.application.reference}"
 
 
-class AccessEvent(models.Model):
+class AccessEvent(StructureScoped):
     class EventType(models.TextChoices):
         ENTRY = 'ENTRY', _("Entrée")
         EXIT = 'EXIT', _("Sortie")
@@ -1113,7 +1205,7 @@ class AccessEvent(models.Model):
         ordering = ['-occurred_at']
 
 
-class Notification(models.Model):
+class Notification(StructureScoped):
     class Type(models.TextChoices):
         ACCOUNT_APPROVED = 'ACCOUNT_APPROVED', _("Compte approuvé")
         ACCOUNT_REJECTED = 'ACCOUNT_REJECTED', _("Compte refusé")
@@ -1140,7 +1232,7 @@ class Notification(models.Model):
         ordering = ['-created_at']
 
 
-class Conversation(models.Model):
+class Conversation(StructureScoped):
     """Fil privé entre deux comptes : une seule conversation par paire.
 
     La clé de paire range les deux identifiants par ordre alphabétique. Deux
@@ -1186,7 +1278,7 @@ class Conversation(models.Model):
         self.save(update_fields=['updated_at'])
 
 
-class Message(models.Model):
+class Message(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     conversation = models.ForeignKey(
         Conversation, on_delete=models.CASCADE, related_name='messages',
@@ -1215,7 +1307,7 @@ class Message(models.Model):
                f'{timezone.localtime(self.created_at):%d/%m/%Y %H:%M}'
 
 
-class AuditLog(models.Model):
+class AuditLog(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     actor = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True, related_name='audit_actions'
@@ -1240,7 +1332,7 @@ class AuditLog(models.Model):
         return f"{self.action} on {self.entity_type}:{self.entity_id}"  # i18n-exempt: contenu technique du journal d'audit
 
 
-class Certificate(models.Model):
+class Certificate(StructureScoped):
     class Status(models.TextChoices):
         ISSUED = 'ISSUED', _("Délivré")
         REVOKED = 'REVOKED', _("Révoqué")
@@ -1291,7 +1383,7 @@ def _next_reference(model, prefix, field='reference'):
     return candidate
 
 
-class VisitReason(models.Model):
+class VisitReason(StructureScoped):
     """Motif de visite, enrichissable par les personnes autorisées."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -1307,7 +1399,7 @@ class VisitReason(models.Model):
         return self.label
 
 
-class Contact(models.Model):
+class Contact(StructureScoped):
     """Personne physique : visiteur, prospect, ou les deux."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -1337,7 +1429,7 @@ class Contact(models.Model):
         return f"{self.first_name} {self.last_name}".strip()
 
 
-class Visit(models.Model):
+class Visit(StructureScoped):
     class Status(models.TextChoices):
         WAITING = 'WAITING', _("En attente")
         IN_PROGRESS = 'IN_PROGRESS', _("En cours")
@@ -1396,7 +1488,7 @@ class Visit(models.Model):
         return self.status == self.Status.IN_PROGRESS and not self.departure_at
 
 
-class Prospect(models.Model):
+class Prospect(StructureScoped):
     class Status(models.TextChoices):
         NEW = 'NEW', _("Nouveau")
         TO_CONTACT = 'TO_CONTACT', _("À contacter")
@@ -1492,7 +1584,7 @@ class Prospect(models.Model):
         )
 
 
-class ProspectFollowUp(models.Model):
+class ProspectFollowUp(StructureScoped):
     class ContactType(models.TextChoices):
         CALL = 'CALL', _("Appel")
         MESSAGE = 'MESSAGE', _("Message")
@@ -1533,7 +1625,7 @@ class ProspectFollowUp(models.Model):
 # ===========================================================================
 
 
-class Module(models.Model):
+class Module(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     course = models.ForeignKey(
         Course, on_delete=models.CASCADE, related_name='modules'
@@ -1552,7 +1644,7 @@ class Module(models.Model):
         return f"{self.course.title} — {self.title}"
 
 
-class Lesson(models.Model):
+class Lesson(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     module = models.ForeignKey(
         Module, on_delete=models.CASCADE, related_name='lessons'
@@ -1571,7 +1663,7 @@ class Lesson(models.Model):
         return self.title
 
 
-class SessionRecord(models.Model):
+class SessionRecord(StructureScoped):
     """Séance planifiée puis réalisée (compte rendu pédagogique)."""
 
     class Status(models.TextChoices):
@@ -1684,7 +1776,7 @@ class SessionRecord(models.Model):
         )
 
 
-class Resource(models.Model):
+class Resource(StructureScoped):
     class Kind(models.TextChoices):
         COURSE = 'COURSE', _("Support de cours")
         EXERCISE = 'EXERCISE', _("Exercice")
@@ -1760,7 +1852,7 @@ class Resource(models.Model):
         return self.status == self.Status.PUBLISHED
 
 
-class ResourceFeedback(models.Model):
+class ResourceFeedback(StructureScoped):
     """Retour d'un étudiant sur une ressource publiée par un formateur."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -1799,7 +1891,7 @@ def student_doc_path(instance, filename):
     return f"private/students/{code}/{uuid.uuid4().hex}.{ext}"
 
 
-class StudentDocument(models.Model):
+class StudentDocument(StructureScoped):
     class DocType(models.TextChoices):
         IDENTITY = 'IDENTITY', _("Pièce d'identité")
         DIPLOMA = 'DIPLOMA', _("Diplôme")
@@ -1845,7 +1937,7 @@ class StudentDocument(models.Model):
 # ===========================================================================
 
 
-class CashAccount(models.Model):
+class CashAccount(StructureScoped):
     class Kind(models.TextChoices):
         CASH = 'CASH', _("Caisse (espèces)")
         MOBILE_MONEY = 'MOBILE_MONEY', _("Mobile Money")
@@ -1963,7 +2055,7 @@ class CashAccount(models.Model):
         return self.balance_at()
 
 
-class TransactionCategory(models.Model):
+class TransactionCategory(StructureScoped):
     class Direction(models.TextChoices):
         IN = 'IN', _("Entrée")
         OUT = 'OUT', _("Sortie")
@@ -1983,7 +2075,7 @@ class TransactionCategory(models.Model):
         return f"{self.name} ({self.get_direction_display()})"  # i18n-exempt: nom stocké + libellé de choix déjà traduit
 
 
-class CashTransaction(models.Model):
+class CashTransaction(StructureScoped):
     class Type(models.TextChoices):
         IN = 'IN', _("Entrée")
         OUT = 'OUT', _("Sortie")
@@ -2137,7 +2229,7 @@ class CashTransaction(models.Model):
         return 0
 
 
-class CashClosure(models.Model):
+class CashClosure(StructureScoped):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     account = models.ForeignKey(
         CashAccount, on_delete=models.CASCADE, related_name='closures'

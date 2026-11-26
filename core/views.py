@@ -55,6 +55,7 @@ from .taches import (
 from .views_profile import changer_avatar
 from .views_comptabilite import _date_filtre
 from .graphiques import pour_comptabilite, pour_direction, pour_pedagogie
+from .tenant import structure_par_defaut
 
 # Catégories de dépenses qui représentent un salaire, y compris les avances et
 # les honoraires de formateur : elles viennent du journal de caisse, pas des
@@ -170,6 +171,8 @@ def register_view(request):
             user.username = form.cleaned_data['email']
             user.account_status = AccountStatus.PENDING_APPROVAL
             user.set_password(form.cleaned_data['password'])
+            if user.structure_id is None:
+                user.structure = structure_par_defaut()
             user.save()
 
             # Le rôle choisi est une demande, jamais un rôle effectif.
@@ -258,7 +261,10 @@ def scholarship_apply(request):
         doc_form = ScholarshipDocumentForm(request.POST, request.FILES)
 
         if app_form.is_valid() and doc_form.is_valid():
-            application = app_form.save()
+            application = app_form.save(commit=False)
+            if application.structure_id is None:
+                application.structure = structure_par_defaut()
+            application.save()
 
             doc_mapping = {
                 'identity_doc': ScholarshipDocument.DocType.IDENTITY,
@@ -282,6 +288,7 @@ def scholarship_apply(request):
                         original_name=file.name,
                         mime_type=getattr(file, 'content_type', 'application/octet-stream'),
                         size_bytes=file.size,
+                        structure=application.structure,
                     )
 
             log_audit(
@@ -540,6 +547,14 @@ def user_create(request):
             user = form.save(commit=False)
             user.username = form.cleaned_data['email']
             user.account_status = AccountStatus.ACTIVE
+            from .tenant import structure_courante
+
+            structure_choisie = (
+                form.cleaned_data.get('structure')
+                or structure_courante()
+                or structure_par_defaut()
+            )
+            user.structure = structure_choisie
             role_key = form.cleaned_data['role']
             user.generate_internal_code(role_key)
 

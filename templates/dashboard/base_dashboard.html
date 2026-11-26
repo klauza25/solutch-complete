@@ -4,6 +4,8 @@
 {% block body %}
 {% translate "Mon espace" as mon_espace %}
 {% translate "Navigation" as nav_label %}
+{% translate "Vue plateforme (toutes les structures)" as vue_plateforme %}
+{% translate "Choisir une structure" as choisir_structure %}
 <div class="ua-shell">
     <aside class="ua-sidebar" id="ua-sidebar" aria-label="{% translate 'Navigation principale' %}">
         <a href="{% url 'core:dashboard:dashboard-router' %}" class="ua-brand">
@@ -14,6 +16,26 @@
             </span>
         </a>
 
+        {% if structures %}
+        <form method="post" action="{% url 'core:dashboard:structure-activer' %}" class="ua-org-switcher">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <span class="ua-org-mark">{% icon "grid" %}</span>
+            <span class="min-w-0 flex-1">
+                <label for="ua-structure-active" class="ua-org-caption block">{{ mon_espace }}</label>
+                <select id="ua-structure-active" name="structure_id"
+                        class="ua-org-select" aria-label="{{ choisir_structure }}"
+                        onchange="this.form.submit()">
+                    <option value="" {% if plateforme.id != 1 %}selected{% endif %}>{{ vue_plateforme }}</option>
+                    {% for structure in structures %}
+                    <option value="{{ structure.id }}" {% if structure.id == plateforme.id %}selected{% endif %}>{{ structure.nom }}</option>
+                    {% endfor %}
+                </select>
+                <noscript><button type="submit" class="ua-btn ua-btn-sm">{% translate "Changer d'espace" %}</button></noscript>
+            </span>
+            {% icon "chevron-down" css="ua-org-chevron" %}
+        </form>
+        {% else %}
         <div class="ua-org-switcher" title="{{ plateforme.nom }}">
             <span class="ua-org-mark">{% icon "grid" %}</span>
             <span class="min-w-0">
@@ -22,6 +44,7 @@
             </span>
             {% icon "chevron-down" css="ua-org-chevron" %}
         </div>
+        {% endif %}
 
         <nav class="ua-nav">
             <p class="ua-nav-label">{{ nav_label }}</p>

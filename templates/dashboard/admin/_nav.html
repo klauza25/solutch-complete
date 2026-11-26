@@ -89,6 +89,10 @@
     {% icon "calendar" %}<span>{% translate "Années académiques" %}</span>
 </a>
 {% if 'SUPER_ADMIN' in user_roles %}
+<a href="{% url 'core:dashboard:structures' %}"
+   class="ua-nav-link {% if request.resolver_match.url_name == 'structures' %}is-active{% endif %}">
+    {% icon "grid" %}<span>{% translate "Structures" %}</span>
+</a>
 <a href="{% url 'core:dashboard:role-permissions' %}"
    class="ua-nav-link {% if request.resolver_match.url_name == 'role-permissions' %}is-active{% endif %}">
     {% icon "shield" %}<span>{% translate "Permissions" %}</span>
