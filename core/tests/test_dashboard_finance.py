@@ -13,7 +13,10 @@ class DashboardFinancePeriodeTest(BusinessTestBase):
     def setUp(self):
         self.cash.opening_balance = 1_000_000
         self.cash.save(update_fields=['opening_balance'])
-        mois_courant = self.today.replace(day=10)
+        # Le tableau plafonne la période à aujourd'hui : une opération datée
+        # plus tard dans le mois en cours serait exclue du compteur.
+        jour_courant = min(self.today.day, 10)
+        mois_courant = self.today.replace(day=jour_courant)
         mois_passe = (self.today.replace(day=1) - timedelta(days=1)).replace(day=10)
 
         self.entree_courante = self._operation(
