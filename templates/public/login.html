@@ -72,6 +72,9 @@
             </form>
 
             <p class="ua-login-foot">
+                <a href="{% url 'core:password-reset' %}" class="ua-login-link">{% translate "Mot de passe oublié ?" %}</a>
+            </p>
+            <p class="ua-login-foot">
                 <a href="{% url 'core:home' %}" class="ua-login-link">← {% translate "Retour à l'accueil" %}</a>
             </p>
         </div>

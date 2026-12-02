@@ -11,6 +11,8 @@ PUBLIC_PATHS = [
     '/sitemap.xml',
     '/login/',
     '/logout/',
+    '/mot-de-passe-oublie/',
+    '/reinitialiser/',
     '/register/',
     '/demande-acces/',
     '/bourses/',

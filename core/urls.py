@@ -1,9 +1,10 @@
 from django.urls import path, include
 
 from . import (
-    views, views_legal, views_accueil, views_comptabilite, views_pedagogie,
-    views_profile, views_reglages, views_secretariat, views_supervision,
-    views_synchronisation, views_messagerie, views_structures,
+    views, views_auth, views_legal, views_accueil, views_comptabilite,
+    views_pedagogie, views_profile, views_reglages, views_secretariat,
+    views_supervision, views_synchronisation, views_messagerie,
+    views_structures,
 )
 
 app_name = 'core'
@@ -16,6 +17,17 @@ public_urlpatterns = [
     path('sitemap.xml', views_legal.sitemap_xml, name='sitemap'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+    path('mot-de-passe-oublie/', views_auth.MotDePasseOublieView.as_view(),
+         name='password-reset'),
+    path('mot-de-passe-oublie/envoye/',
+         views_auth.MotDePasseOublieEnvoyeView.as_view(),
+         name='password-reset-done'),
+    path('reinitialiser/<uidb64>/<token>/',
+         views_auth.MotDePasseReinitialiserView.as_view(),
+         name='password-reset-confirm'),
+    path('reinitialiser/termine/',
+         views_auth.MotDePasseReinitialiseView.as_view(),
+         name='password-reset-complete'),
     path('register/', views.register_view, name='register'),
     path('demande-acces/', views.complete_access_request,
          name='complete-access-request'),
@@ -81,6 +93,12 @@ dashboard_urlpatterns = [
          name='abonnement-paiement-delete'),
     path('super-admin/access-requests/', views.access_requests_list, name='access-requests'),
     path('super-admin/access-requests/<uuid:request_id>/', views.access_request_review, name='access-request-review'),
+    path('super-admin/reinitialisations-mot-de-passe/',
+         views_auth.password_reset_request_list,
+         name='password-reset-requests'),
+    path('super-admin/reinitialisations-mot-de-passe/<uuid:request_id>/',
+         views_auth.password_reset_request_detail,
+         name='password-reset-detail'),
     path('super-admin/audit/', views.audit_log_view, name='audit-log'),
     path('super-admin/synchronisation/',
          views_synchronisation.page_synchronisation,
@@ -123,6 +141,7 @@ dashboard_urlpatterns = [
     path('secretaire/etudiants/nouveau/', views_secretariat.student_create, name='student-create'),
     path('secretaire/etudiants/<uuid:student_id>/', views_secretariat.student_detail, name='student-detail'),
     path('secretaire/etudiants/<uuid:student_id>/modifier/', views_secretariat.student_edit, name='student-edit'),
+    path('secretaire/etudiants/<uuid:student_id>/groupes/ajouter/', views_secretariat.student_add_group, name='student-add-group'),
     path('secretaire/etudiants/<uuid:student_id>/photo/', views_secretariat.student_avatar, name='student-avatar'),
     path('secretaire/etudiants/<uuid:student_id>/documents/', views_secretariat.student_document_upload, name='student-document-upload'),
     path('secretaire/documents/<uuid:doc_id>/', views_secretariat.student_document_download, name='student-document-download'),

@@ -17,8 +17,8 @@ from .decorators import (
     roles_attribuables,
 )
 from .models import (
-    AccessRequest, CashTransaction, Enrollment, Notification,
-    ROLE_DASHBOARD_ROUTES, ScholarshipApplication, SessionRecord,
+    AccessRequest, CashTransaction, ELEVATED_ROLES, Enrollment, Notification,
+    PasswordResetRequest, ROLE_DASHBOARD_ROUTES, ScholarshipApplication, SessionRecord,
 )
 
 # Public de chaque écran de traitement, tel que son propre décorateur l'admet.
@@ -92,6 +92,14 @@ def tableau_des_files(user):
             ScholarshipApplication.objects.filter(
                 status=ScholarshipApplication.Status.SUBMITTED).count(),
             reverse('core:dashboard:scholarship-review-list'),
+        )
+    if roles & set(ELEVATED_ROLES):
+        retenir(
+            _("Réinitialisations de mot de passe à vérifier"),
+            PasswordResetRequest.objects.filter(
+                status=PasswordResetRequest.Status.PENDING,
+            ).exclude(user=user).count(),
+            reverse('core:dashboard:password-reset-requests'),
         )
     if roles & set(ECRAN_JOURNAL_ROLES):
         retenir(
