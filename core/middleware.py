@@ -9,6 +9,8 @@ PUBLIC_PATHS = [
     '/conditions-generales/',
     '/robots.txt',
     '/sitemap.xml',
+    '/manifest.webmanifest',
+    '/sw.js',
     '/login/',
     '/logout/',
     '/mot-de-passe-oublie/',

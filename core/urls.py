@@ -4,7 +4,7 @@ from . import (
     views, views_auth, views_legal, views_accueil, views_comptabilite,
     views_pedagogie, views_profile, views_reglages, views_secretariat,
     views_supervision, views_synchronisation, views_messagerie,
-    views_structures,
+    views_structures, views_pwa,
 )
 
 app_name = 'core'
@@ -15,6 +15,8 @@ public_urlpatterns = [
     path('conditions-generales/', views_legal.terms_of_service, name='terms'),
     path('robots.txt', views_legal.robots_txt, name='robots'),
     path('sitemap.xml', views_legal.sitemap_xml, name='sitemap'),
+    path('manifest.webmanifest', views_pwa.manifeste, name='manifest'),
+    path('sw.js', views_pwa.service_worker, name='service-worker'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('mot-de-passe-oublie/', views_auth.MotDePasseOublieView.as_view(),
