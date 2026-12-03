@@ -18,10 +18,68 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
 
 from .decorators import active_account_required
-from .models import AccountStatus, Conversation, Message, Notification, User
+from .models import (
+    AccountStatus, Conversation, CourseSession, Enrollment, Message,
+    Notification, User,
+)
 from .utils import log_audit
 
 LONGUEUR_MAX = 5000
+
+
+def _peut_lire_groupe(user, session):
+    """Membre du groupe, ou compte d'administration transversal."""
+    if not session:
+        return False
+    if user.is_elevated:
+        return True
+    if session.formateurs.filter(pk=user.pk).exists():
+        return True
+    return Enrollment.objects.filter(
+        session=session,
+        student=user,
+        status__in=[Enrollment.Status.ACTIVE, Enrollment.Status.COMPLETED],
+    ).exists()
+
+
+def _conversation_pour(user, conversation_id):
+    """Fil accessible à l'utilisateur, ou 404 sans révéler son existence."""
+    conversation = get_object_or_404(
+        Conversation.objects.select_related('group__course'),
+        pk=conversation_id,
+    )
+    if conversation.est_groupe:
+        if not _peut_lire_groupe(user, conversation.group):
+            raise Http404
+        conversation.synchroniser_participants()
+        if user.is_elevated:
+            conversation.participants.add(user)
+    elif not conversation.participants.filter(pk=user.pk).exists():
+        raise Http404
+    return conversation
+
+
+def _conversations_de(user):
+    """Fils directs et fils de groupe accessibles, créés à la première visite."""
+    if user.is_elevated:
+        groupes = CourseSession.objects.all()
+    else:
+        groupes = CourseSession.objects.filter(
+            Q(formateurs=user)
+            | Q(
+                enrollments__student=user,
+                enrollments__status__in=[
+                    Enrollment.Status.ACTIVE, Enrollment.Status.COMPLETED,
+                ],
+            )
+        ).distinct()
+    for session in groupes:
+        conversation, _ = Conversation.pour_groupe(session)
+        if user.is_elevated:
+            conversation.participants.add(user)
+    return Conversation.objects.filter(participants=user).select_related(
+        'group__course'
+    )
 
 
 def _fils_pour(user):
@@ -30,13 +88,29 @@ def _fils_pour(user):
     Aucune priorité n'est inventée : seul `read_at` décide du groupe « Non lus ».
     """
     fils = []
-    for conversation in Conversation.objects.filter(
-        participants=user
-    ).prefetch_related('participants', 'messages'):
+    for conversation in _conversations_de(user).prefetch_related(
+        'participants', 'messages'
+    ):
         dernier = conversation.messages.select_related('sender').last()
+        if conversation.est_groupe:
+            titre = conversation.titre_pour(user)
+            initiales = titre[:2].upper()
+            interlocuteur = None
+            sous_titre = _("Conversation de groupe")
+        else:
+            interlocuteur = conversation.interlocuteur(user)
+            titre = interlocuteur.display_label if interlocuteur else '—'
+            initiales = (
+                interlocuteur.initials if interlocuteur
+                else titre[:2].upper()
+            )
+            sous_titre = _("Conversation privée")
         fils.append({
             'conversation': conversation,
-            'interlocuteur': conversation.interlocuteur(user),
+            'interlocuteur': interlocuteur,
+            'titre': titre,
+            'sous_titre': sous_titre,
+            'initiales': initiales,
             'dernier': dernier,
             'non_lus': conversation.non_lus_pour(user),
         })
@@ -105,11 +179,30 @@ def conversation_start(request):
 
 
 @active_account_required
-def conversation_detail(request, conversation_id):
-    """Fil de discussion, accessible seulement à ses deux participants."""
-    conversation = get_object_or_404(
-        Conversation, pk=conversation_id, participants=request.user
+def group_conversation(request, session_id):
+    """Ouvre le fil d'ensemble d'un groupe accessible à l'utilisateur."""
+    session = get_object_or_404(
+        CourseSession.objects.select_related('course'), id=session_id
     )
+    if not _peut_lire_groupe(request.user, session):
+        raise Http404
+    conversation, cree = Conversation.pour_groupe(session)
+    if request.user.is_elevated:
+        conversation.participants.add(request.user)
+    if cree:
+        log_audit(
+            request, 'MESSAGE_GROUP_OPEN', 'Conversation', conversation.id,
+            after={'group': str(session.id)},
+        )
+    return redirect(
+        'core:dashboard:messagerie-detail', conversation_id=conversation.id
+    )
+
+
+@active_account_required
+def conversation_detail(request, conversation_id):
+    """Fil de discussion, accessible à ses participants ou aux membres du groupe."""
+    conversation = _conversation_pour(request.user, conversation_id)
     conversation.messages.filter(read_at__isnull=True).exclude(
         sender=request.user
     ).update(read_at=timezone.now())
@@ -126,10 +219,16 @@ def conversation_detail(request, conversation_id):
     messages = conversation.messages.select_related('sender').order_by(
         'created_at'
     )
+    interlocuteur = (
+        None if conversation.est_groupe
+        else conversation.interlocuteur(request.user)
+    )
     contexte = _fils_pour(request.user)
     contexte.update({
         'conversation': conversation,
-        'interlocuteur': conversation.interlocuteur(request.user),
+        'interlocuteur': interlocuteur,
+        'titre': conversation.titre_pour(request.user),
+        'est_groupe': conversation.est_groupe,
         'messages': messages,
         'nb_lus': messages.filter(
             sender=request.user, read_at__isnull=False
@@ -143,9 +242,7 @@ def conversation_detail(request, conversation_id):
 @active_account_required
 def message_create(request, conversation_id):
     """Envoie un message : une ligne d'audit et une notification interne."""
-    conversation = get_object_or_404(
-        Conversation, pk=conversation_id, participants=request.user
-    )
+    conversation = _conversation_pour(request.user, conversation_id)
     corps = (request.POST.get('body') or '').strip()
     if not corps:
         messages.error(request, _("Le message ne peut pas être vide."))
@@ -163,25 +260,36 @@ def message_create(request, conversation_id):
         )
 
     message = Message.objects.create(
-        conversation=conversation, sender=request.user, body=corps
+        conversation=conversation, sender=request.user, body=corps,
+        structure=conversation.structure,
     )
     conversation.toucher()
-    destinataire = conversation.interlocuteur(request.user)
-    Notification.objects.create(
-        user=destinataire,
-        email=destinataire.email,
-        title=str(_("Nouveau message de %(nom)s") % {
-            'nom': request.user.display_label,
-        }),
-        message=corps[:200],
-        link=reverse(
-            'core:dashboard:messagerie-detail', args=[conversation.id]
-        ),
-        notification_type=Notification.Type.GENERAL,
+    destinataires = list(
+        conversation.participants.exclude(pk=request.user.pk)
     )
+    lien = reverse(
+        'core:dashboard:messagerie-detail', args=[conversation.id]
+    )
+    for destinataire in destinataires:
+        Notification.objects.create(
+            user=destinataire,
+            email=destinataire.email,
+            title=str(_("Nouveau message de %(nom)s") % {
+                'nom': request.user.display_label,
+            }),
+            message=corps[:200],
+            link=lien,
+            notification_type=Notification.Type.GENERAL,
+        )
+    after = {'length': len(message.body)}
+    if conversation.est_groupe:
+        after['group'] = str(conversation.group_id)
+        after['recipients'] = len(destinataires)
+    else:
+        after['to'] = str(destinataires[0].pk) if destinataires else ''
     log_audit(
         request, 'MESSAGE_SEND', 'Conversation', conversation.id,
-        after={'to': str(destinataire.pk), 'length': len(message.body)},
+        after=after,
     )
     return redirect(
         'core:dashboard:messagerie-detail', conversation_id=conversation.id
@@ -197,9 +305,7 @@ def message_delete(request, conversation_id, message_id):
     reviendrait à réécrire l'historique de l'autre participant. L'accès au fil
     est vérifié d'abord, pour ne pas révéler l'existence d'un message tiers.
     """
-    conversation = get_object_or_404(
-        Conversation, pk=conversation_id, participants=request.user
-    )
+    conversation = _conversation_pour(request.user, conversation_id)
     message = get_object_or_404(
         Message, pk=message_id, conversation=conversation
     )
@@ -227,9 +333,7 @@ def message_delete(request, conversation_id, message_id):
 @active_account_required
 def messages_poll(request, conversation_id):
     """État du fil pour l'actualisation automatique, sans données d'autrui."""
-    conversation = get_object_or_404(
-        Conversation, pk=conversation_id, participants=request.user
-    )
+    conversation = _conversation_pour(request.user, conversation_id)
     relevés = []
     for message in conversation.messages.select_related('sender').order_by(
         'created_at'

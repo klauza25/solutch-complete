@@ -5782,13 +5782,6 @@ msgstr "Messaging"
 msgid "Messagerie interne"
 msgstr "Internal messaging"
 
-msgid ""
-"Échangez en privé avec un autre membre de l'équipe. Les messages sont "
-"conservés dans l'application."
-msgstr ""
-"Chat privately with another team member. Messages are stored in the "
-"application."
-
 msgid "Nouvelle conversation"
 msgstr "New conversation"
 
@@ -6498,3 +6491,31 @@ msgstr "Later"
 msgid ""
 "Ouvrez le menu du navigateur, puis choisissez « Installer l’application »."
 msgstr "Open the browser menu, then choose “Install app”."
+
+msgid "Type de conversation"
+msgstr "Conversation type"
+
+msgid "Direct"
+msgstr "Direct"
+
+msgid "Conversation de groupe"
+msgstr "Group conversation"
+
+msgid "Conversation du groupe"
+msgstr "Group conversation"
+
+msgid "Conversation d'ensemble du groupe."
+msgstr "Whole-group conversation."
+
+msgid "Conversation privée."
+msgstr "Private conversation."
+
+msgid "Chat du groupe"
+msgstr "Group chat"
+
+msgid ""
+"Échangez en privé avec un membre de l'équipe et retrouvez les chats de vos "
+"groupes de formation."
+msgstr ""
+"Chat privately with a team member and find the chats for your training "
+"groups."

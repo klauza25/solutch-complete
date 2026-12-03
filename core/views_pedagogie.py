@@ -473,6 +473,16 @@ def session_record_detail(request, record_id):
         'record': record,
         'form': form,
         'can_manage': can_manage,
+        'can_chat': (
+            request.user.is_elevated
+            or record.session.formateurs.filter(pk=request.user.pk).exists()
+            or record.session.enrollments.filter(
+                student=request.user,
+                status__in=[
+                    Enrollment.Status.ACTIVE, Enrollment.Status.COMPLETED,
+                ],
+            ).exists()
+        ),
         'attendances': attendances,
         'summary': summary,
         'student_notes': record.student_notes.select_related(

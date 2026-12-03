@@ -51,6 +51,8 @@ dashboard_urlpatterns = [
     path('messagerie/', views_messagerie.conversation_list, name='messagerie'),
     path('messagerie/nouvelle/', views_messagerie.conversation_start,
          name='messagerie-start'),
+    path('messagerie/groupe/<uuid:session_id>/',
+         views_messagerie.group_conversation, name='group-conversation'),
     path('messagerie/<uuid:conversation_id>/', views_messagerie.conversation_detail,
          name='messagerie-detail'),
     path('messagerie/<uuid:conversation_id>/envoyer/',

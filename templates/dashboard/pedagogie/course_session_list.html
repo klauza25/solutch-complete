@@ -80,6 +80,9 @@
                     </td>
                     <td>
                         <div class="flex flex-wrap gap-2 justify-end">
+                            {% if is_elevated or user in session.formateurs.all %}
+                            <a class="ua-btn ua-btn-ghost ua-btn-sm" href="{% url 'core:dashboard:group-conversation' session.id %}">{% icon "send" %} {% translate "Chat du groupe" %}</a>
+                            {% endif %}
                             <a class="ua-btn ua-btn-ghost ua-btn-sm" href="{% url 'core:dashboard:session-records' %}?session={{ session.id }}">{% translate "Séances" %}</a>
                             {% if not is_elevated %}
                             <a class="ua-btn ua-btn-light ua-btn-sm" href="{% url 'core:dashboard:session-record-create' session.id %}">{% translate "Planifier" %}</a>

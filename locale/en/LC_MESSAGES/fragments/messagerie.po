@@ -141,3 +141,28 @@ msgstr "Press Enter to send, Shift+Enter for a new line."
 
 msgid "Supprimer ce message ? Cette action est définitive."
 msgstr "Delete this message? This cannot be undone."
+
+# Chat d'ensemble d'un groupe de formation
+msgid "Type de conversation"
+msgstr "Conversation type"
+
+msgid "Direct"
+msgstr "Direct"
+
+msgid "Conversation de groupe"
+msgstr "Group conversation"
+
+msgid "Conversation du groupe"
+msgstr "Group conversation"
+
+msgid "Conversation d'ensemble du groupe."
+msgstr "Whole-group conversation."
+
+msgid "Conversation privée."
+msgstr "Private conversation."
+
+msgid "Chat du groupe"
+msgstr "Group chat"
+
+msgid "Échangez en privé avec un membre de l'équipe et retrouvez les chats de vos groupes de formation."
+msgstr "Chat privately with a team member and find the chats for your training groups."

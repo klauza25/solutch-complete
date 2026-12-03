@@ -13,6 +13,9 @@
         <p class="ua-page-sub">{{ record.date|date:"d/m/Y" }} · {{ record.get_status_display }}{% if record.topic %} · {{ record.topic }}{% endif %}</p>
     </div>
     <div class="flex flex-wrap gap-2">
+        {% if can_chat %}
+        <a href="{% url 'core:dashboard:group-conversation' record.session.id %}" class="ua-btn ua-btn-ghost">{% icon "send" %} {% translate "Chat du groupe" %}</a>
+        {% endif %}
         <a href="{% url 'core:dashboard:session-record-attendance' record.id %}" class="ua-btn ua-btn-primary">{% icon "clipboard" %} {% translate "Gérer les présences" %}</a>
         <a href="{% url 'core:dashboard:session-records' %}" class="ua-btn ua-btn-ghost">{% translate "Retour" %}</a>
     </div>

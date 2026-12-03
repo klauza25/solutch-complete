@@ -1,10 +1,10 @@
 {% load i18n %}
 <a href="{% url 'core:dashboard:messagerie-detail' fil.conversation.id %}"
    class="ua-chat-ligne{% if fil.non_lus %} est-non-lue{% endif %}{% if conversation.id == fil.conversation.id %} est-active{% endif %}"
-   {% if fil.non_lus %}aria-label="{{ fil.interlocuteur.display_label }} — {% translate 'Messages non lus' %}"{% endif %}>
-    <span class="ua-avatar">{{ fil.interlocuteur.initials|default:fil.interlocuteur.email|slice:":2"|upper }}</span>
+   {% if fil.non_lus %}aria-label="{{ fil.titre }} — {% translate 'Messages non lus' %}"{% endif %}>
+    <span class="ua-avatar">{{ fil.initiales }}</span>
     <span class="ua-chat-ligne-texte">
-        <span class="ua-chat-ligne-nom">{{ fil.interlocuteur.display_label }}</span>
+        <span class="ua-chat-ligne-nom">{{ fil.titre }}{% if fil.conversation.est_groupe %} <span class="text-xs ua-muted">{% translate "Groupe" %}</span>{% endif %}</span>
         <span class="ua-chat-ligne-extrait">{% if fil.dernier %}{{ fil.dernier.body|truncatechars:64 }}{% else %}{% translate "Aucun message pour le moment." %}{% endif %}</span>
     </span>
     <span class="ua-chat-ligne-fin">
