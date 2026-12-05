@@ -96,6 +96,17 @@ class DecoupageTest(SimpleTestCase):
         self.assertEqual(outils.extraire_ligne(blocs[0], onglet[1], 2).nom, 'GNEKOUMOU LIBALA L')
         self.assertEqual(outils.extraire_ligne(blocs[1], onglet[1], 2).nom, 'KISSITA Emmanuelle')
 
+    def test_la_formation_ne_fait_pas_partie_de_l_identite(self):
+        """Le registre des anciens nomme la formation dans OPTION, pas dans l'identité."""
+        onglet = [
+            ['', 'NOM & Prénoms', "Date d'inscription", 'OPTION', 'Commentaire'],
+            [],
+            [1.0, 'NANGUERBAYE Irene', dt.datetime(2026, 7, 28), 'ANGLAIS', ''],
+        ]
+        bloc = outils.decouper_blocs('ANCIENS ETUDIANTS', onglet)[0]
+        inscription = outils.extraire_ligne(bloc, onglet[2], 3)
+        self.assertEqual(inscription.cle, outils.cle_personne('NANGUERBAYE Irene'))
+
     def test_un_nom_eclate_se_reconstitue(self):
         onglet = [
             ['Nbre', "Date d'inscription", 'NOM & Prénoms', "Frais d'inscription", 'Frais mensuels',
